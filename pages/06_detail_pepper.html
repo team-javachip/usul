@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/06_detail_pepper.html — 06 제품 상세 · 그린페퍼 (06_detail.html 과 같은 형식)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 중간 단계 (HTML·CSS 가능)
+     이 파일은 [시그니처] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · 향 3종 카드(레일) · 노트 읽는 법 3단 · 레이어링 조합 3장.
+       · 카드 한 덩어리(<article class="pcard">)를 복사하면 향을 하나 더 늘릴 수 있습니다.
+       · 카드의 [바로 구매] [무료 시향] 버튼 동작은 js/common.js 가 맡습니다.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>그린페퍼 오 드 퍼퓸 — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/06_detail.css">
+  <style>
+    .sec .when article:nth-child(1) .when-photo {background: url(../assets/img/usul/when_summer.jpg) no-repeat center/cover; background-position: 50% 60%;}
+    .sec .when article:nth-child(2) .when-photo {background: url(../assets/img/usul/when_work.jpg) no-repeat center/cover; background-position: 50% 30%;}
+    .sec .when article:nth-child(3) .when-photo {background: url(../assets/img/usul/when_exercise.png) no-repeat center/cover; background-position: 50% 55%;}
+    .sec .when article:nth-child(4) .when-photo {background: url(../assets/img/usul/when_afternoon.jpg) no-repeat center/cover; background-position: 50% 60%;}
+  </style>
+</head>
+<body data-theme="usul" data-page="product" data-scent="pepper" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 03 시그니처  ·  담당 중간 단계 · 담당 A
+     ========================================================================== -->
+<main id="main" class="main" data-page="product">
+  <!-- ===== 06 제품 상세 — 그린페퍼 (06_detail.html 야생토마토와 같은 형식, 2026-12-16 추가) ===== -->
+
+    <!-- [1/7] 사진 + 구매 정보 -->
+    <section class="sec tight pdp-top fit">
+      <div class="wrap">
+        <p class="crumb tiny"><a href="03_signature.html" data-en="COLLECTION">컬렉션</a> <span>/</span> <span data-en="GREEN PEPPER">그린페퍼</span></p>
+        <div class="pdp">
+          <div class="pdp-media">
+            <div class="main"><img id="pdpMain" src="../assets/img/usul/greenP.png" alt="그린페퍼 오 드 퍼퓸" data-en-alt="GREEN PEPPER EAU DE PARFUM"></div>
+            <div class="pdp-thumbs"><button type="button" class=on data-thumb="../assets/img/usul/greenP.png" aria-label="제품 사진 1"><img src="../assets/img/usul/greenP.png" alt=""></button><button type="button" data-thumb="../assets/img/usul/pepper_soil.jpg" aria-label="제품 사진 2"><img src="../assets/img/usul/pepper_soil.jpg" alt=""></button><button type="button" data-thumb="../assets/img/usul/pepper_edp_b.jpg" aria-label="제품 사진 3"><img src="../assets/img/usul/pepper_edp_b.jpg" alt=""></button><button type="button" data-thumb="../assets/img/usul/pepper_set.jpg" aria-label="제품 사진 4"><img src="../assets/img/usul/pepper_set.jpg" alt=""></button></div>
+          </div>
+          <div class="pdp-info">
+            <div class="pdp-a">   <!-- 왼쪽 : 제품 설명 -->
+            <p class="eyebrow line"><span class="no">NO. 02</span><span>EAU DE PARFUM</span></p>
+            <h1 data-en="Green Pepper Eau de Parfum">그린페퍼 오 드 퍼퓸</h1>
+            <span class="en-name">GREEN PEPPER EAU DE PARFUM</span>
+            <p class="line" data-en="The crispness of biting into a bell pepper, lifted with herbs and white florals, closed quietly with musk.">피망을 씹었을 때의 청량함에 허브와 화이트 플로럴을 얹고, 머스크로 조용히 닫습니다.</p>
+            <dl class="pdp-glance">
+              <div><dt data-en="FAMILY">계열</dt><dd data-en="Green Spicy Musk">그린 스파이시 머스크</dd></div>
+              <div><dt data-en="FEELS">느낌</dt><dd data-en="Crisp and clean, a little warm at the end">청량하고 깨끗한, 끝은 살짝 따뜻한</dd></div>
+              <div><dt data-en="BEST FOR">추천</dt><dd data-en="Midsummer days · work and meetings">한여름 낮&nbsp;· 출근&nbsp;· 미팅</dd></div>
+            </dl>
+            <ol class="bx-notes"><li><b>CRUSH</b><span data-en="Crisp green pepper, cool eucalyptus, green herbal air">초록 열매와 씨앗이 터지는 청량한 첫인상</span></li><li><b>VEIN</b><span data-en="Fresh-cut mint leaves, delicate white blossoms">맑은 꽃과 허브가 더하는 신비로운 조화</span></li><li><b>GROUND</b><span data-en="Sheer skin musk, soft amber, gentle cedarwood">화이트 머스크와 앰버가 남기는 부드러운 살내음</span></li></ol>
+            </div>
+            <div class="pdp-b">   <!-- 오른쪽 : 고르기 · 가격 · 담기 -->
+            <div class="bx-opts" role="radiogroup" aria-label="구성 선택"><label class="opt"><input type="radio" name="opt" value="one" data-price="89000" data-ids="green-pepper" checked><span><b data-en="Eau de Parfum 30 mL">오 드 퍼퓸 30 mL</b><small data-en="The bottle on its own">가장 기본이 되는 한 병</small></span><em>₩&nbsp;89,000</em></label><label class="opt"><input type="radio" name="opt" value="duo" data-price="117000" data-ids="green-pepper,green-pepper-hand"><span><b data-en="Perfume + hand cream">향수 + 핸드 크림</b><small data-en="Perfume 30 mL + hand cream together">향수 30 mL + 핸드 크림을 함께</small></span><em>₩&nbsp;117,000</em></label><label class="opt"><input type="radio" name="opt" value="try" data-price="62000" data-ids="discovery-set"><span><b data-en="New here? Discovery Set">처음이시라면, 디스커버리 세트</b><small data-en="All three, 10 mL each">세 향 10 mL씩</small></span><em>₩&nbsp;62,000</em></label></div>
+            <div class="pdp-opts"><span class="tiny" data-en="QTY">수량</span><div class="qty"><button type="button" data-pq="-1" aria-label="빼기">−</button><span id="pdpQty">1</span><button type="button" data-pq="1" aria-label="더하기">+</button></div><strong class="bx-total" id="bxTotal">₩&nbsp;89,000</strong></div>
+            <div class="pdp-acts" id="bxActs"><button class="btn line" type="button" data-buy data-en="ADD TO BAG">장바구니 담기</button><button class="btn red" type="button" data-buy data-en="BUY NOW">바로 구매</button></div>
+            <ul class="bx-perks">
+              <li id="bxGift"><img src="../assets/img/usul/tote_white_lifestyle.jpg" alt=""><span></span></li>
+              <li data-en="Free shipping over ₩&nbsp;50,000 · same-day dispatch before 2pm on weekdays">5만&nbsp;원 이상 무료 배송&nbsp;· 평일 오후 2시 전 결제&nbsp;시 당일 출고</li>
+              <li data-en="USUL pattern box, free message card and ribbon">USUL 패턴 박스 포장, 메시지 카드와 리본 무료</li>
+              <li><a href="11_benefits.html" data-en="10% welcome coupon for new members">신규 회원이시라면 10% 쿠폰을 받아보세요</a></li>
+            </ul>
+            <p class="bx-free"><a href="02_store.html" data-en="Smell it first: free scent cards">먼저 맡아보고 싶으시다면, 무료 시향지 받기</a></p>
+            <div class="pdp-sub"><a href="05_diffuser.html" data-en="Same scent: hand cream · diffuser">같은 향 핸드 크림&nbsp;· 디퓨저</a><a href="07_gift.html" data-en="Gift wrapping">선물 포장</a><a href="10_faq.html" data-en="Shipping · exchange">배송&nbsp;· 교환</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- [2/7] 사진 위 대표 텍스트(크게) + 설명(작게) -->
+    <section class="pdp-band fit" aria-label="그린페퍼 이미지">
+      <img src="../assets/img/usul/pepper_scene.jpg" alt="밭에서 자라는 초록 · 흰 줄무늬 피망">
+      <div class="pdp-band-txt">
+        <p class="pdp-band-k">NO. 02 — EAU DE PARFUM</p>
+        <h2 class="pdp-band-h">GREEN <br>PEPPER</h2>
+        <p class="pdp-band-s" data-en="Not sweet, but crisp. The air the moment you slice a pepper in half.">달콤함이 아니라 아삭함. 피망을 반으로 가르는 순간의 공기를 담았습니다.</p>
+      </div>
+    </section>
+
+    <!-- [3/7] 짧은 이야기 — 왜 피망인가 -->
+    <section class="sec pdp-story fit">
+      <div class="wrap pdp-story-in">
+        <figure class="rv-fig"><img src="../assets/img/usul/green_1.png" alt="피망의 신선함" loading="lazy"></figure>
+        <div class="rv">
+          <p class="eyebrow line"><span class="no">STORY</span><span data-en="WHY PEPPER">왜 피망일까</span></p>
+          <h2 class="pdp-story-h" data-en="The most ordinary green, as the most unfamiliar scent.">가장 흔한 초록을, 가장 낯선 향으로.</h2>
+          <p data-en="Slice a bell pepper in half and a cool green spreads like cold air — not spicy, not sweet, just crisp. We sharpened it with bergamot, carried it through herbs and white florals, and closed it quietly with musk and cedarwood.">피망을 반으로 가르면 차가운 공기 같은 초록이 퍼집니다. <br>맵지도 달지도 않은, 아삭함 그 자체의 냄새. 우슬은 그 청량함에 베르가못을 더하고, <br>허브와 화이트 플로럴로 이어 머스크와 시더우드로 조용히 닫았습니다.</p>
+          <p class="pdp-story-q" data-en="Crisp at first. Then, a little dangerous.">처음엔 아삭하게, 끝은 조금 위험하게.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- [4/7] 노트 — 첫인상에서 잔향까지 (CRUSH=TOP → VEIN=MIDDLE → GROUND=BASE, 순서 유지) -->
+    <section class="sec ivory fit">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow line"><span class="no">NOTES</span><span data-en="TOP · MIDDLE · BASE">시간 순서로</span></p>
+            <h2 class="h1" data-en="From first impression to the last trace">첫인상에서 잔향까지</h2>
+          </div>
+        </div>
+        <ol class="ntl">
+          <li>
+            <span class="ntl-k">CRUSH</span><span class="ntl-t" data-en="TOP">첫인상</span>
+            <h3 data-en="Crisp green pepper, cool eucalyptus, green herbal air">초록 열매와 씨앗이 터지는 청량한 첫인상</h3>
+            <p class="ntl-en" lang="en">CRISP GREEN PEPPER, COOL EUCALYPTUS, GREEN HERBAL AIR</p>
+            <p data-en="The cold green of a freshly cut pepper with the bitter citrus of bergamot.">갓 자른 피망의 차가운 초록과 베르가못의 쌉싸름한 시트러스.</p>
+          </li>
+          <li>
+            <span class="ntl-k">VEIN</span><span class="ntl-t" data-en="MIDDLE">중심</span>
+            <h3 data-en="Fresh-cut mint leaves, delicate white blossoms">맑은 꽃과 허브가 더하는 신비로운 조화</h3>
+            <p class="ntl-en" lang="en">FRESH-CUT MINT LEAVES, DELICATE WHITE BLOSSOMS</p>
+            <p data-en="Warmed by skin, herb leaves and white petals softly overlap.">피부 온도에 데워지며 허브 잎과 하얀 꽃잎이 부드럽게 겹쳐집니다.</p>
+          </li>
+          <li>
+            <span class="ntl-k">GROUND</span><span class="ntl-t" data-en="BASE">잔향</span>
+            <h3 data-en="Sheer skin musk, soft amber, gentle cedarwood">화이트 머스크와 앰버가 남기는 부드러운 살내음</h3>
+            <p class="ntl-en" lang="en">SHEER SKIN MUSK, SOFT AMBER, GENTLE CEDARWOOD</p>
+            <p data-en="What stays longest: dry wood and clean musk, quietly close to the skin.">가장 오래 남는 잔향. 마른 나무와 깨끗한 머스크가 피부 가까이에서 조용히 남습니다.</p>
+          </li>
+        </ol>
+        <dl class="ntl-meta"><div><dt data-en="WHEN">이럴 때</dt><dd data-en="On days you want a clear head">머리를 맑게 비우고 싶은 날</dd></div><div><dt data-en="LASTS">지속</dt><dd data-en="4 – 6 hours on skin">살결 위에서 4~6시간</dd></div></dl>
+      </div>
+    </section>
+
+    <!-- [5/7] 이럴 때 추천 — 상황별 -->
+    <section class="sec fit">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow line"><span class="no">WHEN</span><span data-en="WHEN TO WEAR">이럴 때 추천</span></p>
+            <h2 class="h1" data-en="Moments for Green Pepper">그린페퍼가 어울리는 순간</h2>
+            <p class="when-lead" data-en="Recommended for midsummer, work, after a workout, and busy minds.">한여름에 추천&nbsp;· 출근&nbsp;· 미팅에 어울림&nbsp;· 운동 뒤&nbsp;· 생각이 많은 날</p>
+          </div>
+        </div>
+        <div class="when">
+          <article>
+            <button class="when-photo" type="button" aria-expanded="false" aria-label="한여름 낮 설명 보기">
+              <span class="when-plus" aria-hidden="true"></span>
+              <span class="when-blur" aria-hidden="true"></span>
+              <span class="when-desc" data-en="Never heavy, even in the heat. The cold green of pepper pushes the warm air aside.">더운 날에도 무겁지 않게. <br> 차가운 피망의 초록이 더운 공기를 가볍게 밀어냅니다.</span>
+            </button>
+            <span class="when-k">SUMMER</span>
+            <h3 data-en="Midsummer days">한여름 낮</h3>
+          </article>
+          <article>
+            <button class="when-photo" type="button" aria-expanded="false" aria-label="출근 · 미팅 설명 보기">
+              <span class="when-plus" aria-hidden="true"></span>
+              <span class="when-blur" aria-hidden="true"></span>
+              <span class="when-desc" data-en="A neat, clean impression — easy at desk distance.">단정하고 깨끗한 인상. <br>사무실처럼 가까운 거리에서도 부담 없는 세기입니다.</span>
+            </button>
+            <span class="when-k">WORK</span>
+            <h3 data-en="Work and meetings">출근&nbsp;· 미팅</h3>
+          </article>
+          <article>
+            <button class="when-photo" type="button" aria-expanded="false" aria-label="운동 뒤 리프레시 설명 보기">
+              <span class="when-plus" aria-hidden="true"></span>
+              <span class="when-blur" aria-hidden="true"></span>
+              <span class="when-desc" data-en="One spray on the neck after a shower. Bergamot and herbs wake you up again.">샤워 뒤 목과 손목에 한 번. <br> 베르가못과 허브가 몸을 다시 깨웁니다.</span>
+            </button>
+            <span class="when-k">REFRESH</span>
+            <h3 data-en="Refresh after a workout">운동 뒤 리프레시</h3>
+          </article>
+          <article>
+            <button class="when-photo" type="button" aria-expanded="false" aria-label="생각이 많은 오후 설명 보기">
+              <span class="when-plus" aria-hidden="true"></span>
+              <span class="when-blur" aria-hidden="true"></span>
+              <span class="when-desc" data-en="Bring your wrist to your nose when your head is full. The crisp green pauses your thoughts.">머리가 복잡할 때 손목을 코에 가져가 보세요. <br>아삭한 초록이 생각을 잠깐 멈춥니다.</span>
+            </button>
+            <span class="when-k">RESET</span>
+            <h3 data-en="A busy afternoon">생각이 많은 오후</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- [6/7] 향수 사용 방법 — 기존 픽토그램 3종 적용 -->
+    <section class="sec pdp-wear fit">
+      <div class="wrap wear-in">
+        <img src="../assets/img/usul/green_2.png" alt="그린페퍼 향수 시향지" loading="lazy">
+
+        <div class="wear-content">
+          <h2 class="h1" data-en="How to wear it">이렇게 뿌려 보세요</h2>
+
+          <ol class="wear">
+            <li>
+              <div class="wear-icon">
+                <img src="../assets/img/usul/1_Moisturise.png" alt="보습을 위한 손과 물방울 픽토그램">
+              </div>
+              <span class="wear-no">01</span>
+              <h3 data-en="Moisturise first">보습 먼저</h3>
+              <p data-en="A thin layer of hand cream or unscented lotion helps the scent stay.">
+                같은 향의 핸드크림이나 무향 로션을 <br>
+                먼저 발라주면 향이 한층 오래 머뭅니다.
+              </p>
+            </li>
+
+            <li>
+              <div class="wear-icon">
+                <img src="../assets/img/usul/2_pulse.png" alt="향수 병과 분사 픽토그램">
+              </div>
+              <span class="wear-no">02</span>
+              <h3 data-en="On pulse points">맥박이 뛰는 곳에</h3>
+              <p data-en="Spray lightly from 15–20 cm onto your wrists, behind the ears and collarbone.">
+                손목과 귀 뒤, 쇄골 등 맥박이 뛰는 곳에 <br>
+                15~20cm 거리에서 가볍게 뿌려주세요.
+              </p>
+            </li>
+
+            <li>
+              <div class="wear-icon">
+                <img src="../assets/img/usul/3_note.png" alt="향이 자연스럽게 퍼지는 시간을 나타내는 픽토그램">
+              </div>
+              <span class="wear-no">03</span>
+              <h3 data-en="Do not rub">문지르지 않고 그대로</h3>
+              <p data-en="Let the fragrance settle naturally, allowing the notes to unfold from top to base.">
+                뿌린 뒤 문지르지 말고 그대로 두세요. <br>
+                향의 첫인상부터 잔향까지 자연스럽게 이어집니다.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="sec ivory"><div class="wrap"><h2 class="h1" data-en="Smell it before you choose">병을 고르기 전에, 먼저 맡아보세요</h2>
+      <div class="try">
+        <a href="02_store.html"><b data-en="Free scent cards">무료 시향지</b><span data-en="All three on paper. Free shipping, first 3,000, one each.">세 향을 종이에 담아 보내드립니다. 배송비 무료, 선착순 3,000명&nbsp;· 1인 1회.</span></a>
+        <button type="button" data-add="discovery-set"><b data-en="Add Discovery Set · ₩&nbsp;62,000">디스커버리 세트 담기&nbsp;· ₩&nbsp;62,000</b><span data-en="Compare all three on skin over a few days.">10 mL 세 병으로 며칠 동안 피부에서 비교해 보세요.</span></button>
+        <a href="09_contact.html"><b data-en="Seoul showroom">서울 광진구 쇼룸</b><span data-en="Weekdays 10:00–17:00, no booking needed.">평일 10:00–17:00, 예약 없이 방문하셔도 됩니다.</span></a>
+      </div></div></section>
+
+    <!-- [5.5/7] 제품 스펙 · 부향률 · 전성분 (v14: 브랜드·바이어·구매자용 상세 근거) -->
+    <section class="sec tight pdp-spec">
+      <div class="wrap">
+        <p class="eyebrow line"><span class="no">SPEC</span><span data-en="FORMULATION &amp; INGREDIENTS">부향률&nbsp;· 전성분</span></p>
+        <h2 class="h1" data-en="What is inside the bottle">보이지 않는 기준까지 투명하게</h2>
+        <dl class="spec-grid">
+          <div class="spec-row"><dt data-en="CONCENTRATION">부향률</dt><dd data-en="Eau de Parfum · 18%">오 드 퍼퓸 (Eau&nbsp;de&nbsp;Parfum)&nbsp;· 18%</dd></div>
+          <div class="spec-row"><dt data-en="LONGEVITY">지속 시간</dt><dd data-en="4 – 6 hours on skin (varies by skin type)">피부 기준 약 4 – 6시간 (체온&nbsp;· 환경에 따라 차이 있음)</dd></div>
+          <div class="spec-row"><dt data-en="BASE TECH">베이스 기술</dt><dd data-en="Hydrosol Hybrid Base™ · Far Infrared Energy Perfume™">식물성 하이드로졸 + 천연 발효주정 (Hydrosol Hybrid Base™)&nbsp;· 원적외선 특허 공정</dd></div>
+          <div class="spec-row"><dt data-en="VOLUME · ORIGIN">용량&nbsp;· 제조국</dt><dd data-en="30 mL · Made in Korea">30 mL&nbsp;· 대한민국</dd></div>
+          <div class="spec-row wide"><dt data-en="INGREDIENTS">전성분</dt><dd data-en="Fermented Ethanol, Distilled Plant Hydrosol, Fragrance (Green Pepper &amp; Bergamot Blend), Purified Water, Glycerin, Limonene, Linalool, Citral">천연 발효주정(에탄올), 정제수, 식물성 하이드로졸, 향료(그린페퍼&nbsp;· 베르가못 블렌드), 글리세린, 리모넨, 리날룰, 시트랄</dd></div>
+          <div class="spec-row wide"><dt data-en="CAUTION">사용 시 주의</dt><dd data-en="For external use only. Avoid spraying near eyes or on irritated skin. Keep away from direct sunlight.">화장품 사용 시 붉은 반점·가려움 등이 있을 경우 사용을 중단하고 전문의와 상담하세요. 직사광선과 화기를 피해 보관하세요.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- [6/7] 같은 향으로 — 핸드 · 디퓨저 -->
+    <section class="sec ivory fit">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow line"><span class="no">SAME SCENT</span><span data-en="LAYERING">레이어링</span></p>
+            <h2 class="h1" data-en="The same scent, on hands and in rooms">같은 향으로, 손끝과 공간까지</h2>
+          </div>
+          <a class="link" href="05_diffuser.html">센서리 세트 보기<span class="ar">→</span></a>
+        </div>
+        <div class="sets">
+          <a class="pcard" href="05_diffuser.html"><div class="pcard-media"><img class="base" src="../assets/img/usul/pepper_F.png" alt="그린페퍼 퍼퓸 핸드 세럼 크림" loading="lazy"><img class="hover" src="../assets/img/usul/hand_pepper_nowatermark.png" alt="그린페퍼 퍼퓸 핸드 세럼 크림" loading="lazy"></div><div class="pcard-body"><p class="pcard-en">HAND SERUM CREAM&nbsp;· 25 g</p><h3 class="pcard-ko" data-en="Green Pepper Hand">그린페퍼 핸드</h3><div class="pcard-foot"><span class="price">₩&nbsp;28,000</span></div></div></a>
+          <a class="pcard" href="05_diffuser.html"><div class="pcard-media"><img class="base" src="../assets/img/usul/pepper_diffuser.jpg" alt="그린페퍼 디퓨저" loading="lazy"><img class="hover" src="../assets/img/usul/pepper_diffuser_b.jpg" alt="" loading="lazy"></div><div class="pcard-body"><p class="pcard-en">DIFFUSER&nbsp;· 200 mL</p><h3 class="pcard-ko" data-en="Green Pepper Diffuser">그린페퍼 디퓨저</h3><div class="pcard-foot"><span class="price">₩&nbsp;68,000</span></div></div></a>
+          <a class="pcard" href="07_gift.html"><div class="pcard-media"><img class="base" src="../assets/img/usul/discovery.jpg" alt="디스커버리 세트" loading="lazy"><img class="hover" src="../assets/img/usul/discovery_b.jpg" alt="" loading="lazy"></div><div class="pcard-body"><p class="pcard-en">DISCOVERY SET&nbsp;· 10 mL × 3</p><h3 class="pcard-ko" data-en="Discovery Set">디스커버리 세트</h3><div class="pcard-foot"><span class="price">₩&nbsp;62,000</span></div></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec fit"><div class="wrap"><h2 class="h1" data-en="Compare the three">세 향 나란히 보기</h2>
+      <div class="cmp-scroll"><table class="cmp"><thead><tr><th></th><th><a href="06_detail.html"><img src="../assets/img/usul/tomato_edp.jpg" alt=""><span data-en="Wild Tomato">야생토마토</span></a></th><th class=on><a href="06_detail_pepper.html"><img src="../assets/img/usul/pepper_edp.jpg" alt=""><span data-en="Green Pepper">그린페퍼</span></a></th><th><a href="06_detail_carrot.html"><img src="../assets/img/usul/carrot_edp.jpg" alt=""><span data-en="Carrot Blossom">캐롯블로썸</span></a></th></tr></thead><tbody><tr><th data-en="Family">계열</th><td data-en="Green Earthy">그린 얼씨</td><td class=on data-en="Green Spicy Musk">그린 스파이시 머스크</td><td data-en="Citrus Green Floral">시트러스 그린 플로럴</td></tr><tr><th data-en="Feels">느낌</th><td data-en="Fresh, moist, a little wild">싱그럽고 촉촉한, 조금은 야생적인</td><td class=on data-en="Crisp and clean, a little warm at the end">청량하고 깨끗한, 끝은 살짝 따뜻한</td><td data-en="Bright, sheer, light on the skin">밝고 투명한, 가볍게 흐르는</td></tr><tr><th data-en="Best for">추천</th><td data-en="Summer evenings · small gatherings">여름 저녁&nbsp;· 가까운 모임</td><td class=on data-en="Midsummer days · work and meetings">한여름 낮&nbsp;· 출근&nbsp;· 미팅</td><td data-en="Spring outings · brunch · a first perfume">봄 나들이&nbsp;· 브런치&nbsp;· 처음 쓰는 향수</td></tr><tr><th data-en="Top">첫 향</th><td data-en="Crushed tomato leaf, green stem sap">갓 딴 토마토의 푸른 꼭지와 붉은 과육</td><td class=on data-en="Crisp green pepper, cool eucalyptus, green herbal air">초록 열매와 씨앗이 터지는 청량한 첫인상</td><td data-en="Zesty grapefruit peel, refreshing orange, lemon citrus zest">자몽과 오렌지, 레몬이 터뜨리는 환한 시트러스</td></tr><tr><th data-en="Base">잔향</th><td data-en="Mineral soil, vetiver root, resinous olibanum, musk haze">나무의 깊이 위로 남는 따뜻한 잔향</td><td class=on data-en="Sheer skin musk, soft amber, gentle cedarwood">화이트 머스크와 앰버가 남기는 부드러운 살내음</td><td data-en="Ambrette musk, gentle patchouli, warm sandalwood">암브레트 머스크와 패츌리, 샌달우드의 부드러운 여운</td></tr></tbody></table></div></div></section>
+    <section class="sec tight"><div class="wrap faq-mini"><h2 class="h1" data-en="Before you buy">구매 전에 확인하세요</h2><details><summary data-en="How long is delivery?">배송은 얼마나 걸리나요?</summary><p data-en="Paid before 2pm on weekdays ships same day and arrives in 1–2 days.">평일 오후 2시 이전 결제 건은 당일 출고되며, 출고 후 1–2일 안에 받아보실 수 있습니다.</p></details><details><summary data-en="Can I return it?">교환&nbsp;· 환불이 되나요?</summary><p data-en="Contact us within 7 days. Unopened products only.">받은 날부터 7일 안에 1:1 문의로 접수해 주세요. 개봉하지 않은 제품에 한해 가능합니다.</p></details><details><summary data-en="Do you gift wrap?">선물 포장이 되나요?</summary><p data-en="Every order ships in a pattern box; card (30 characters) and ribbon are free.">모든 주문은 USUL 패턴 박스에 담기며, 메시지 카드(30자 이내)와 리본을 무료로 추가하실 수 있습니다.</p></details></div></section>
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<div id="buybar" class="buybar"><img src="../assets/img/usul/pepper_edp.jpg" alt=""><p><b></b><span></span></p><button class="btn red" type="button" data-buy data-en="BUY NOW">바로 구매</button></div>
+<script src="../js/pages/06_detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+/* ==========================================================================
+   06_detail.css — 06 제품 상세 (야생토마토 기준) 전용 스타일
+   * 그린페퍼 · 캐롯블로썸 상세도 같은 HTML 을 복사해 사진 · 글자만 바꾸면 됩니다.
+   ========================================================================== */
+.sec.tight.pdp-top{padding-top:calc(76px + clamp(24px,3vw,44px))}
+.crumb{margin:0 0 18px;color:#8C9499}
+.crumb a{color:#8C9499;border-bottom:1px solid #E3E6E8}
+.crumb span{margin:0 4px}
+.pdp-media .main img{mix-blend-mode:normal}
+.pdp-thumbs img{mix-blend-mode:normal}
+.pdp-info h1{font-size:clamp(26px,2.6vw,34px)}
+.pdp-info .line{font-size:15px;line-height:1.85}
+
+/* 노트 타임라인 */
+.ntl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);position:relative}
+.ntl:before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:#111111}
+.ntl li{position:relative;padding-top:30px}
+.ntl li:before{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:#C8352A}
+.ntl-k{font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.2em;font-weight:600;margin-right:10px}
+.ntl-t{font-size:12px;color:#8C9499}
+.ntl h3{font-size:clamp(18px,1.6vw,22px);margin:14px 0 8px}
+.ntl p{font-size:14px;line-height:1.8;color:#4a4a4a;margin:0}
+
+/* 이럴 때 추천 */
+.when{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px)}
+.when article{background:#F9FAF7;padding:clamp(20px,2.4vw,30px);border-radius:2px}
+.when-k{font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.2em;color:#4E7D32}
+.when h3{font-size:17px;margin:12px 0 8px}
+.when p{font-size:13.5px;line-height:1.8;color:#4a4a4a;margin:0}
+
+/* 다른 향 */
+.others{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:18px}
+.others a{display:flex;align-items:center;gap:18px;border-top:1px solid #111111;padding:16px 0}
+.others img{width:84px;height:84px;object-fit:cover;background:#F9FAF9}
+.others span{flex:1;font-size:17px;font-weight:600}
+.others b{display:block;font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.2em;color:#8C9499;font-weight:500;margin-bottom:4px}
+
+@media (max-width:1000px){.when{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.ntl,.when,.others{grid-template-columns:1fr}.ntl:before{display:none}}
+.pdp-info .eyebrow,.pdp-info .eyebrow span{font-size:11px;letter-spacing:.2em}
+
+/* ===== v8 추가 (2026-12-16) ===== */
+/* 한눈에 보기 (Aesop 상세의 요약 줄 구조 참고) */
+.pdp-glance{margin:22px 0 6px;padding:0;border-top:1px solid #E3E6E8}
+.pdp-glance>div{display:flex;gap:18px;padding:11px 0;border-bottom:1px solid #E3E6E8;font-size:14px}
+.pdp-glance dt{flex:0 0 64px;font-size:12px;color:#8C9499}
+.pdp-glance dd{margin:0;color:#222}
+
+/* 사진 위 대표 텍스트: 이름은 크게, 설명은 작게 */
+.pdp-band{position:relative;height:min(82vh,820px);min-height:460px;overflow:hidden;background:#1d160f}
+.pdp-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.pdp-band:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(150,30,20,.55) 0%,rgba(150,30,20,.15) 45%,transparent 70%)}
+.pdp-band-txt{position:absolute;z-index:1;left:clamp(20px,6vw,110px);bottom:clamp(36px,7vw,110px);right:20px;color:#fff}
+.pdp-band-k{margin:0 0 18px;font-family:"Montserrat",sans-serif;font-size:12px;font-weight:600;letter-spacing:.24em}
+.pdp-band-h{margin:0 0 22px;font-family:"Montserrat",sans-serif;font-size:clamp(64px,11vw,190px);font-weight:700;line-height:.88;letter-spacing:-.04em}
+.pdp-band-s{max-width:26em;margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.7;word-break:keep-all;opacity:.95}
+
+/* 짧은 이야기 */
+.pdp-story-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,6vw,100px); }
+.pdp-story figure{margin:0;aspect-ratio:4/5;background:#f4f1ec}
+.pdp-story figure img{object-position:28% 50%}
+.pdp-story-h{margin:18px 0 22px;font-size:clamp(28px,3.2vw,48px);font-weight:700;line-height:1.25;letter-spacing:-.035em;word-break:keep-all}
+.pdp-story p{max-width:42em;font-size:15px;line-height:1.95;color:#4a4a4a;word-break:keep-all}
+.pdp-story-q{margin-top:26px;font-size:18px!important;font-weight:600;color:#C8352A!important}
+
+/* STORY 글 : 오른쪽 정렬을 빼고 왼쪽(사진 옆)에서 시작 */
+.rv{text-align:left}
+.rv .eyebrow:after{display:none}   /* 작은 제목 옆 가는 선 숨김 */
+
+
+
+
+/* 상황별 추천 — 한 줄 요약 + 카드 */
+.when-lead{margin:14px 0 0;font-size:15px;color:#C8352A;font-weight:600;word-break:keep-all}
+/* 2026-12-23 : 2단 · 4:5 사진. 제목은 사진 아래(매거진형), 설명은 사진 안(포스터형)
+   → 마우스를 올리거나 사진을 누르면 아래쪽만 흐려지면서 설명 두 줄이 나옴 */
+.when{display:grid;grid-template-columns:1fr 1fr;gap:56px 28px;max-width:1120px;margin:0 auto}
+.when article,
+body[data-scent] .when article{padding:0;background:none}
+.when-photo{position:relative;display:block;width:100%;aspect-ratio:4/5;margin:0 0 20px;padding:0;border:0;overflow:hidden;cursor:pointer}
+.when-photo:focus-visible{outline:2px solid #1F3B2D;outline-offset:3px}
+
+.when-desc{position:absolute;left:0;right:0;bottom:0;padding:110px 32px 30px;color:#FFFFFF;font-size:18px;font-weight:500;line-height:1.7;text-align:left;word-break:keep-all;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;
+  background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.5) 45%,rgba(0,0,0,.2) 75%,rgba(0,0,0,0));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.3) 35px,rgba(0,0,0,.75) 70px,#000 100px);
+  mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.3) 35px,rgba(0,0,0,.75) 70px,#000 100px)}   /* 글자보다 살짝 위에서부터 천천히 선명해짐 */
+  
+.when-plus{position:absolute;z-index:1;right:20px;top:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);transition:transform .35s}   /* 누를 수 있다는 표시 */
+.when-plus::before,.when-plus::after{content:"";position:absolute;left:13px;top:19px;width:14px;height:2px;background:#111111}
+.when-plus::after{transform:rotate(90deg)}
+.when-photo.is-open .when-blur,.when-photo.is-open .when-desc{opacity:1;transform:none}
+.when-photo.is-open .when-plus{transform:rotate(45deg)}
+@media (hover:hover){
+  .when-photo:hover .when-blur,.when-photo:hover .when-desc{opacity:1;transform:none}
+  .when-photo:hover .when-plus{transform:rotate(45deg)}
+}
+.when article .when-k{display:block;margin:0 0 6px;font-size:15px;font-weight:600;letter-spacing:.1em;color:#C8352A}
+.when article h3{margin:0;font-size:28px;font-weight:700;line-height:1.35;color:#111111;word-break:keep-all}
+@media (max-width:700px){   /* 폰 : 한 줄에 하나씩 크게 */
+  .when{grid-template-columns:1fr;gap:40px}
+  .when-photo{margin-bottom:16px}
+  .when-desc{padding:104px 22px 24px;font-size:16px}
+  .when article h3{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){.when-blur,.when-desc,.when-plus{transition:none}}
+
+/* ===== 그린페퍼 · 캐롯블로썸 상세 (2026-12-16) =====
+06_detail_pepper.html · 06_detail_carrot.html 은 06_detail.html 과 같은 HTML 구조.
+<body data-scent="pepper|carrot"> 로 포인트 색만 바꿉니다. (토마토 = 기본 빨강) */
+body[data-scent="pepper"] .ntl li:before{background:#4E7D32}
+body[data-scent="pepper"] .pdp-band{background:#1b2414}
+body[data-scent="pepper"] .pdp-band:after{background:linear-gradient(90deg,rgba(32,62,22,.62) 0%,rgba(32,62,22,.18) 45%,transparent 70%)}
+body[data-scent="pepper"] .pdp-story-q,
+body[data-scent="pepper"] .when-lead,
+body[data-scent="pepper"] .when-k{color:#4E7D32!important}
+body[data-scent="pepper"] .pdp-story figure img{object-position:50% 50%}
+
+body[data-scent="carrot"] .ntl li:before{background:#D9732B}
+body[data-scent="carrot"] .pdp-band{background:#2a1a0f}
+body[data-scent="carrot"] .pdp-band:after{background:linear-gradient(90deg,rgba(150,70,18,.58) 0%,rgba(150,70,18,.16) 45%,transparent 70%)}
+body[data-scent="carrot"] .pdp-story-q,
+body[data-scent="carrot"] .when-lead,
+body[data-scent="carrot"] .when-k{color:#C9641F!important}
+body[data-scent="carrot"] .pdp-story figure img{object-position:60% 50%}
+
+/* ===== v14 (2026-12-16): 부향률 · 지속력 · 전성분 스펙 표 ===== */
+.pdp-spec{border-top:1px solid #EAE6DE;padding-top:clamp(40px,5vw,64px)}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #111;margin-top:24px}
+.spec-row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:18px 16px 18px 0;border-bottom:1px solid #E6E2DA;align-items:baseline}
+.spec-row dt{font:600 11.5px/1.5 "Montserrat","Pretendard",sans-serif;letter-spacing:.12em;color:#777}
+.spec-row dd{margin:0;font-size:14px;line-height:1.75;color:#1a1a1a;word-break:keep-all}
+.spec-row.wide{grid-column:1 / -1}
+@media (max-width:760px){.spec-grid{grid-template-columns:1fr}.spec-row{grid-template-columns:104px 1fr;padding-right:0}}
+
+
+/* ===== v16: 구매 영역 · 사용법 · 시향 · 비교 ===== */
+.pdp-media{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start}
+.pdp-media .main{grid-column:2;grid-row:1}
+.pdp-thumbs{grid-column:1;grid-row:1;flex-direction:column;margin:0}
+.pdp-thumbs button{flex:0 0 auto;width:72px}
+.bx-notes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 0 20px;margin:0}
+.bx-notes li{border-top:2px solid #111;padding-top:8px;font-size:12.5px;line-height:1.6;word-break:keep-all}
+.bx-notes b{display:block;font:600 10px Montserrat,sans-serif;letter-spacing:.16em;margin-bottom:2px}
+.bx-opts{display:grid;gap:8px;margin-bottom:16px}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid #dfe1e3;padding:13px 14px;cursor:var(--cur-link,pointer)}
+.opt:has(input:checked){border-color:#111;box-shadow:inset 0 0 0 1px #111}
+.opt input{accent-color:#111;margin:0}
+.opt span{flex:1}.opt b{display:block;font-size:14px}.opt small{display:block;font-size:12px;color:#6b7176;word-break:keep-all}
+.opt em{font:500 14px Montserrat,sans-serif;font-style:normal}
+.bx-total{margin-left:auto;font:600 22px Montserrat,sans-serif}
+.pdp-acts .btn.line{flex:1}
+.bx-perks{list-style:none;margin:4px 0 14px;padding:0;background:#F9FAF7}
+.bx-perks li{padding:10px 14px;font-size:12.5px;border-bottom:1px solid #e8eae4;word-break:keep-all}
+.bx-perks a{text-decoration:underline;text-underline-offset:3px}
+#bxGift{display:flex;align-items:center;gap:12px;font-weight:600}
+#bxGift img{width:56px;height:56px;object-fit:cover}
+.bx-free{font-size:13px;text-decoration:underline;text-underline-offset:3px;margin:0 0 16px}
+@media (min-width:1001px){.pdp-info{padding-right:84px}}
+.wear-in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,6vw,90px);align-items:center; transform: translateY(-50px); }
+.wear-in>img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.wear{padding:0 0 0 20px}.wear li{border-bottom:1px solid #e3e6e8;padding:16px 0 16px 8px}
+.wear h3{margin:0 0 4px;font-size:17px}.wear p{margin:0;font-size:14px;color:#4a4a4a}
+.try{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.try>*{display:block;text-align:left;background:#fff;border:1px solid #e3e6e8;padding:24px;cursor:var(--cur-link,pointer);font:inherit}
+.try>*:hover{border-color:#111}
+.try b{display:block;margin-bottom:8px}.try span{font-size:13.5px;color:#4a4a4a;line-height:1.7;word-break:keep-all}
+.cmp-scroll{overflow-x:auto}
+.cmp{width:100%;min-width:560px;border-collapse:collapse;table-layout:fixed;margin-top:20px}
+.cmp th,.cmp td{border-bottom:1px solid #e3e6e8;padding:13px 10px;font-size:13.5px;text-align:center;vertical-align:middle;word-break:keep-all}
+.cmp tbody th{font-weight:500;color:#8c9499}
+.cmp .on{background:#F9FAF7}
+.cmp thead img{width:100%;max-width:120px;aspect-ratio:4/5;object-fit:cover;display:block;margin:0 auto 8px}
+.faq-mini{max-width:860px}
+.faq-mini details{border-bottom:1px solid #e3e6e8;padding:15px 0}.faq-mini summary{cursor:var(--cur-link,pointer);font-weight:600}
+.faq-mini p{font-size:14px;color:#4a4a4a;margin:10px 0 0}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:flex;align-items:center;gap:14px;background:#fff;border-top:1px solid #111;padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+.buybar.on{transform:none;visibility:visible}
+.buybar img{width:46px;height:46px;object-fit:cover}
+.buybar p{flex:1;margin:0;font-size:13px;min-width:0}.buybar b,.buybar span{display:block}
+.buybar .btn{min-width:130px}
+@media (max-width:760px){.wear-in,.try{grid-template-columns:1fr}.pdp-media{grid-template-columns:1fr}.pdp-media .main{grid-column:1}.pdp-thumbs{grid-column:1;grid-row:2;flex-direction:row}.pdp-thumbs button{width:64px}}
+
+/* ----- 2026-12-17 노트 단계 이름 CRUSH · VEIN · GROUND (= TOP · MIDDLE · BASE 순서 그대로) ----- */
+.ntl-en{font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:11px!important;letter-spacing:.12em;line-height:1.7!important;color:#8C9499!important;margin:0 0 12px!important}
+html[lang="en"] .ntl-en{display:none}
+.ntl-meta{display:flex;flex-wrap:wrap;gap:12px 48px;margin:clamp(32px,4vw,52px) 0 0;padding-top:22px;border-top:1px solid #d9dcde}
+.ntl-meta div{display:flex;align-items:baseline;gap:14px}
+.ntl-meta dt{font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.2em;font-weight:600;color:#8C9499}
+.ntl-meta dd{margin:0;font-size:clamp(15px,1.3vw,18px)}
+
+/* ===== v36 (2026-12-18) 2차 멘토링: 상세 첫 화면 =====
+   ① 100% 배율에서 첫 화면이 잘리지 않게: 큰 사진 높이를 화면 높이에 맞춤(4:5 유지)
+   ② 사진 · 설명을 한 묶음으로 가운데 정렬 → 한쪽으로 쏠려 보이지 않게
+   ③ NO. 01 · EAU DE PARFUM 줄을 아래 구분선 길이에 맞춤
+   (모바일 · 태블릿 1000px 이하는 그대로) */
+@media (min-width:1001px){
+  .pdp-top{--pdp-h:clamp(420px,calc(100svh - 215px),960px)}
+  .pdp-top>.wrap{display:grid;grid-template-columns:minmax(0,auto);justify-content:center}
+  .pdp-top .pdp{grid-template-columns:auto minmax(0,680px);gap:clamp(48px,5vw,96px)}
+  .pdp-top .pdp-media .main{width:calc(var(--pdp-h) * .8);height:var(--pdp-h);max-width:none;aspect-ratio:auto}
+  .pdp-top .pdp-info{padding-right:0}
+  .pdp-top .pdp-info .eyebrow.line:after{max-width:none}
+}
+
+/* 12/18 v45 예지님: '이렇게 뿌려 보세요' — 오른쪽 글을 살짝 위로, 그 아래 1 · 2 · 3 픽토그램 (07 기프트 .gx-ic 와 같은 선 스타일) */
+.wear-in>div{align-self:center;transform:translateY(-2%)}
+.wear-ic{list-style:none;display:flex;gap:16px;margin:clamp(28px,4vh,48px) 0 0;padding:0 0 0 28px}
+.wear-ic li{display:flex;flex-direction:column;align-items:center;gap:12px; display: none;}
+.wear-ic-c{display:inline-flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;background:#fff;border:1px solid #D9DED6;color:rgb(14,77,27);}
+.wear-ic-c svg{width:52px;height:52px }
+.wear-ic b{font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;color:#111}
+@media (max-width:760px){ .wear-ic{padding:0}.wear-ic-c{width:76px;height:76px}.wear-ic-c svg{width:38px;height:38px} }
+/* 12/18 v45 예지님: 왼쪽 시향지 사진도 1920×1080 한 화면에 전체가 보이게 (원본 3:4, 잘림 없음) */
+.wear-in>img{aspect-ratio:3/4;width:auto;max-width:100%;height:min(calc(100vh - 200px),860px);object-fit:contain;justify-self:end}
+.pdp-wear{padding-top:clamp(36px,4vw,60px);padding-bottom:clamp(36px,4vw,60px)}
+
+.pdp-wear li {list-style-type: none; text-align: center; margin: 20px 0; border-bottom: none; margin-right: 90px;}
+.pdp-wear li h3 {display: inline;}
+.pdp-wear li div { width: 120px; height: 120px; border: 0px solid #395c25; border-radius:  50%; margin: 0 auto 20px; display: flex; justify-content: center; align-items: center;}
+.pdp-wear li div img{ width: 80%; height: 80%; object-fit: contain; object-position: center; filter: opacity(0.8) ;  }
+
+.pdp-wear .wear {display: flex; justify-content: space-between; margin-top: 60px;}
+
+
+.pdp-wear .wrap .wear  p { display: none;}
+
+@media (max-width:1200px){
+
+.wear-in>img { margin: 250px auto 50px;}
+.wear-in{display: block;}
+.wear li { margin-right: 10%;}
+.wear-in>img { display: none;}
+
+}
+
+/* ===== v47: 사용 방법 섹션 — 기존 픽토그램 + 설명 문구 조율 ===== */
+.pdp-wear {
+  padding-top: 64px;
+  padding-bottom: 64px;
+  background: #fff;
+}
+.pdp-wear .wear-in {
+  display: grid;
+  grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+}
+.pdp-wear .wear-in > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  justify-self: center;
+  margin: 0;
+}
+.pdp-wear .wear-content {
+  min-width: 0;
+  align-self: center;
+  transform: none;
+}
+.pdp-wear .wear-content > .h1 { transform: translateY(-30px);
+  margin: 0 0 42px;
+  text-align: left;
+}
+.pdp-wear .wear {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 26px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pdp-wear .wear > li {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.pdp-wear .wear-icon {
+  width: clamp(76px, 7.2vw, 104px);
+  height: clamp(76px, 7.2vw, 104px);
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pdp-wear .wear-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
+.pdp-wear .wear-no {
+  display: block;
+  margin: 0 0 7px;
+  color: #171717;
+  font: 500 15px/1.4 "Montserrat", "Poppins", sans-serif;
+  letter-spacing: .16em;
+}
+.pdp-wear .wear li h3 {
+  display: block;
+  margin: 0 0 10px;
+  color: #171717;
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.pdp-wear .wear li p,
+.pdp-wear .wrap .wear p {
+  display: block !important;
+  width: 100%;
+  margin: 0;
+  color: #1b2414;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.75;
+  word-break: keep-all;
+  text-align: center;
+}
+@media (max-width: 1200px) {
+  .pdp-wear .wear-in {
+    grid-template-columns: minmax(220px, 4fr) minmax(0, 8fr);
+    gap: 32px;
+    
+  }
+  .pdp-wear .wear-in > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 620px;
+    margin: 0;
+  }
+  .pdp-wear .wear { gap: 14px; }
+}
+@media (max-width: 760px) {
+  .pdp-wear { padding-top: 52px; padding-bottom: 52px; }
+  .pdp-wear .wear-in { grid-template-columns: 1fr; gap: 34px; }
+  .pdp-wear .wear-in > img { display: none; }
+  .pdp-wear .wear-content > .h1 { margin-bottom: 32px; text-align: left; }
+  .pdp-wear .wear { grid-template-columns: 1fr; gap: 30px; }
+  .pdp-wear .wear > li { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 18px; align-items: center; text-align: left; }
+  .pdp-wear .wear-icon { grid-column: 1; grid-row: 1 / span 3; width: 76px; height: 76px; margin: 0; }
+  .pdp-wear .wear-no { grid-column: 2; margin: 0 0 3px; text-align: left; }
+  .pdp-wear .wear li h3 { grid-column: 2; margin: 0 0 5px; text-align: left; font-size: 15px; }
+  .pdp-wear .wear li p,
+  .pdp-wear .wrap .wear p { grid-column: 2; text-align: left; font-size: 12.5px; }
+}
+
+/* ----- 2026-12-23: 폰에서 이야기 글이 좁은 칸에 세로로 쌓이던 것 → 사진 위, 글 아래로 넓게 ----- */
+@media (max-width:700px){
+  .pdp-story-in{grid-template-columns:1fr;gap:28px}
+  .pdp-story .rv > *{text-align:left}
+  .pdp-story p{max-width:none;font-size:16px;line-height:1.8}
+}
+
+/* 마우스를 쓰는 기기(PC)에서만 + / X 표시 숨기기 */
+@media (hover:hover){
+  .when-plus{display:none}
+}
+
+/* ===== 2026-12-23 : 한 화면 맞춤 (PC) — 100vh = 화면 높이, 76px = 헤더 ===== */
+/* 상품 고르는 줄(.buybar)이 아래에 70px 떠 있어서 그만큼 더 뺌 */
+@media (min-width:1025px) and (min-height:600px){
+  .fit{min-height:calc(100vh - 146px)}
+  /* 첫 화면(.pdp-top)은 한 화면에 억지로 맞추지 않음 : 왼쪽 사진 / 오른쪽 설명 + 구매를 세로로 */
+  .sec.tight.pdp-top.fit{scroll-snap-align:none;justify-content:flex-start}
+
+  .pdp-band.fit{height:calc(100vh - 146px);min-height:0}
+  .fit .pdp-story-in{grid-template-columns:auto 1fr}
+  .pdp-story.fit figure{height:calc(100vh - 210px);width:calc((100vh - 210px) * .8);aspect-ratio:auto}
+  /* 이럴 때 추천 : 한 화면에 두 장씩 */
+  .sec.fit:has(.when){justify-content:flex-start;padding-bottom:0}
+  .fit:has(.when) .sec-head{margin-bottom:18px}
+  .fit .when-lead{margin-top:4px}
+  .fit .when{grid-template-columns:auto auto;justify-content:center;column-gap:40px;row-gap:170px;padding-bottom:130px}
+  .fit .when-photo{width:calc((100vh - 400px) * .8);height:calc(100vh - 400px);aspect-ratio:auto;margin-bottom:12px}
+  .fit .when article{scroll-snap-align:start;scroll-margin-top:75px}
+  .fit .when article:nth-child(-n+2){scroll-snap-align:none}
+  .fit .when-desc{padding:80px 20px 20px;font-size:16px}
+  .fit .when article h3{font-size:22px}
+  .pdp-wear.fit .wear-in{transform:none}
+  .pdp-wear.fit .wear-in > img{height:calc(100vh - 220px);width:auto;max-height:none}
+  /* 같은 향으로 */
+  .fit:has(.pcard) .sec-head{margin-bottom:16px}
+  .fit .sets .pcard{height:calc(100vh - 320px)}
+  .fit .sets .pcard-media{flex:1;min-height:0;aspect-ratio:auto}
+  .fit .sets .pcard-media img{object-fit:contain}
+  .fit .sets .pcard-body{flex:0 0 auto;gap:4px;padding-top:10px}
+  .fit .sets .pcard-foot{padding-top:6px}
+  .fit .cmp{margin-top:12px}
+  .fit .cmp th,.fit .cmp td{padding:9px 10px}
+  .fit .cmp thead img{max-width:none;width:auto;height:calc(100vh - 640px);min-height:70px;max-height:150px}
+}
+
+/* ===== 2026-12-23 회의록 : 원료 사진 3장 톤을 기존 사이트 사진(흙 위의 채소)과 비슷하게 =====
+   원본 사진은 그대로 두고 화면에서만 조정합니다. 되돌리려면 이 세 줄을 지우세요. */
+img[src*="tomato_1.png"]{filter:saturate(.84) brightness(.97) contrast(.96)}
+img[src*="green_1.png"]{filter:saturate(.8) brightness(1.12) contrast(.86)}
+img[src*="carrot_1.png"]{filter:saturate(.82) brightness(.94) contrast(.98)}
+
+
+/* ===== 2026-12-23 : 상품 글자를 사진 왼쪽 끝에 맞춤 =====
+   사진 높이를 정하고, 너비는 사진 비율만큼(향수 4:5, 핸드크림 · 디퓨저 3:4) → 글자 칸도 같은 너비 */
+@media (min-width:1025px) and (min-height:600px){
+  .fit .sets .pcard{align-items:center}
+  .fit .sets .pcard-media{flex:none;height:calc(100vh - 420px);width:calc((100vh - 420px) * .8)}
+  .fit .sets .pcard-body{box-sizing:border-box;width:calc((100vh - 420px) * .8)}
+  .fit .sets .pcard:has(.hover[src*="hand_"]) .pcard-media{width:calc((100vh - 420px) * .75)}
+  .fit .sets .pcard:has(.hover[src*="hand_"]) .pcard-body{width:calc((100vh - 420px) * .75)}
+  .fit .sets .pcard:has(.hover[src*="diffuser"]) .pcard-media{height:calc(100vh - 420px);width:calc((100vh - 420px) * .75)}
+  .fit .sets .pcard:has(.hover[src*="diffuser"]) .pcard-body{width:calc((100vh - 420px) * .75)}
+}
+
+/* 2026-12-23 : '같은 향으로' 상품 사진과 글자 사이 간격 20px */
+@media (min-width:1025px) and (min-height:600px){
+  .fit .sets .pcard{height:calc(100vh - 310px)}
+  .fit .sets .pcard-body{padding-top:20px}
+}
+
+/* 2026-12-23 : '같은 향으로' 흰 배경틀을 사진 크기에 맞춤 (사진 옆 · 글자 뒤의 흰 바탕 없앰) */
+.fit .sets .pcard{background:transparent}
+@media (min-width:1025px) and (min-height:600px){
+  .fit .sets .pcard-media img{object-fit:cover}      /* 사진이 틀을 빈틈없이 채움 */
+  .fit .sets .pcard-en{white-space:nowrap}
+}
+
+/* 2026-12-23 : 휴대폰에서 장바구니 · 바로 구매 버튼이 납작해지던 것 */
+@media (max-width:760px){
+  .pdp-acts .btn,.pdp-acts .btn.line{flex:none;width:100%;height:52px;margin:0}
+}

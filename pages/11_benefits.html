@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/11_benefits.html — 11 베네핏   ·   담당 쉬운 단계 · 콘텐츠 담당 담당 A (글자 · 쿠폰 코드)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 쉬운 단계 (개발 콘텐츠 담당)
+     이 파일은 [베네핏] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · 런칭 베네핏 4개 · 첫 구매 10% 쿠폰 코드(USUL10).
+       · 쿠폰 코드는 두 곳(#couponCode 글자와 data-copy="USUL10")을 같이 바꿔 주세요.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>베네핏 — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/11_benefits.css">
+</head>
+<body data-theme="usul" data-page="benefit" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 11 베네핏  ·  담당 쉬운 단계 · 콘텐츠 담당 담당 A
+     ========================================================================== -->
+<main id="main" class="main" data-page="benefit">
+
+  <!-- ===== [콘텐츠·문구 중심] 여기 글자/사진 파일명만 바꾸시면 됩니다 ===== -->
+  <!-- ===== 여기부터 [쉬운 단계 · 콘텐츠 담당 담당 A] 수정 구역 ===== -->
+
+    <!-- [1/3] 혜택은 늘 보이게  —  글자 4곳
+      ▶ 콘텐츠·문구 가이드: 이 안의 ‘한국어 글자’만 바꾸세요. < > 괄호 · class= 는 그대로 둡니다.
+      -->
+    <header class="phead">
+      <div class="wrap">
+        <p class="eyebrow line"><span class="no">11</span><span>BENEFIT</span></p>
+        <h1 class="h1" data-en="Benefits, always in sight">혜택은 늘 보이게</h1>
+        <p class="lead" data-en="Coupons, free scent cards, membership and events — on one page.">쿠폰&nbsp;· 무료 시향지&nbsp;· 멤버십&nbsp;· 이벤트를 한 장에 모았습니다.</p>
+      </div>
+    </header>
+
+    <!-- [2/3] 처음 오신 분께, 네 가지  —  글자 18곳 · 사진 1장
+      ▶ 콘텐츠·문구 가이드: 이 안의 ‘한국어 글자’만 바꾸세요. < > 괄호 · class= 는 그대로 둡니다.
+      사진을 바꾸려면 ../assets/img/usul/ 폴더에서 model_tomato.jpg 을(를) 같은 이름으로 덮어쓰기.
+      -->
+    <section class="sec tight">
+      <div class="wrap">
+        <div class="ben-hero">
+          <img src="../assets/img/usul/benefit.png" alt="토마토를 안은 모델" loading="lazy" style="object-position:50% 26%">
+          <div class="ov">
+            <p class="eyebrow">LAUNCH BENEFITS</p>
+            <h2 class="h1" data-en="Four things for a first visit">처음 오신 분께, 네 가지</h2>
+          </div>
+        </div>
+        <div class="bens">
+          <article class="ben">
+            <span class="k">COUPON</span>
+            <p class="num">10%</p>
+            <h4 data-en="WELCOME COUPON">신규 회원 쿠폰</h4>
+            <p data-en="10% off your first order.<br>Issued at sign-up.">첫 구매에 바로 쓸 수 있는 10% 쿠폰. <br>가입 즉시 발급됩니다.</p>
+          </article>
+          <article class="ben">
+            <span class="k">SCENT</span>
+            <p class="num">3</p>
+            <h4 data-en="3 FREE SCENT CARDS">무료 시향지 3종</h4>
+            <p data-en="All three scents on paper, shipping included.<br>Add our Kakao channel and get a 5% coupon too.">야채 시향지 3종을 무료로(배송비 포함) 보내드립니다. <br>카카오 채널 친구 추가 시 5% 할인 쿠폰도 함께 드립니다.</p>
+          </article>
+          <article class="ben">
+            <span class="k">SHIP</span>
+            <p class="num">5<span class="num-man">만</span>+</p>
+            <h4 data-en="FREE SHIPPING 50,000+">5만&nbsp;원 이상 무료 배송</h4>
+            <p data-en="Free shipping on orders over 50,000 KRW.<br>(3,000 KRW otherwise)">5만&nbsp;원 이상 구매&nbsp;시 모든 주문의 배송비가 무료입니다. <br>(미만 3,000원)</p>
+          </article>
+          <!-- 기존 usul.kr 멤버십(USULer · SILVER · BLACK · CREW)으로 교체 — 원래 시안의 '리추얼 멤버십'은 기존 사이트에 없던 내용이라 바꿈 -->
+          <article class="ben">
+            <span class="k">MEMBERSHIP</span>
+            <p class="num">4</p>
+            <h4 data-en="MEMBERSHIP">등급별 멤버십</h4>
+            <p data-en="USULer · SILVER · BLACK · CREW.<br>Monthly coupons by tier, plus a birthday coupon for every tier.">USULer&nbsp;· SILVER&nbsp;· BLACK&nbsp;· CREW 4등급. <br>등급에 따라 매달 할인 쿠폰과 생일 쿠폰을 드립니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- [추가] 기존 usul.kr 'LAUNCH BENEFITS'에 있던 혜택을 그대로 옮김 (기획서: LAUNCH BENEFITS · EVENTS → 베네핏 통합)
+         사은품은 사진 카드(<article class="gift">) 한 장씩, 리뷰 · 멤버십은 목록(<li>)으로 정리.
+         사진을 바꾸려면 ../assets/img/usul/ 의 파일 이름만 바꾸세요. 모양은 css/pages/11_benefits.css -->
+    <section class="sec ben-more">
+      <div class="wrap ben-in">
+        <div class="fit">   <!-- 한 화면 : 01 구매 금액별 -->
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow line"><span class="no">MORE</span><span>LAUNCH GIFT&nbsp;· EVENTS</span></p>
+            <h2 class="h1">구매할 때 함께 드려요</h2>
+          </div>
+          <p class="side tiny">사은품 기준은 최종 결제금액입니다.</p>
+        </div>
+        <p class="eyebrow line gift-sub"><span class="no">01</span><span>LAUNCH GIFT&nbsp;· 구매 금액별</span></p>
+        <div class="gifts">
+          <article class="gift">
+            <div class="gift-ph"><img src="../assets/img/usul/tote.jpg" alt="시그니처 토트백 S를 든 모델" loading="lazy"></div>
+            <p class="gift-k">10만&nbsp;원 이상 구매&nbsp;시</p>
+            <h4 class="gift-v">시그니처 토트백&nbsp;(S) 증정</h4>
+            <p class="gift-n">46,000원 상당&nbsp;· 15만&nbsp;원 미만 결제&nbsp;시</p>
+          </article>
+          <article class="gift">
+            <div class="gift-ph"><img src="../assets/img/usul/tote_b.jpg" alt="시그니처 토트백 L" loading="lazy"></div>
+            <p class="gift-k">15만&nbsp;원 이상 구매&nbsp;시</p>
+            <h4 class="gift-v">시그니처 토트백&nbsp;(L) 증정</h4>
+            <p class="gift-n">68,000원 상당</p>
+          </article>
+        </div>
+        </div>
+        <div class="fit">   <!-- 한 화면 : 02 제품별 -->
+        <p class="eyebrow line gift-sub"><span class="no">02</span><span>WITH PURCHASE&nbsp;· 제품별</span></p>
+        <div class="gifts four">
+          <article class="gift">
+            <div class="gift-ph"><img src="../assets/img/usul/tomato_set_b.jpg" alt="향수 패키지" loading="lazy"></div>
+            <p class="gift-k">향수 구매&nbsp;시</p>
+            <h4 class="gift-v">디스커버리 1종 + 핸드 전용 10% 할인 쿠폰</h4>
+            
+          </article>
+          <article class="gift">
+            <div class="gift-ph is-white"><img src="../assets/img/usul/discovery_b.jpg" alt="디스커버리 세트" loading="lazy"></div>
+            <p class="gift-k">디스커버리 세트&nbsp;· 핸드 단품 구매&nbsp;시</p>
+            <h4 class="gift-v">정품 향수 10,000원 할인 쿠폰</h4>
+            <p class="gift-n">정품 향수(본품)에만 사용</p>
+          </article>
+          <article class="gift">
+            <div class="gift-ph"><img src="../assets/img/usul/trio.jpg" alt="핸드 세럼 크림 트리오" loading="lazy"></div>
+            <p class="gift-k">핸드 트리오 구매&nbsp;시</p>
+            <h4 class="gift-v">디스커버리 세트(3종) + 쇼핑백&nbsp;(L) + 정품 향수 10,000원 할인 쿠폰</h4>
+            
+          </article>
+          <article class="gift">
+            <div class="gift-ph"><img src="../assets/img/usul/ritual_set_bag_s.jpg" alt="리추얼 세트와 쇼핑백 (S)" loading="lazy"></div>
+            <p class="gift-k">리추얼 세트 구매&nbsp;시</p>
+            <h4 class="gift-v">쇼핑백&nbsp;(S) 증정</h4>
+            
+          </article>
+        </div>
+        </div>
+        <div class="bl has-ph fit">
+          <div class="bl-head">
+            <div class="bl-ph"><img src="../assets/img/usul/pepper_set.jpg" alt="향수와 핸드 크림" loading="lazy"></div>
+            <p class="eyebrow line"><span class="no">03</span><span>REVIEW&nbsp;· REORDER</span></p>
+            <h3 class="bl-title">리뷰&nbsp;· 재구매</h3>
+            
+          </div>
+          <ul class="bl-list">
+            <li><span class="bl-k">텍스트 리뷰 (20자 이상)</span><span class="bl-v">적립금 1,000P</span><span class="bl-n"></span></li>
+            <li><span class="bl-k">사진&nbsp;· 동영상 첨부</span><span class="bl-v">1,000P 추가 적립</span><span class="bl-n">총 2,000P</span></li>
+            <li><span class="bl-k">향수 재구매</span><span class="bl-v">5,000원 할인 쿠폰</span><span class="bl-n"></span></li>
+            <li><span class="bl-k">핸드 재구매</span><span class="bl-v">3,000원 할인 쿠폰</span><span class="bl-n">단품&nbsp;· 트리오&nbsp;· 리추얼 세트</span></li>
+          </ul>
+        </div>
+        <!-- 12/18 v40: 등급별 멤버십 — usul.kr/shopinfo/membership.html 등급표 그대로 (explorer → USULer → SILVER → BLACK → CREW)
+             사진은 멤버십과 안 맞아 '재생성' 표시. 새 사진을 받으면 membership.jpg 로 넣고 src · ben-regen 만 바꾸세요. -->
+        <div class="bl has-ph mem fit">
+          <div class="bl-head">
+            <div class="bl-ph"><img src="../assets/img/usul/membership.png" alt="우슬 멤버십" loading="lazy"></div>
+            <p class="eyebrow line"><span class="no">04</span><span>MEMBERSHIP</span></p>
+            <h3 class="bl-title">등급별 멤버십</h3>
+            <p class="tiny">최근 12개월 구매 금액 기준&nbsp;· 매월 1일 등급 산정</p>
+          </div>
+          <div class="tiers">
+            <article class="tier t-explorer">
+              <p class="tier-en">explorer</p>
+              <p class="tier-c">가입&nbsp;· 구매 전</p>
+              <ul>
+                <li><span>월 할인 쿠폰</span><b>–</b></li>
+                <li><span>무료배송 쿠폰</span><b>–</b></li>
+                <li><span>생일 쿠폰</span><b>–</b></li>
+              </ul>
+            </article>
+            <article class="tier t-usuler">
+              <p class="tier-en">USULer</p>
+              <p class="tier-c">첫 구매&nbsp;· 10만&nbsp;원 미만</p>
+              <ul>
+                <li><span>월 할인 쿠폰</span><b>–</b></li>
+                <li><span>무료배송 쿠폰</span><b>–</b></li>
+                <li><span>생일 쿠폰</span><b>3,000원</b></li>
+              </ul>
+            </article>
+            <article class="tier t-silver">
+              <p class="tier-en">SILVER</p>
+              <p class="tier-c">10만&nbsp;원 이상</p>
+              <ul>
+                <li><span>월 할인 쿠폰</span><b>5%</b></li>
+                <li><span>무료배송 쿠폰</span><b>월 1장</b></li>
+                <li><span>생일 쿠폰</span><b>10%</b></li>
+              </ul>
+            </article>
+            <article class="tier t-black">
+              <p class="tier-en">BLACK</p>
+              <p class="tier-c">30만&nbsp;원 이상</p>
+              <ul>
+                <li><span>월 할인 쿠폰</span><b>6%</b></li>
+                <li><span>무료배송 쿠폰</span><b>월 2장</b></li>
+                <li><span>생일 쿠폰</span><b>15%</b></li>
+              </ul>
+            </article>
+            <article class="tier t-crew">
+              <p class="tier-en">CREW</p>
+              <p class="tier-c">60만&nbsp;원 이상</p>
+              <ul>
+                <li><span>월 할인 쿠폰</span><b>7%</b></li>
+                <li><span>무료배송 쿠폰</span><b>항상</b></li>
+                <li><span>생일 쿠폰</span><b>20%</b></li>
+              </ul>
+            </article>
+            <!-- 12/18 v42: 안내 문구 3개를 나눠 진한 글자로 (예지님: 연회색은 안 보임) -->
+            <ul class="tier-note">
+              <li><b>월 할인 쿠폰</b><span>5만&nbsp;원 이상 구매&nbsp;시 사용</span></li>
+              <li><b>생일 쿠폰</b><span>생일 7일 전 발급</span></li>
+              <li><b>explorer → USULer</b><span>1,000원 이상 첫 결제&nbsp;시</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [3/3] 첫 구매 10% 쿠폰  —  글자 7곳
+      ▶ 콘텐츠·문구 가이드: 이 안의 ‘한국어 글자’만 바꾸세요. < > 괄호 · class= 는 그대로 둡니다.
+      -->
+    <section class="sec ivory">
+      <div class="wrap two ben-in">
+        <div class="lft">
+          <p class="eyebrow line"><span class="no">COUPON</span><span>WELCOME 10%</span></p>
+          <h2 class="h1" data-en="10% off your first order">첫 구매 10% 쿠폰</h2>
+        </div>
+        <div class="rgt">
+          <p data-en="Paste the code into the coupon field in your bag. Valid on every product.">아래 코드를 복사해서 장바구니의 쿠폰 입력칸에 붙여넣으세요. 모든 제품에 사용할 수 있습니다.</p>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 20px"><span id="couponCode" style="font-family:var(--en);font-size:20px;letter-spacing:.18em;border:1px solid var(--ink);padding:12px 22px;user-select:all;-webkit-user-select:all">USUL10</span><button class="btn sm line" type="button" data-copy="USUL10" data-en="COPY">코드 복사</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [추가] 혜택 유의사항 — 기존 usul.kr 문구 그대로 (토트백 기한 날짜만 '기간 한정'으로 바꿈) -->
+    <section class="sec tight">
+      <div class="wrap ben-in">
+        <p class="eyebrow line"><span class="no">NOTICE</span><span>유의사항</span></p>
+        <ul class="ben-notice">
+          <li>쿠폰은 배송완료 후 자동 발급되며, 발급일로부터 30일 이내 사용 가능합니다. (재구매 쿠폰은 60일)</li>
+          <li>쿠폰은 주문 1건당 1장만 사용 가능합니다. (다른 쿠폰과 중복 사용 불가)</li>
+          <li>시그니처 토트백은 WHITE / BLACK 중 선택 가능하며, 소진 시 랜덤 증정됩니다.</li>
+          <li>토트백 증정은 회원당 1회, 기간 한정으로 적용됩니다.</li>
+          <li>사은품은 한정 수량으로 소진 시 조기 종료될 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+  <!-- ===== 여기까지 [쉬운 단계 · 콘텐츠 담당 담당 A] 수정 구역 ===== -->
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages/11_benefits.js"></script>
+</body>
+</html>

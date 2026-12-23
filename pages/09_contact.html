@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/09_contact.html — 09 1:1 문의   ·   담당 중간 단계 · 담당 B (문의 폼 화면)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 중간 단계 (HTML·CSS 가능)
+     이 파일은 [1:1 문의] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · 연락처 4줄(TEL·MAIL·HOUR·ADDR) · 문의 폼(이름 · 연락처 · 유형 · 내용).
+       · 전송 처리는 시안용(접수 완료 화면)이고, 실제 전송(Supabase)은 js/common.js 의 handleForm() 에서 켭니다.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>1:1 문의 — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/09_contact.css">
+</head>
+<body data-theme="usul" data-page="contact" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 09 1:1 문의  ·  담당 중간 단계 · 담당 B
+     ========================================================================== -->
+<main id="main" class="main" data-page="contact">
+
+  <!-- ===== [중간 단계] 카드·표 구조는 그대로 두고 글자·사진·class 만 바꾸세요 ===== -->
+  <!-- ===== 여기부터 [중간 단계 · 담당 B] 수정 구역 ===== -->
+
+    <!-- (2026-12-23) 회원가입처럼 가로 나열 : 왼쪽 = 제목 + 상담 카드 2칸씩 / 오른쪽 = 문의 폼 -->
+    <section class="phead ct-page">
+      <div class="wrap ct">
+        <div class="ct-left">
+        <!-- [1/3] 머리말 -->
+        <p class="eyebrow line"><span class="no">09</span><span>CONTACT</span></p>
+        <h1 class="h1" data-en="1:1 Contact">1:1 문의</h1>
+        <p class="lead" data-en="Choose the way that suits you. We reply on weekdays, 10:00–17:00.">편하신 방법을 골라 주세요. 평일 10:00–17:00에 답변드립니다.</p>
+
+    <!-- [2/3] (12/18) 상담 방법 카드 4개 — Aesop 문의 페이지처럼 채널마다 설명 + 운영 시간 + 바로가기.
+         1:1 TALK 창(js/common.js 29번)과 같은 메뉴를 씁니다. 글자만 바꾸려면 h3 · p · .cc-hr · .cc-go 를 고치세요. -->
+        <ul class="cc-grid">
+          <li class="cc">
+            <a class="cc-in" href="https://pf.kakao.com/_aXxdTX" target="_blank" rel="noopener">
+              <svg class="cc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c4.7 0 8.5 2.9 8.5 6.5s-3.8 6.5-8.5 6.5c-.8 0-1.6-.1-2.3-.3L6 19.5l1-3.4C5 15 3.5 13.1 3.5 11c0-3.6 3.8-6.5 8.5-6.5Z"/></svg>
+              <p class="cc-k">KAKAO TALK</p>
+              <h3 data-en="Chat on KakaoTalk">카카오톡 상담</h3>
+              <p class="cc-t" data-en="The quickest way to reach us. A scent guide replies in the chat.">가장 빠르게 닿는 방법이에요. 향 안내 담당자가 대화로 답변드립니다.</p>
+              <p class="cc-hr" data-en="Weekdays 10:00–17:00">평일 10:00–17:00</p>
+              <span class="cc-go" data-en="Open the channel ›">채널에서 상담하기 ›</span>
+            </a>
+          </li>
+          <li class="cc">
+            <a class="cc-in" href="tel:024570709">
+              <svg class="cc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.8 9.6 4l1.3 4-1.8 1.3a11 11 0 0 0 5.6 5.6l1.3-1.8 4 1.3.2 2.4c-.1 1.4-1.3 2.4-2.7 2.3C10.3 18.6 5.4 13.7 4.9 6.5 4.8 5.1 5.8 3.9 7.2 3.8Z"/></svg>
+              <p class="cc-k">CALL</p>
+              <h3 data-en="Call us">전화 상담</h3>
+              <p class="cc-t">02-457-0709</p>
+              <p class="cc-hr" data-en="Weekdays 10:00–17:00 · closed on holidays">평일 10:00–17:00&nbsp;· 공휴일 휴무</p>
+              <span class="cc-go" data-en="Call now ›">전화 걸기 ›</span>
+            </a>
+          </li>
+          <li class="cc">
+            <a class="cc-in" href="#write">
+              <svg class="cc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+              <p class="cc-k">WRITE</p>
+              <h3 data-en="Leave a message">문의 남기기</h3>
+              <p class="cc-t" data-en="For shipping, exchanges or scent questions. We reply by email.">배송&nbsp;· 교환&nbsp;· 향에 대한 궁금증을 남겨 주시면 이메일로 답변드립니다.</p>
+              <p class="cc-hr" data-en="Reply within 1 business day">1영업일 안에 답변</p>
+              <span class="cc-go" data-en="Write now ›">바로 작성하기 ›</span>
+            </a>
+          </li>
+          <li class="cc">
+            <a class="cc-in" href="02_store.html">
+              <svg class="cc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.4 4.1 5.6 7.4 5.6 10.4a5.6 5.6 0 0 1-11.2 0C6.4 10.4 8.6 7.1 12 3Z"/></svg>
+              <p class="cc-k">VISIT</p>
+              <h3 data-en="Smell in store">매장 시향</h3>
+              <p class="cc-t" data-en="666 Cheonho-daero, Gwangjin-gu, Seoul, #201">서울특별시 광진구 천호대로 666, #201</p>
+              <p class="cc-hr" data-en="Weekdays 10:00–17:00 · no reservation">평일 10:00–17:00&nbsp;· 예약 없이 방문</p>
+              <span class="cc-go" data-en="Scent store ›">시향 안내 보기 ›</span>
+            </a>
+          </li>
+        </ul>
+        </div>
+
+    <!-- [3/3] 문의 폼 (가로 2칸 배치). (2026-12-23) FAQ · 왼쪽 제목 · 협업 카드 삭제, 협업은 버튼으로만 -->
+        <div class="ct-box" id="write">
+          <h2 class="ct-h" data-en="Leave a message">문의 남기기</h2>
+            <form class="form" data-form="contact" novalidate="" aria-label="문의 남기기" data-en-label="Leave a message">
+              <p class="req-note"><b aria-hidden="true">*</b> <span data-en="Required field">필수 입력</span></p>
+              <div class="field is-req"><label for="c-name" data-en="NAME">이름</label><input id="c-name" aria-required="true" name="name" type="text" placeholder="성함" data-en-placeholder="Your name"><span class="err" data-en="Please enter your name.">이름을 입력해 주세요.</span></div>
+              <div class="field is-req"><label for="c-tel" data-en="PHONE ">연락처 </label><input id="c-tel" aria-required="true" name="tel" type="tel" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000"><span class="err" data-en="Please check your contact.">연락처를 확인해 주세요.</span></div>
+              <div class="field is-req"><label for="c-email" data-en="EMAIL">이메일</label><input id="c-email" aria-required="true" name="email" type="email" autocomplete="email" placeholder="name@mail.com"><span class="err" data-en="Please check your email.">이메일 주소를 확인해 주세요.</span></div>
+              <div class="field"><label for="c-type" data-en="TYPE">문의 유형</label><select id="c-type" name="type"><option data-en="Shipping">배송</option><option data-en="Exchange">교환&nbsp;· 환불</option><option data-en="Scent · Product">시향&nbsp;· 제품</option><option value="향 상담 요청" data-en="Scent consultation (we call you)">향 상담 요청 (전화로 안내)</option><option data-en="Gift wrap">선물 포장</option><option value="협업 · 입점 · 제휴" data-en="Partnership · Wholesale">협업&nbsp;· 입점&nbsp;· 제휴</option><option data-en="Other">기타</option></select></div>
+              <!-- (12/18 A안) '협업 · 입점 · 제휴'를 고르면 나타나는 칸 4개 — js/pages/09_contact.js (향 상담 요청 칸과 같은 방식) -->
+              <div class="cq-partner" id="c-partner" hidden>
+                <div class="field is-req"><label for="c-brand" data-en="BRAND · COMPANY">브랜드&nbsp;· 회사명</label><input id="c-brand" aria-required="true" name="brand" type="text" placeholder="브랜드 또는 회사 이름" data-en-placeholder="Brand or company name"><span class="err" data-en="Please enter your brand or company name.">브랜드&nbsp;· 회사명을 입력해 주세요.</span></div>
+                <div class="field"><label for="c-area" data-en="AREA">협업 분야</label><select id="c-area" name="area"><option data-en="Brand collaboration">브랜드 협업</option><option data-en="Retail · Wholesale">입점&nbsp;· 유통</option><option data-en="Space scenting">공간 향</option><option data-en="Corporate gifts">기업 선물</option><option data-en="Other">기타</option></select></div>
+                <div class="field"><label for="c-site" data-en="WEBSITE · SNS">웹사이트&nbsp;· SNS</label><input id="c-site" name="site" type="text" inputmode="url" placeholder="https:// 또는 @계정" data-en-placeholder="https:// or @handle"></div>
+                <div class="field cq-file"><span class="cq-file-k" data-en="PROPOSAL">제안서 첨부</span><div class="cq-file-row"><label class="cq-file-btn" for="c-file" data-en="Choose file">파일 선택</label><span class="cq-file-name" id="c-file-name" data-en="No file selected">선택된 파일 없음</span></div><input id="c-file" name="file" type="file" accept=".pdf,.ppt,.pptx,.jpg,.jpeg" class="cq-file-input"><p class="tiny" data-en="Attach a deck if you have one. (PDF · PPT · JPG, up to 10MB)">소개서나 제안서가 있다면 함께 보내 주세요. (PDF&nbsp;· PPT&nbsp;· JPG, 10MB 이하)</p></div>
+              </div>
+              <!-- (12/18) '향 상담 요청'을 고르면 나타나는 칸 (Diptyque 구매 상담처럼 연락받을 시간 받기) — js/pages/09_contact.js -->
+              <div class="field cq-time" id="c-time-field" hidden><label for="c-time" data-en="BEST TIME TO CALL">연락받을 시간</label><select id="c-time" name="time"><option data-en="Weekdays 10:00–12:00">평일 오전 10:00–12:00</option><option data-en="Weekdays 13:00–15:00">평일 오후 13:00–15:00</option><option data-en="Weekdays 15:00–17:00">평일 오후 15:00–17:00</option></select><p class="tiny" data-en="A scent guide will call you for about 15 minutes to find the scent that suits you.">향 안내 담당자가 약 15분 동안 전화로 어울리는 향을 함께 찾아 드립니다.</p></div>
+              <div class="field is-req cq-msg"><label for="c-msg" data-en="MESSAGE">문의 내용</label><textarea id="c-msg" aria-required="true" name="msg" placeholder="궁금한 점을 적어주세요." data-en-placeholder="Tell us what you need."></textarea><span class="err" data-en="Please write at least 10 characters.">내용을 10자 이상 적어주세요.</span></div>
+              <div class="cq-end">   <!-- 동의 + 보내기 버튼 한 줄 -->
+              <div class="cq-agree"><label class="check" style="margin:0"><input type="checkbox" name="agree"><span data-en="I agree to the collection and use of my personal data. (required)">개인정보 수집&nbsp;· 이용에 동의합니다. (필수)</span></label><a class="consent-link" href="policy.html#privacy" target="_blank" rel="noopener" data-en="View">보기</a></div>
+              <div class="cq-btns"><a class="btn line cq-go" id="partner" href="#c-type" onclick="var t=document.getElementById('c-type');if(t){t.value='협업 · 입점 · 제휴';t.dispatchEvent(new Event('change'));setTimeout(function(){var b=document.getElementById('c-brand');if(b)b.focus({preventScroll:true});},350);}" data-en="PROPOSE A COLLABORATION →">협업 제안하기 →</a><button class="btn red" type="submit" data-en="SEND MESSAGE">문의 보내기</button></div>   <!-- (2026-12-23) 협업 카드 삭제 → 버튼만 -->
+              </div>
+            </form>
+        </div>
+      </div>
+    </section>
+
+  <!-- ===== 여기까지 [중간 단계 · 담당 B] 수정 구역 ===== -->
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 상담 창 열기" aria-haspopup="dialog" aria-controls="talkpanel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages/09_contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/07_gift.html — 07 기프트 세트   ·   담당 중간 단계 · 담당 B (세트 카드 · 표)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 중간 단계 (HTML·CSS 가능)
+     이 파일은 [기프트 세트] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · 세트 3종(디스커버리 · 핸드 트리오 · 리추얼) · 포장 3가지 · 4문항 버튼.
+       · 세트 표(<table class="set-tbl">)의 구성·가격·포장 줄은 글자만 바꾸시면 됩니다.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>기프트 세트 — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/07_gift.css">
+</head>
+<body data-theme="usul" data-page="gift" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 07 기프트 세트  ·  담당 중간 단계 · 담당 B
+     ========================================================================== -->
+<main id="main" class="main" data-page="gift">
+
+  <!-- ===== [중간 단계] 카드·표 구조는 그대로 두고 글자·사진·class 만 바꾸세요 ===== -->
+  <!-- ===== 여기부터 [중간 단계 · 담당 B] 수정 구역 ===== -->
+
+    <!-- [1/2] 구성과 포장까지, 한눈에  —  글자 4곳
+      ▶ 중간 단계: 카드·표 한 덩어리를 복사해 늘릴 수 있습니다. class 와 닫는 태그를 함께 복사하세요.
+      -->
+    <header class="phead">
+      <div class="wrap">
+        <p class="eyebrow line"><span class="no">08</span><span>GIFT SETS</span></p>
+        <h1 class="h1" data-en="Contents and wrapping, at a glance">구성과 포장까지, 한눈에</h1>
+        <p class="lead" data-en="You do not need to know the scents. Choose a set, leave a line — we do the rest.">향을 몰라도 괜찮습니다. 세트를 고르고, 문장을 남기면 나머지는 저희가 합니다.</p>
+      </div>
+    </header>
+
+    <!-- [2/5] 기프트 세트 — 상품 먼저 (2026-12-23 : 장바구니 담기 버튼 추가, 구경하기는 작은 링크)
+      사진을 바꾸려면 ../assets/img/usul/ 폴더에서 discovery.jpg, trio_b.jpg, tomato_set.jpg 을(를) 같은 이름으로 덮어쓰기.
+      -->
+
+      <section class="gx-banner">
+      <a class="gx-banner-in" href="08_gift_finder.html">
+        <img src="../assets/img/usul/gift_banner.png" alt="" loading="lazy">
+        <span class="gx-banner-txt">
+          <span class="gx-banner-k">GIFT FOR SOMEONE</span>
+          <strong data-en="Want to give a gift to someone you love?">소중한 인연에게 선물이 필요하신가요?</strong>
+          <span class="gx-banner-s" data-en="Four questions, one minute — we pick the scent that suits them.">네 가지 질문, 1분이면 그&nbsp;사람에게 어울리는 향을 골라드려요.</span>
+          <span class="gx-banner-btn" data-en="FIND A SCENT GIFT →">향으로 선물 고르기 →</span>
+        </span>
+      </a>
+    </section>
+    
+    <section class="sec gx-sec">
+      <div class="wrap">
+        <div class="sets gx-sets">
+          <article class="set">
+            <a class="pcard-media" href="03_signature.html" style="aspect-ratio:1/1"><img class="base" src="../assets/img/usul/discovery.jpg" alt="디스커버리 세트" loading="lazy" data-en-alt="DISCOVERY SET"><img class="hover" src="../assets/img/usul/discovery_b.jpg" alt="" loading="lazy"></a>
+            <div class="pcard-body">
+              <p class="gx-kind" data-en="PERFUME TRIO">향수 3종</p>
+              <h3 class="pcard-ko"><a href="03_signature.html" data-en="DISCOVERY SET">디스커버리 세트</a></h3>
+              <p class="small" style="margin:0;color:#4a4a4a" data-en="Try all three side by side and choose one. For a first meeting with USUL.">세 향을 나란히 맡아보고 하나를 고르는 세트. <br>처음 USUL을 만나는 사람에게.</p>
+              <p class="gx-items" data-en="Wild Tomato · Green Pepper · Carrot Blossom 10&nbsp;mL">야생토마토&nbsp;· 그린페퍼&nbsp;· 캐롯블로썸 10&nbsp;mL</p>
+              <div class="gx-price">₩&nbsp;62,000</div>
+              <div class="gx-acts"><button class="btn gx-go" type="button" data-add="discovery-set" data-en="ADD TO BAG">장바구니 담기</button><a class="gx-look" href="03_signature.html" data-en="SEE THE 3 SCENTS →">세 가지 향 구경하기&nbsp;→</a></div>
+            </div>
+          </article>
+          <article class="set" data-cursor="hand"><!-- 12/18: 핸드크림 커서 -->
+            <a class="pcard-media" href="05_diffuser.html" style="aspect-ratio:1/1"><img class="base" src="../assets/img/usul/trio_b.jpg" alt="핸드 트리오" loading="lazy" data-en-alt="HAND TRIO"><img class="hover" src="../assets/img/usul/trio.jpg" alt="" loading="lazy"></a>
+            <div class="pcard-body">
+              <p class="gx-kind" data-en="HAND CREAM TRIO">핸드 크림 3종</p>
+              <h3 class="pcard-ko"><a href="05_diffuser.html" data-en="HAND TRIO">핸드 트리오</a></h3>
+              <p class="small" style="margin:0;color:#4a4a4a" data-en="All three hand care scents at once. Layers well with the matching perfume.">세 향의 핸드 케어를 한 번에. <br>같은 향의 퍼퓸과 레이어링하기 좋습니다.</p>
+              <p class="gx-items" data-en="Hand serum cream, three scents, 25&nbsp;g each">핸드 세럼 크림 3종 25&nbsp;g</p>
+              <div class="gx-price">₩&nbsp;84,000</div>
+              <div class="gx-acts"><button class="btn gx-go" type="button" data-add="hand-trio" data-en="ADD TO BAG">장바구니 담기</button><a class="gx-look" href="05_diffuser.html" data-en="SEE THE HAND CREAMS →">핸드 크림 구경하기&nbsp;→</a></div>
+            </div>
+          </article>
+          <article class="set">
+            <a class="pcard-media" href="06_detail.html" style="aspect-ratio:1/1"><img class="base" src="../assets/img/usul/tomato_set.jpg" alt="리추얼 세트" loading="lazy" data-en-alt="RITUAL SET"><img class="hover" src="../assets/img/usul/tomato_set_b.jpg" alt="" loading="lazy"></a>
+            <div class="pcard-body">
+              <p class="gx-kind" data-en="PERFUME + HAND CREAM">향수 + 핸드 크림</p>
+              <h3 class="pcard-ko"><a href="06_detail.html" data-en="RITUAL SET">리추얼 세트</a></h3>
+              <p class="small" style="margin:0;color:#4a4a4a" data-en="Perfume and hand cream in one scent — the ritual, complete.">향수와 핸드 크림을 같은 향으로. <br>가장 완성된 형태의 리추얼.</p>
+              <p class="gx-items" data-en="Eau de parfum 30&nbsp;mL · Hand serum cream 25&nbsp;g">오 드 퍼퓸 30&nbsp;mL&nbsp;· 핸드 세럼 크림 25&nbsp;g</p>
+              <div class="gx-price">₩&nbsp;117,000</div>
+              <div class="gx-acts"><button class="btn gx-go" type="button" data-add="ritual-set" data-en="ADD TO BAG">장바구니 담기</button><a class="gx-look" href="06_detail.html" data-en="SEE WILD TOMATO →">야생토마토 구경하기&nbsp;→</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- [3/5] 이벤트 배너 — 슬로건처럼 크게, 질문으로 클릭 유도 (사진: model_tomato.jpg) -->
+    
+
+    <!-- [4/5] 세트 구성 — 상품 아래로 옮긴 한눈 비교표 -->
+    <section class="sec gx-sec set_table">
+      <div class="wrap">
+        <div class="gx-head">
+          <p class="gx-k">WHAT'S INSIDE</p>
+          <h2 data-en="Set contents at a glance">세트 구성 한눈에</h2>
+        </div>
+        <div class="gx-tbl-wrap">
+          <table class="gx-tbl">
+            <thead><tr><th data-en="SET">세트</th><th data-en="CONTENTS">구성</th><th data-en="PRICE">가격</th><th data-en="WRAP">포장</th></tr></thead>
+            <tbody>
+              <tr><td><b data-en="Discovery Set">디스커버리 세트</b></td><td data-en="Wild Tomato · Green Pepper · Carrot Blossom, 10 mL each">야생토마토&nbsp;· 그린페퍼&nbsp;· 캐롯블로썸 10 mL</td><td>₩&nbsp;62,000</td><td data-en="Pattern box + message card">패턴 박스 + 메시지 카드</td></tr>
+              <tr data-cursor="hand"><td><b data-en="Hand Trio">핸드 트리오</b></td><td data-en="Hand serum cream, three scents, 25 g each">핸드 세럼 크림 3종 25 g</td><td>₩&nbsp;84,000</td><td data-en="Pattern box + message card">패턴 박스 + 메시지 카드</td></tr>
+              <tr><td><b data-en="Ritual Set">리추얼 세트</b></td><td data-en="Eau de parfum 30 mL + hand serum cream 25 g">오 드 퍼퓸 30 mL + 핸드 세럼 크림 25 g</td><td>₩&nbsp;117,000</td><td data-en="Pattern box + message card">패턴 박스 + 메시지 카드</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="sec gx-sec fit gx-bags">
+      <div class="wrap">
+        <!-- GIFT BAG (쇼핑백 · 토트백) — 쇼핑백 상품명·가격은 usul.kr 쇼핑백 카테고리 기준, 토트백은 11 베네핏의 증정 조건 그대로.
+             쇼핑백 사진(shopping_bag_s/l.jpg)은 자리용 합성 이미지 → 실제 상품 사진으로 같은 이름 덮어쓰기 -->
+        <div class="gx-head">
+          <p class="gx-k">GIFT BAG&nbsp;· SHOPPING BAG&nbsp;· TOTE</p>
+          <h2 data-en="Bags to carry the gift">선물을 담아 건네는 가방</h2>
+        </div>
+        <div class="sets four">
+          <article class="set">
+            <div class="pcard-media" style="aspect-ratio:1/1"><img class="base" src="../assets/img/usul/shopping_bag_s.jpg" alt="우슬 쇼핑백 (S)" loading="lazy" data-en-alt="USUL SHOPPING BAG (S)"></div>
+            <div class="pcard-body">
+              <p class="pcard-en">SHOPPING BAG&nbsp;· S</p>
+              <h3 class="pcard-ko" data-en="USUL SHOPPING BAG (S)">우슬 쇼핑백&nbsp;(S)</h3>
+              <p class="small" style="margin:0;color:#4a4a4a" data-en="A small bag for a single item or hand cream.">단품&nbsp;· 핸드 크림 선물에 맞는 작은 쇼핑백.</p>
+              <table class="set-tbl">
+                <tbody>
+                  <tr>
+                    <td data-en="PRICE">가격</td>
+                    <td>₩&nbsp;2,000</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="pcard-acts"><button class="btn red" type="button" data-add="shopping-bag-s" data-en="ADD TO ORDER">함께 담기</button></div>
+            </div>
+          </article>
+          <article class="set">
+            <div class="pcard-media" style="aspect-ratio:1/1"><img class="base" src="../assets/img/usul/shopping_bag_l.jpg" alt="우슬 쇼핑백 (L)" loading="lazy" data-en-alt="USUL SHOPPING BAG (L)"></div>
+            <div class="pcard-body">
+              <p class="pcard-en">SHOPPING BAG&nbsp;· L</p>
+              <h3 class="pcard-ko" data-en="USUL SHOPPING BAG (L)">우슬 쇼핑백&nbsp;(L)</h3>
+              <p class="small" style="margin:0;color:#4a4a4a" data-en="A larger bag for sets or several items together.">세트나 여러 제품을 함께 담는 큰 쇼핑백.</p>
+              <table class="set-tbl">
+                <tbody>
+                  <tr>
+                    <td data-en="PRICE">가격</td>
+                    <td>₩&nbsp;3,000</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="pcard-acts"><button class="btn red" type="button" data-add="shopping-bag-l" data-en="ADD TO ORDER">함께 담기</button></div>
+            </div>
+          </article>
+          <article class="set">
+            <div class="pcard-media" style="aspect-ratio:1/1"><img class="base" src="../assets/img/usul/tote.jpg" alt="시그니처 토트백 (S)를 든 모델" loading="lazy" data-en-alt="Model with the Signature Tote (S)"></div>
+            <div class="pcard-body">
+              <p class="pcard-en">SIGNATURE TOTE&nbsp;· S</p>
+              <h3 class="pcard-ko" data-en="SIGNATURE TOTE (S)">시그니처 토트백&nbsp;(S)</h3>
+              <p class="small" style="margin:0;color:#4a4a4a" data-en="WHITE or BLACK. A gift with purchase.">WHITE / BLACK 중 선택. 구매 금액별 증정품입니다.</p>
+              <table class="set-tbl">
+                <tbody>
+                  <tr>
+                    <td data-en="HOW">받는 법</td>
+                    <td data-en="Gift with purchases of ₩&nbsp;100,000+">10만&nbsp;원 이상 구매&nbsp;시 증정</td>
+                  </tr>
+                  <tr>
+                    <td data-en="VALUE">가치</td>
+                    <td data-en="Worth ₩&nbsp;46,000">46,000원 상당</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="pcard-acts"><a class="btn line" href="11_benefits.html" data-en="SEE BENEFITS">혜택 보기</a></div>
+            </div>
+          </article>
+          <article class="set">
+            <div class="pcard-media" style="aspect-ratio:1/1"><img class="base" src="../assets/img/usul/tote_b.jpg" alt="시그니처 토트백 (L)" loading="lazy" data-en-alt="Signature Tote (L)"></div>
+            <div class="pcard-body">
+              <p class="pcard-en">SIGNATURE TOTE&nbsp;· L</p>
+              <h3 class="pcard-ko" data-en="SIGNATURE TOTE (L)">시그니처 토트백&nbsp;(L)</h3>
+              <p class="small" style="margin:0;color:#4a4a4a" data-en="WHITE or BLACK. A gift with purchase.">WHITE / BLACK 중 선택. 구매 금액별 증정품입니다.</p>
+              <table class="set-tbl">
+                <tbody>
+                  <tr>
+                    <td data-en="HOW">받는 법</td>
+                    <td data-en="Gift with purchases of ₩&nbsp;150,000+">15만&nbsp;원 이상 구매&nbsp;시 증정</td>
+                  </tr>
+                  <tr>
+                    <td data-en="VALUE">가치</td>
+                    <td data-en="Worth ₩&nbsp;68,000">68,000원 상당</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="pcard-acts"><a class="btn line" href="11_benefits.html" data-en="SEE BENEFITS">혜택 보기</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- [5/5] 선물이 도착하기까지 — 포장 · 메시지 · 배송을 픽토그램으로 -->
+    <section class="sec ivory gx-sec fit">
+      <div class="wrap">
+        <div class="gx-head">
+          <p class="gx-k">HOW IT ARRIVES</p>
+          <h2 data-en="Straight to their hands">받는 사람에게 그대로</h2>
+        </div>
+        <ol class="gx-proc">
+          <li>
+            <span class="gx-ic"><img src="../assets/img/usul/perp.png" alt="" width="242" height="242" loading="lazy"></span>
+            <span class="gx-no">01</span>
+            <h3 data-en="Choose">고르기</h3>
+            <p data-en="Pick a set, or answer four questions in the gift finder.">세트를 고르거나, <br>4문항으로 향을 추천받으세요.</p>
+          </li>
+          <li>
+            <span class="gx-ic"><img src="../assets/img/usul/gift_1.png" alt="" width="242" height="242" loading="lazy"></span>
+            <span class="gx-no">02</span>
+            <h3 data-en="Pattern box">패턴 박스 포장</h3>
+            <p data-en="Every order ships in a USUL pattern box. No extra cost.">모든 주문은 USUL 패턴 박스에 담아 보냅니다. <br>추가 비용 없음.</p>
+          </li>
+          <li>
+            <span class="gx-ic"><img src="../assets/img/usul/letter.png" alt="" width="242" height="242" loading="lazy"></span>
+            <span class="gx-no">03</span>
+            <h3 data-en="Message card">손글씨 메시지 카드</h3>
+            <p data-en="Your message, written by hand. Up to 30 characters. Ribbon and engraving via 1:1 contact.">남긴 문장을 손으로 옮겨 적어 넣습니다. <br>(30자 이내). 리본&nbsp;· 각인은 1:1&nbsp;문의.</p>
+          </li>
+          <li>
+            <span class="gx-ic"><img src="../assets/img/usul/express.png" alt="" width="242" height="242" loading="lazy"></span>
+            <span class="gx-no">04</span>
+            <h3 data-en="Delivery">배송</h3>
+            <p data-en="Paid before 2pm on weekdays ships the same day, arriving in 1–2 days. Free over ₩&nbsp;50,000.">평일 오후 2시 이전 결제&nbsp;시 당일 출고, <br>1–2일 안에 도착. 5만&nbsp;원 이상 무료&nbsp;배송.</p>
+          </li>
+        </ol>
+        <div class="gx-btns"><a class="btn red" href="08_gift_finder.html" data-en="FIND BY 4 QUESTIONS">4문항으로 고르기</a><a class="btn line" href="09_contact.html" data-en="ASK ABOUT WRAPPING">포장 문의</a></div>
+      </div>
+    </section>
+
+
+  <!-- ===== 여기까지 [중간 단계 · 담당 B] 수정 구역 ===== -->
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages/07_gift.js"></script>
+</body>
+</html>

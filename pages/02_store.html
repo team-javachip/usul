@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/02_store.html — 02 시향 스토어   ·   담당 쉬운 단계 · 콘텐츠 담당 담당 B (글자 · 사진)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 쉬운 단계 (개발 콘텐츠 담당)
+     이 파일은 [시향 스토어] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · (12/17 3안 리메이크 · 김준민) 페이지 제목 아래 전부 새로 구성
+         [2] 무료 시향 키트 (키트 사진 + 4단계 + 선착순 + 신청 버튼)   ← 참고: 퍼퓸그라피 센츠하다 상단 · 우슬 공식몰 시향 키트
+         [3] 받기 전에 확인하세요 (조건 표)                         ← 참고: 퍼퓸그라피 조건 표 · 우슬 공식몰 유의사항
+         [4] 세 향 소개 (노트 3줄 = CRUSH · VEIN · GROUND)          ← 참고: 우슬 공식몰 THE VEGETABLE COLLECTION
+         [5] 시향지 3종 신청 폼 (#apply · 팀 기존 2단 구조 유지)     ← 08 결과에서 오면 관심 향 자동 선택 (블랑101 진단 → 바로 연결)
+         [6] 매장에서 맡기 (#visit · 사진 넘김 + 매장 정보)          ← 참고: 탬버린즈 스토어 · 북촌 설화수의 집 (※ 매장 사진은 AI 가상 이미지)
+         [7] 08 향으로 선물 고르기 연결 띠
+       · 동작은 js/pages/02_store.js, 모양은 css/pages/02_store.css (공용 파일은 건드리지 않음)
+       · 신청 폼은 시안용이라 실제로 전송되지 않습니다. 칸 이름·안내 문구는 이 파일에서 바꿉니다.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>시향 스토어 — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/02_store.css">
+</head>
+<body data-theme="usul" data-page="store" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 02 시향 스토어  ·  담당 쉬운 단계 · 콘텐츠 담당 담당 B
+     ========================================================================== -->
+<main id="main" class="main" data-page="store">
+
+  <!-- ===== [콘텐츠·문구 중심] 여기 글자/사진 파일명만 바꾸시면 됩니다 ===== -->
+  <!-- ===== 여기부터 [쉬운 단계 · 콘텐츠 담당 담당 B] 수정 구역 ===== -->
+
+    <!-- [1/3] 매장에서, 혹은 집에서  —  글자 4곳
+      ▶ 콘텐츠·문구 가이드: 이 안의 ‘한국어 글자’만 바꾸세요. < > 괄호 · class= 는 그대로 둡니다.
+      -->
+    <header class="phead">
+      <div class="wrap">
+        <p class="eyebrow line"><span class="no">02</span><span>SCENT STORE</span></p>
+        <h1 class="h1" data-en="In store, or at home">매장에서, 혹은 집에서</h1>
+        <p class="lead" data-en="You cannot smell through a screen. Try it two ways first — at home with vegetable-shaped scent cards, in store next to the ingredients.">향은 화면으로 맡을 수 없습니다. 두 가지 방법으로 먼저 맡아보세요. <br>집에서는 야채 모양 시향지로, 매장에서는 원료 옆에서.</p>
+      </div>
+    </header>
+
+    <!-- [2/7] 무료 시향 키트 — 키트 사진 + 4단계 + 선착순 + 신청 버튼
+      사진 : ../assets/img/usul/st_kit.jpg (야채 모양 시향지 + 봉투)
+      선착순 숫자 · 막대 길이는 시안용 예시입니다. (data-left · data-total 만 바꾸면 막대가 따라 움직임)
+      -->
+    <section class="sec tight st-kit fit">
+      <div class="wrap">
+        <div class="st-kit-grid">
+          <div class="st-kit-img rv"><img src="../assets/img/usul/st_kit.jpg" alt="봉투에 꽂힌 토마토 · 피망 · 당근 모양 시향지 3종" data-en-alt="Tomato, pepper and carrot shaped scent cards in an envelope"></div>
+          <div class="st-kit-txt">
+            <p class="eyebrow line"><span class="no">FREE</span><span>SCENT KIT</span></p>
+            <h2 class="st-title" data-en="Smell it first with vegetable-shaped scent cards, then choose the one you love">야채 모양 시향지로 먼저 맡아보고 마음에 드는 향을 고르세요</h2>
+            <p class="st-sub" data-en="We mail Wild Tomato, Green Pepper and Carrot Blossom to your mailbox.">야생토마토&nbsp;· 그린페퍼&nbsp;· 캐롯블로썸, 세 향을 우편함으로 보내드립니다.</p>
+            <ul class="st-chips">
+              <li data-en="Free shipping">배송비 무료</li>
+              <li data-en="Once per member">1인 1회</li>
+              <li data-en="Mailed every Monday · 3–4 days">매주 월 발송&nbsp;· 3–4일</li>
+            </ul>
+            <ol class="st-steps">
+              <li><b>01</b><h3 data-en="Request for ₩&nbsp;0">0원으로 신청</h3><p data-en="Sign in and confirm your address — that is all">회원 로그인 후 받을 곳만 확인하면 끝</p></li>
+              <li><b>02</b><h3 data-en="Mailed every Monday">매주 월요일 발송</h3><p data-en="Sent together once a week, in order of request">접수 순으로 주 1회 한꺼번에 보내요</p></li>
+              <li><b>03</b><h3 data-en="Arrives in 3–4 days">3–4일 뒤 도착</h3><p data-en="Three vegetable-shaped cards in your mailbox">야채 모양 시향지 3종이 우편함으로</p></li>
+              <li><b>04</b><h3 data-en="Once more, on skin">피부 위에서 한 번 더</h3><p data-en="Discovery set · ₩&nbsp;10,000 off the full size">디스커버리 3종 세트&nbsp;· 정품 10,000원 쿠폰</p></li>
+            </ol>
+            <div class="st-remain" data-left="1248" data-total="3000">
+              <p><span data-en="First 3,000 people">선착순 3,000명</span><b><i class="st-left">1,248</i><span data-en=" left">명&nbsp;남음</span></b></p>
+              <div class="st-bar"><i></i></div>
+            </div>
+            <div class="st-cta">
+              <a class="btn red st-big" href="#apply" data-en="REQUEST FREE SCENT CARDS ↓">무료 시향지 신청하기 ↓</a>
+              <a class="btn line st-big" href="#visit" data-en="SMELL IN STORE ↓">매장에서 맡기 ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [3/7] 받기 전에 확인하세요 — 왼쪽 시향지 3종 · 오른쪽 조건 표 (우슬 공식몰 유의사항 기준)
+         12/18 v43 예지님: 연회색 글귀 삭제, 카드마다 원물 시향지 사진 자리(.st-mini-ph). 사진 받으면 span 을 <img src="../assets/img/usul/파일명" alt=""> 로 바꾸세요.
+         12/21 김준민: 멘토 피드백 — 시향지 낱장 사진(st_mini_*.jpg) 배치 완료, 맨 위 키트 사진은 한글 로고 없는 버전으로 교체. -->
+    <section class="sec tight st-check fit">
+      <div class="wrap">
+        <div class="st-head"><h2 class="h2" data-en="Before you request">받기 전에 확인하세요</h2></div>
+        <div class="st-check-grid">
+          <div>
+            <ul class="st-mini">
+              <li class="red"><small>WILD TOMATO</small><b data-en="Wild Tomato">야생토마토</b><span class="st-mini-ph"><img src="../assets/img/usul/st_mini_tomato.jpg" alt="야생토마토 모양 시향지" data-en-alt="Wild Tomato shaped scent card" loading="lazy"></span></li>
+              <li class="green"><small>GREEN PEPPER</small><b data-en="Green Pepper">그린페퍼</b><span class="st-mini-ph"><img src="../assets/img/usul/st_mini_pepper.jpg" alt="그린페퍼 모양 시향지" data-en-alt="Green Pepper shaped scent card" loading="lazy"></span></li>
+              <li class="orange"><small>CARROT BLOSSOM</small><b data-en="Carrot Blossom">캐롯블로썸</b><span class="st-mini-ph"><img src="../assets/img/usul/st_mini_carrot.jpg" alt="캐롯블로썸 모양 시향지" data-en-alt="Carrot Blossom shaped scent card" loading="lazy"></span></li>
+            </ul>
+          </div>
+          <dl class="st-table">
+            <div><dt data-en="COST">비용</dt><dd data-en="₩&nbsp;0 · free shipping">0원&nbsp;· 배송비 무료</dd></div>
+            <div><dt data-en="WHO">신청</dt><dd data-en="Once per member (sign-in required)">회원 1인 1회 (로그인 필요)</dd></div>
+            <div><dt data-en="STOCK">수량</dt><dd><span data-en="First 3,000 · ">선착순 3,000명&nbsp;· </span><b class="st-left-txt">지금 1,248명&nbsp;남음</b><span data-en=" · may close early">&nbsp;· 소진 시 조기 마감</span></dd></div>
+            <div><dt data-en="MAILING">발송</dt><dd data-en="Every Monday · not shipped right after ordering">매주 월요일&nbsp;· 주문 후 바로 출고되지 않음</dd></div>
+            <div><dt data-en="ARRIVAL">도착</dt><dd data-en="3–4 days after mailing">발송 후 3–4일</dd></div>
+            <div><dt data-en="RETURNS">교환&nbsp;· 반품</dt><dd data-en="Not available for change of mind (scent cards)">시향지 특성상 단순 변심 불가</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- [4/7] 세 향 소개 — 향마다 노트 3줄 (CRUSH · VEIN · GROUND = 첫인상 · 중심 · 잔향) -->
+    <section class="sec soft st-notes fit">
+      <div class="wrap">
+        <p class="eyebrow line"><span class="no">03</span><span>THE VEGETABLE COLLECTION</span></p>
+        <h2 class="st-title" data-en="Wild Tomato · Green Pepper · Carrot Blossom">야생토마토&nbsp;· 그린페퍼&nbsp;· 캐롯블로썸</h2>
+        <p class="st-sub" data-en="Follow how each scent changes on the card — from first impression to heart to dry-down.">시향지를 맡을 때 첫인상 → 중심 → 잔향 순서로 바뀌는 향을 따라가 보세요.</p>
+        <div class="st-scents">
+          <article class="rv">
+            <div class="st-sc-img"><img src="../assets/img/usul/gf_res_tomato.jpg" alt="" loading="lazy"></div>
+            <div class="st-sc-body">
+              <small class="red">WILD TOMATO</small><h3 data-en="Wild Tomato">야생토마토</h3>
+              <ul><li><b>CRUSH</b><span data-en="Freshly grown tomato stem">갓 자란 토마토 꼭지</span></li><li><b>VEIN</b><span data-en="Fresh tomato leaf and flesh">싱그러운 토마토 잎과 과육</span></li><li><b>GROUND</b><span data-en="Fresh wet soil">신선한 젖은 흙</span></li></ul>
+            </div>
+          </article>
+          <article class="rv">
+            <div class="st-sc-img"><img src="../assets/img/usul/gf_res_pepper.jpg" alt="" loading="lazy"></div>
+            <div class="st-sc-body">
+              <small class="green">GREEN PEPPER</small><h3 data-en="Green Pepper">그린페퍼</h3>
+              <ul><li><b>CRUSH</b><span data-en="Crisp, cool green pepper">아삭하고 청량한 그린페퍼</span></li><li><b>VEIN</b><span data-en="Herbal spice and white flowers">허벌 스파이시와 화이트 플라워</span></li><li><b>GROUND</b><span data-en="Soft amber musk">은은한 앰버 머스크</span></li></ul>
+            </div>
+          </article>
+          <article class="rv">
+            <div class="st-sc-img"><img src="../assets/img/usul/gf_res_carrot.jpg" alt="" loading="lazy"></div>
+            <div class="st-sc-body">
+              <small class="orange">CARROT BLOSSOM</small><h3 data-en="Carrot Blossom">캐롯블로썸</h3>
+              <ul><li><b>CRUSH</b><span data-en="Bright orange citrus">환하게 번지는 주홍빛 시트러스</span></li><li><b>VEIN</b><span data-en="Rose · geranium powdery flowers">로즈&nbsp;· 제라늄 파우더리 플라워</span></li><li><b>GROUND</b><span data-en="Ambrette musk and sandalwood">앰브레트 머스크와 샌달우드의 여운</span></li></ul>
+            </div>
+          </article>
+        </div>
+        <div class="st-next">
+          <div>
+            <small>BEFORE YOU CHOOSE</small>
+            <h3 data-en="Checked it on a card? Next, on your skin">시향지로 확인했다면, 다음은 피부 위에서</h3>
+            <p data-en="The same scent changes with body heat and skin. Get ₩&nbsp;10,000 off the full size with the Discovery set.">같은 향도 체온과 피부에 따라 달라져요. 디스커버리 3종 세트 구매&nbsp;시 정품 10,000원 할인 쿠폰을 드려요.</p>
+          </div>
+          <a class="btn line" href="07_gift.html" data-en="SEE DISCOVERY SET →">디스커버리 세트 보기 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- [5/7] 시향지 3종 신청 — 팀 기존 2단 구조 · 4칸 그대로, 관심 향만 사진 카드로
+      08 향으로 선물 고르기 결과의 "이 향 시향지 받기"(02_store.html?scent=tomato#apply)로 오면 그 향이 미리 선택됩니다.
+      -->
+    <section class="sec ivory fit" id="apply">
+      <div class="wrap">
+        <div class="two">
+          <div class="lft">
+            <p class="eyebrow line"><span class="no">REQUEST</span><span>FREE SCENT CARDS</span></p>
+            <h2 class="h1" data-en="Request 3 scent cards">시향지 3종 신청</h2>
+            <p class="small" style="margin-top:14px" data-en="Just your address and the scent you are curious about. Four fields is enough.">받으실 주소와 관심 향만 알려주세요. 네 칸이면 충분합니다.</p>
+            <ul class="st-cond">
+              <li data-en="₩&nbsp;0 · free shipping">0원&nbsp;· 배송비 무료</li>
+              <li data-en="Mailed every Monday · 3–4 days">매주 월요일 발송&nbsp;· 3–4일 소요</li>
+              <li data-en="Once per member · first 3,000">회원 1인 1회&nbsp;· 선착순 3,000명</li>
+            </ul>
+          </div>
+          <div class="rgt">
+            <form class="form" data-form="scent" novalidate="">
+              <p class="req-note"><b aria-hidden="true">*</b> <span data-en="Required field">필수 입력</span></p>
+              <div class="field is-req"><label for="s-name" data-en="NAME">이름</label><input id="s-name" aria-required="true" name="name" type="text" autocomplete="name" placeholder="받으시는 분 이름" data-en-placeholder="Recipient name"><span class="err" data-en="Please enter a name.">이름을 입력해 주세요.</span></div>
+              <div class="field is-req"><label for="s-tel" data-en="PHONE">연락처</label><input id="s-tel" aria-required="true" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"><span class="err" data-en="Please check your phone number.">연락처를 확인해 주세요.</span></div>
+              <div class="field is-req"><label for="s-addr" data-en="ADDRESS">주소</label><input id="s-addr" aria-required="true" name="addr" type="text" autocomplete="street-address" placeholder="도로명 주소" data-en-placeholder="Street address"><span class="err" data-en="Please enter an address.">주소를 입력해 주세요.</span></div>
+              <div class="field st-pick-field">
+                <label data-en="SCENT OF INTEREST">관심 향</label>
+                <div class="st-pick" role="radiogroup">
+                  <label class="st-opt"><input type="radio" name="scent" value="all" checked><span class="st-opt-img"><img src="../assets/img/usul/st_card_all.jpg" alt=""></span><span class="st-opt-t" data-en="All three">세 향 모두</span></label>
+                  <label class="st-opt"><input type="radio" name="scent" value="tomato"><span class="st-opt-img"><img src="../assets/img/usul/st_card_tomato.jpg" alt=""></span><span class="st-opt-t" data-en="Wild Tomato">야생토마토</span></label>
+                  <label class="st-opt"><input type="radio" name="scent" value="pepper"><span class="st-opt-img"><img src="../assets/img/usul/st_card_pepper.jpg" alt=""></span><span class="st-opt-t" data-en="Green Pepper">그린페퍼</span></label>
+                  <label class="st-opt"><input type="radio" name="scent" value="carrot"><span class="st-opt-img"><img src="../assets/img/usul/st_card_carrot.jpg" alt=""></span><span class="st-opt-t" data-en="Carrot Blossom">캐롯블로썸</span></label>
+                </div>
+                <p class="st-from" hidden></p>
+              </div>
+              <div style="margin:8px 0 22px;display:flex;align-items:center;flex-wrap:wrap"><label class="check" style="margin:0"><input type="checkbox" name="agree"><span data-en="I agree to the collection and use of my personal data. (required)">개인정보 수집&nbsp;· 이용에 동의합니다. (필수)</span></label><a class="consent-link" href="policy.html#privacy" target="_blank" rel="noopener" data-en="View">보기</a></div>
+              <p class="st-alert" hidden></p>
+              <p class="st-remain-line"><span data-en="First 3,000 · ">선착순 3,000명&nbsp;· </span><b class="st-left-txt">1,248명&nbsp;남음</b><span data-en=" · may close early">&nbsp;· 소진 시 조기 마감</span></p>
+              <button class="btn red st-submit" type="submit" data-en="REQUEST FREE SCENT CARDS">무료 시향지 신청하기</button>
+              <!--<p class="tiny form-note" data-en="Prototype form — nothing is sent.">시안용 폼입니다. 실제로 전송되지 않습니다.</p>-->
+            </form>
+            <div class="st-done" hidden>
+              <span class="st-done-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <small>REQUEST COMPLETE</small>
+              <h3 data-en="Your scent cards are on the way">시향지 신청이 완료되었어요</h3>
+              <p data-en="We mail every Monday in order of request. Meanwhile, find the scent that suits you.">매주 월요일에 접수 순으로 보내 드려요. 기다리는 동안 나에게 맞는 향을 먼저 찾아보세요.</p>
+              <dl class="st-table">
+                <div><dt data-en="NO.">신청번호</dt><dd class="st-no">USL-1217-0042</dd></div>
+                <div><dt data-en="TO">받는 분</dt><dd class="st-to"></dd></div>
+                <div><dt data-en="SCENT">관심 향</dt><dd class="st-sc"></dd></div>
+                <div><dt data-en="MAILING">발송</dt><dd class="st-ship"></dd></div>
+              </dl>
+              <div class="btns">
+                <a class="btn" href="08_gift_finder.html" style="background:#1F3B2D;border-color:#1F3B2D;color:#fff" data-en="FIND YOUR SCENT →">향으로 선물 고르기 →</a>
+                <a class="btn line" href="#visit" data-en="STORE INFO">매장 안내 보기</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [6/7] 매장에서 맡기 — 사진 3장 넘김 + 매장 정보 + 매장에서만
+      사진 : st_store_1 ~ 3.jpg  ※ AI로 만든 가상 이미지 (실제 매장 사진이 생기면 같은 이름으로 덮어쓰기)
+      -->
+    <section class="sec st-visit fit" id="visit">
+      <div class="wrap">
+        <div class="st-head"><h2 class="h2" data-en="Smell it in store">매장에서 맡기</h2><p class="small" data-en="No reservation · take scent cards with you">예약 없이 방문&nbsp;· 그 자리에서 시향지 받기</p></div>
+        <div class="st-slider" aria-roledescription="carousel">
+          <ul class="st-slides">
+            <li class="on"><img src="../assets/img/usul/st_store_1.jpg" alt="세 향 원료와 향수가 놓인 시향 바" data-en-alt="Scent bar with the three ingredients"></li>
+            <li><img src="../assets/img/usul/st_store_2.jpg" alt="쇼룸 입구" data-en-alt="Showroom entrance" loading="lazy"></li>
+            <li><img src="../assets/img/usul/st_store_3.jpg" alt="시향지를 들고 향을 맡는 손" data-en-alt="Hand holding a scent strip" loading="lazy"></li>
+          </ul>
+          <button class="st-arw prev" type="button" aria-label="이전 사진" data-en-label="Previous photo">←</button>
+          <button class="st-arw next" type="button" aria-label="다음 사진" data-en-label="Next photo">→</button>
+          <div class="st-dots"><button type="button" class="on" aria-label="1번 사진"></button><button type="button" aria-label="2번 사진"></button><button type="button" aria-label="3번 사진"></button></div>
+         
+        </div>
+        <div class="st-store">
+          <div><h3 data-en="USUL Showroom Gwangjin"><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C%20666" target="_blank" rel="noopener" data-en="View map">USUL 쇼룸 지도보기</a></h3></div>
+          <ul>
+            <li data-en="666 Cheonho-daero, Gwangjin-gu, Seoul, #201">서울특별시 광진구 천호대로 666, #201</li>
+            <li>02-457-0709</li>
+            <li data-en="Weekdays 10:00 – 17:00 · no reservation">평일 10:00 – 17:00&nbsp;· 예약 없이 방문</li>
+          </ul>
+        </div>
+        <ol class="st-only">
+          <li><b>01</b><h4 data-en="Compare with the ingredients">세 향 원료 비교 시향</h4><p data-en="Side by side with tomato, pepper and carrot blossom">토마토&nbsp;· 피망&nbsp;· 당근꽃 원료 옆에서 나란히</p></li>
+          <li><b>02</b><h4 data-en="Check the dry-down on skin">살결 위 잔향 확인</h4><p data-en="Spray on your hand and wait 4–6 hours">손등에 직접 뿌려 4–6시간 뒤까지</p></li>
+          <li><b>03</b><h4 data-en="Take scent cards with you">시향지 바로 받기</h4><p data-en="No mail request needed">택배 신청 없이 그 자리에서</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- [7/7] 08 향으로 선물 고르기 연결 띠 -->
+    <section class="st-band">
+      <div class="wrap">
+        <div>
+          <small>NOT SURE WHERE TO START?</small>
+          <h2 data-en="Not sure which scent to try first?">어떤 향부터 맡을지 모르겠다면</h2>
+          <p data-en="Answer four questions and we will pick a scent for you — then request its scent card right from the result.">네 가지 질문에 답하면 나에게 맞는 향을 골라 드려요. 결과에서 바로 시향지를 신청할 수 있어요.</p>
+        </div>
+        <a class="btn" href="08_gift_finder.html" data-en="FIND BY SCENT →">향으로 선물 고르기 →</a>
+      </div>
+    </section>
+
+    <!-- 휴대폰 : 화면 아래 고정 신청 바 (키트 버튼을 지나면 나타나고, 신청 폼에 오면 숨음) -->
+    <div class="st-sticky" aria-hidden="true">
+      <p><small data-en="First 3,000">선착순 3,000명</small><b class="st-left-txt">1,248명&nbsp;남음</b></p>
+      <a class="btn red" href="#apply" tabindex="-1" data-en="REQUEST FREE CARDS">무료 시향지 신청하기</a>
+    </div>
+
+  <!-- ===== 여기까지 [쉬운 단계 · 콘텐츠 담당 담당 B] 수정 구역 ===== -->
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages/02_store.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/10_faq.html — 10 FAQ   ·   담당 쉬운 단계 · 콘텐츠 담당 담당 A (글자 · 아코디언 확인)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 쉬운 단계 (개발 콘텐츠 담당)
+     이 파일은 [FAQ] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · 배송 · 교환 · 시향 · 포장 4묶음, 질문 9개.
+       · 질문을 늘리려면 <div class="faq-item"> 한 덩어리를 통째로 복사해 글자만 바꾸시면 됩니다.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FAQ — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/10_faq.css">
+</head>
+<body data-theme="usul" data-page="faq" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 10 FAQ  ·  담당 쉬운 단계 · 콘텐츠 담당 담당 A
+     ========================================================================== -->
+<main id="main" class="main" data-page="faq">
+
+  <!-- ===== [콘텐츠·문구 중심] 여기 글자/사진 파일명만 바꾸시면 됩니다 ===== -->
+  <!-- ===== 여기부터 [쉬운 단계 · 콘텐츠 담당 담당 A] 수정 구역 ===== -->
+
+    <!-- [1/2] 자주 묻는 질문  —  글자 4곳
+      ▶ 콘텐츠·문구 가이드: 이 안의 ‘한국어 글자’만 바꾸세요. < > 괄호 · class= 는 그대로 둡니다.
+      -->
+    <header class="phead">
+      <div class="wrap">
+        <p class="eyebrow line"><span class="no">10</span><span>FAQ</span></p>
+        <h1 class="h1" data-en="Frequently asked">자주 묻는 질문</h1>
+        <p class="lead" data-en="Shipping, exchange, scent, gifting. If it is not here, reach us via 1:1 contact.">배송&nbsp;· 교환&nbsp;· 시향&nbsp;· 포장. 찾는 답이 없으면 1:1 문의로 알려주세요.</p>
+      </div>
+    </header>
+
+    <!-- [2/2] sec tight  —  글자 35곳
+      ▶ 콘텐츠·문구 가이드: 이 안의 ‘한국어 글자’만 바꾸세요. < > 괄호 · class= 는 그대로 둡니다.
+      -->
+    <section class="sec tight">
+    <!-- v49: 픽토그램 모음 (선 아이콘). 아래에서 <use href="#pi-이름"> 으로 불러 씁니다.
+         모양을 바꾸려면 여기 <symbol> 안의 선(path)만 고치면 모든 곳에 같이 반영됩니다. -->
+    <svg class="pi-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <symbol id="pi-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></symbol>
+      <symbol id="pi-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="pi-won" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 9.5l1.8 6 2.2-5 2.2 5 1.8-6"/><path d="M7.5 11.2h9M7.5 13.3h9"/></symbol>
+      <symbol id="pi-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3.2M20 16H6l3 3.2"/></symbol>
+      <symbol id="pi-return" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 1 2.2 5.1"/><path d="M5 6.5V12h5.5"/></symbol>
+      <symbol id="pi-card" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 9.5c1-1.5 2-1.5 3 0s2 1.5 3 0M9 14.5c1-1.5 2-1.5 3 0s2 1.5 3 0"/></symbol>
+      <symbol id="pi-drop" viewBox="0 0 24 24"><path d="M12 3c3.6 4.3 6 7.3 6 10.5a6 6 0 0 1-12 0C6 10.3 8.4 7.3 12 3Z"/><path d="M9.5 14c0 1.5.9 2.6 2.2 2.8"/></symbol>
+      <symbol id="pi-store" viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10"/><path d="M4 10c0 1.7 1.3 2.5 2.7 2.5S9.3 11.7 9.3 10c0 1.7 1.3 2.5 2.7 2.5s2.7-.8 2.7-2.5c0 1.7 1.3 2.5 2.7 2.5S20 11.7 20 10"/><path d="M5 12.5V20h14v-7.5M10 20v-4.5h4V20"/></symbol>
+      <symbol id="pi-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3v3l4 6-4 6v3M16 3v3l-4 6 4 6v3"/></symbol>
+      <symbol id="pi-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13"/><path d="M12 7C11 4 7 3.5 7 5.5S10 7 12 7ZM12 7c1-3 5-3.5 5-1.5S14 7 12 7Z"/></symbol>
+      <symbol id="pi-mail" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="1"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+      <symbol id="pi-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></symbol>
+    </svg>
+      <div class="wrap faq-in">
+        <div class="faq-cats"><button class="chip on" type="button" data-faqcat="0"><span class="ci"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-truck"/></svg></span><span class="ct" data-en="SHIPPING">배송</span><span class="cs" data-en="Shipping · fee · change">출고&nbsp;· 배송비&nbsp;· 변경</span></button><button class="chip" type="button" data-faqcat="1"><span class="ci"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-return"/></svg></span><span class="ct" data-en="EXCHANGE">교환&nbsp;· 환불</span><span class="cs" data-en="Within 7 days">7일 이내&nbsp;· 시향지</span></button><button class="chip" type="button" data-faqcat="2"><span class="ci"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-drop"/></svg></span><span class="ct" data-en="SCENT">시향</span><span class="cs" data-en="Scent cards · showroom">무료 시향지&nbsp;· 쇼룸&nbsp;· 지속</span></button><button class="chip" type="button" data-faqcat="3"><span class="ci"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-gift"/></svg></span><span class="ct" data-en="GIFTING">포장</span><span class="cs" data-en="Gift box · card">선물 박스&nbsp;· 메시지 카드</span></button></div>
+        <div class="faq-group" data-group="0" style="">
+          <p class="eyebrow line faq-sub"><span class="no">01</span><span>SHIPPING&nbsp;· 배송</span></p>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-clock"/></svg></span><span class="qt" data-en="How long does delivery take?">배송은 얼마나 걸리나요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="Orders placed before 2pm on weekdays ship the same day and arrive in 1–2 days. Islands may take one more day.">평일 오후 2시 이전 결제 건은 당일 출고되며, 출고 후 1–2일 안에 받아보실 수 있습니다. 도서산간은 하루 더 걸릴 수 있습니다.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-won"/></svg></span><span class="qt" data-en="Is there a shipping fee?">배송비가 있나요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="Orders over 50,000 KRW ship free (3,000 KRW under 50,000 KRW). Free scent cards ship at no charge.">5만&nbsp;원 이상 구매&nbsp;시 무료 배송(미만 3,000원)이며, 무료 시향지 3종은 배송비 없이 무료로 발송됩니다.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-swap"/></svg></span><span class="qt" data-en="Can I change the scent I ordered?">주문한 향을 바꿀 수 있나요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="If it has not shipped, tell us via 1:1 contact. After shipping, the exchange process applies.">출고 전이라면 1:1 문의로 알려주세요. 출고 후에는 교환 절차를 따릅니다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="faq-group" data-group="1" style="display:none">
+          <p class="eyebrow line faq-sub"><span class="no">02</span><span>EXCHANGE&nbsp;· 교환&nbsp;· 환불</span></p>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-return"/></svg></span><span class="qt" data-en="How do exchanges and refunds work?">교환&nbsp;· 환불은 어떻게 하나요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="Contact us within 7 days of delivery. Unopened products can be exchanged or refunded.">받은 날부터 7일 안에 1:1 문의로 접수해 주세요. 개봉하지 않은 제품에 한해 교환&nbsp;· 환불이 가능합니다.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-card"/></svg></span><span class="qt" data-en="Can scent cards be exchanged?">시향지도 교환되나요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="Scent cards are a free trial item and not exchangeable. Damaged cards are re-sent.">시향지는 무료로 보내드리는 체험용이라 교환 대상이 아닙니다. 파손된 경우 다시 보내드립니다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="faq-group" data-group="2" style="display:none">
+          <p class="eyebrow line faq-sub"><span class="no">03</span><span>SCENT&nbsp;· 시향</span></p>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-card"/></svg></span><span class="qt" data-en="What are the free scent cards?">무료 시향지는 무엇인가요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="Paper cards scented with all three fragrances. Request them at 02 Scent Store — limited to 3,000 people.">야생토마토&nbsp;· 그린페퍼&nbsp;· 캐롯블로썸 세 향을 종이에 적셔 보내드리는 시향지입니다. 02 시향 스토어에서 신청할 수 있고, 3,000명 한정으로 운영합니다.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-store"/></svg></span><span class="qt" data-en="Can I try the scents in store?">매장에서 직접 맡아볼 수 있나요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="Yes. Our Seoul showroom is open weekdays 10:00–17:00, no reservation needed.">네. 서울 광진구 쇼룸에서 평일 10:00–17:00 사이에 시향할 수 있습니다. 예약 없이 방문하셔도 됩니다.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-hourglass"/></svg></span><span class="qt" data-en="How long does the scent last?">향은 얼마나 지속되나요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="The eau de parfum lasts about 4–6 hours on skin; the hand cream 2–3 hours. It varies by person.">오 드 퍼퓸은 피부에서 4–6시간 정도, 핸드 세럼 크림은 2–3시간 정도 은은하게 남습니다. 개인차가 있습니다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="faq-group" data-group="3" style="display:none">
+          <p class="eyebrow line faq-sub"><span class="no">04</span><span>GIFTING&nbsp;· 포장</span></p>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-gift"/></svg></span><span class="qt" data-en="Do you offer gift wrapping?">선물 포장이 되나요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="Every order comes in a USUL pattern box, with a free message card and ribbon on request.">모든 주문이 USUL 패턴 박스에 담겨 오며, 메시지 카드와 리본을 무료로 추가할 수 있습니다.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-mail"/></svg></span><span class="qt" data-en="How do I leave a message card?">메시지 카드는 어떻게 남기나요?</span><span class="ic">+</span></button>
+            <div class="faq-a">
+              <div class="in" data-en="Add up to 30 characters in the order notes and we will hand-write it on the card.">주문 단계의 요청 사항에 30자 이내로 적어주시면 손으로 옮겨 적어 넣습니다.</div>
+            </div>
+          </div>
+        </div>
+        <!-- v49: 1:1 문의 안내 박스 (베네핏의 안내 박스 모양) -->
+        <div class="faq-ask">
+          <span class="qi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#pi-chat"/></svg></span>
+          <div class="faq-ask-t"><b data-en="Can’t find your answer?">찾는 답이 없나요?</b><span data-en="Leave a message via 1:1 contact and we will reply.">1:1 문의로 남겨주시면 확인 후 답변드립니다.</span></div>
+          <a class="btn line" href="09_contact.html" data-en="ASK 1:1">1:1 문의하기</a>
+        </div>
+      </div>
+    </section>
+
+  <!-- ===== 여기까지 [쉬운 단계 · 콘텐츠 담당 담당 A] 수정 구역 ===== -->
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages/10_faq.js"></script>
+</body>
+</html>

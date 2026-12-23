@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/04_season.html — 04 시즌라인   ·   담당 중간 단계 · 담당 B (사진 · 표)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 중간 단계 (HTML·CSS 가능)
+     이 파일은 [시즌라인] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · 이번 시즌 향(준비 중) · 앞으로 기획 중인 센서리 표(2027 예정).
+       · 표는 <tr> 한 줄이 한 해입니다. 줄을 복사해 연도를 늘릴 수 있습니다.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>시즌라인 — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/04_season.css">
+</head>
+<body data-theme="usul" data-page="season" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 04 시즌라인  ·  담당 중간 단계 · 담당 B
+     ========================================================================== -->
+<main id="main" class="main" data-page="season">
+
+  <!-- ===== [중간 단계] 카드·표 구조는 그대로 두고 글자·사진·class 만 바꾸세요 ===== -->
+  <!-- ===== 여기부터 [중간 단계 · 담당 B] 수정 구역 ===== -->
+
+    <!-- [1/2] 이번 시즌의 향  —  글자 4곳
+      ▶ 중간 단계: 카드·표 한 덩어리를 복사해 늘릴 수 있습니다. class 와 닫는 태그를 함께 복사하세요.
+      -->
+    <header class="phead">
+      <div class="wrap">
+        <p class="eyebrow line"><span class="no">04</span><span>SEASON LINE</span></p>
+        <h1 class="h1" data-en="The scent of next season">다음 시즌의 향</h1>
+        <p class="lead" data-en="Launched in September 2026, USUL plans to add one scent each season.">2026년 9월에 시작한 USUL은 시즌마다 한 가지 향을 더해 갈 예정입니다.</p>
+      </div>
+    </header>
+
+    <!-- [2/2] 센서리 : 시즌 타임라인 (2026-12-23 : 위쪽 시즌 소개 구간 삭제) -->
+    <section class="sec tight">
+      <div class="wrap">
+        <div>
+          <!--  <p class="eyebrow line"><span class="no">SENSORY</span><span data-en="IN PLANNING">센서리 · 앞으로 기획 중인 향</span></p>
+          2026-12-23 시즌 타임라인 : 봄 → 여름 → 가을 → 겨울 (사진 = season_mood_*.jpg) -->
+          <ol class="tl">
+            <li class="tl-season is-next">
+              <p class="tl-when" data-en="2027 SPRING">2027 봄</p>
+              <button class="tl-photo" type="button" data-concept="bloom" aria-label="PALE BLOOM 컨셉 보기"><img src="../assets/img/usul/season_mood_bloom.jpg" alt="" loading="lazy"><span class="tl-more" data-en="VIEW CONCEPT">컨셉 보기</span></button>
+              <h3 class="tl-name">PALE BLOOM</h3>
+              <p class="tl-note" data-en="A quiet bloom, lingering softly">조용히 피어 오래 머무는 꽃</p>
+            </li>
+            <li class="tl-season">
+              <p class="tl-when" data-en="2027 SUMMER">2027 여름</p>
+              <button class="tl-photo" type="button" data-concept="bird" aria-label="BIRD IN GREEN 컨셉 보기"><img src="../assets/img/usul/season_mood_bird.jpg" alt="" loading="lazy"><span class="tl-more" data-en="VIEW CONCEPT">컨셉 보기</span></button>
+              <h3 class="tl-name">BIRD IN GREEN</h3>
+              <p class="tl-note" data-en="Willow · green tea · soft musk">버드나무&nbsp;· 녹차&nbsp;· 부드러운 머스크</p>
+            </li>
+            <li class="tl-season">
+              <p class="tl-when" data-en="2027 AUTUMN">2027 가을</p>
+              <button class="tl-photo" type="button" data-concept="amber" aria-label="AMBER TEA 컨셉 보기"><img src="../assets/img/usul/season_mood_amber.jpg" alt="" loading="lazy"><span class="tl-more" data-en="VIEW CONCEPT">컨셉 보기</span></button>
+              <h3 class="tl-name">AMBER TEA</h3>
+              <p class="tl-note" data-en="Earl grey · bergamot peel · cedarwood">얼그레이&nbsp;· 베르가못 껍질&nbsp;· 시더우드</p>
+            </li>
+            <li class="tl-season">
+              <p class="tl-when" data-en="2027 WINTER">2027 겨울</p>
+              <button class="tl-photo" type="button" data-concept="twilight" aria-label="ROOT AT TWILIGHT 컨셉 보기"><img src="../assets/img/usul/season_mood_twilight.jpg" alt="" loading="lazy"><span class="tl-more" data-en="VIEW CONCEPT">컨셉 보기</span></button>
+              <h3 class="tl-name">ROOT AT TWILIGHT</h3>
+              <p class="tl-note" data-en="Ube · iris · sandalwood">우베&nbsp;· 아이리스&nbsp;· 샌들우드</p>
+            </li>
+          </ol>
+          <p class="tiny" style="margin-top:14px" data-en="The Sensory line is still in planning. Names, notes and timing may change.">센서리 라인은 기획 중인 구상안으로, 이름&nbsp;· 노트&nbsp;· 출시 시기는 바뀔 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 2026-12-23 시즌 상품 : 한 줄에 하나씩, 화면을 꽉 채우는 사진 (봄 → 겨울)
+         · 짝수 줄(pk-left)은 사진이 왼쪽 · AMBER / TWILIGHT 패키지 사진은
+           assets/img/usul/ 에 season_amber_perfume.png , season_twilight_perfume.png 를 넣으면 저절로 나타남 -->
+    <section class="pk pk-bloom" id="bloom">
+      <div class="pk-stage">
+        <figure class="pk-main"><img src="../assets/img/usul/season_bloom_perfume.jpg" alt="PALE BLOOM 향수 패키지" loading="lazy"></figure>
+        <div class="pk-txt">
+          <p class="pk-when" data-en="2027 SPRING">2027 봄</p>
+          <h2 class="pk-name">PALE BLOOM</h2>
+          <p class="pk-note" data-en="A quiet bloom, lingering softly">조용히 피어 오래 머무는 꽃</p>
+          <p class="pk-size" data-en="Eau de parfum 30 mL · Hand cream 25 g">오 드 퍼퓸 30 mL&nbsp;· 핸드크림 25 g</p>
+        </div>
+      </div>
+    </section>
+    <section class="pk pk-bird pk-left" id="bird">
+      <div class="pk-stage">
+        <figure class="pk-main"><img src="../assets/img/usul/season_bird_perfume.jpg" alt="BIRD IN GREEN 향수 패키지" loading="lazy"></figure>
+        <div class="pk-txt">
+          <p class="pk-when" data-en="2027 SUMMER">2027 여름</p>
+          <h2 class="pk-name">BIRD IN GREEN</h2>
+          <p class="pk-note" data-en="Willow · green tea · soft musk">버드나무&nbsp;· 녹차&nbsp;· 부드러운 머스크</p>
+          <p class="pk-size" data-en="Eau de parfum 30 mL · Hand cream 25 g">오 드 퍼퓸 30 mL&nbsp;· 핸드크림 25 g</p>
+        </div>
+      </div>
+    </section>
+    <section class="pk pk-amber" id="amber">
+      <div class="pk-stage">
+        <figure class="pk-main"><img src="../assets/img/usul/season_amber_perfume.png" alt="AMBER TEA 향수 패키지" loading="lazy" onerror="this.onerror=null;this.src='../assets/img/usul/season_mood_amber.jpg';this.parentNode.classList.add('is-temp')"><span class="temp-tag" data-en="PACKAGE IMAGE COMING">패키지 사진 준비 중</span></figure>
+        <div class="pk-txt">
+          <p class="pk-when" data-en="2027 AUTUMN">2027 가을</p>
+          <h2 class="pk-name">AMBER TEA</h2>
+          <p class="pk-note" data-en="Earl grey · bergamot peel · cedarwood">얼그레이&nbsp;· 베르가못 껍질&nbsp;· 시더우드</p>
+          <p class="pk-size" data-en="Eau de parfum 30 mL · Hand cream 25 g">오 드 퍼퓸 30 mL&nbsp;· 핸드크림 25 g</p>
+        </div>
+      </div>
+    </section>
+    <section class="pk pk-twilight pk-left" id="twilight">
+      <div class="pk-stage">
+        <figure class="pk-main"><img src="../assets/img/usul/season_twilight_perfume.png" alt="ROOT AT TWILIGHT 향수 패키지" loading="lazy" onerror="this.onerror=null;this.src='../assets/img/usul/season_mood_twilight.jpg';this.parentNode.classList.add('is-temp')"><span class="temp-tag" data-en="PACKAGE IMAGE COMING">패키지 사진 준비 중</span></figure>
+        <div class="pk-txt">
+          <p class="pk-when" data-en="2027 WINTER">2027 겨울</p>
+          <h2 class="pk-name">ROOT AT TWILIGHT</h2>
+          <p class="pk-note" data-en="Ube · iris · sandalwood">우베&nbsp;· 아이리스&nbsp;· 샌들우드</p>
+          <p class="pk-size" data-en="Eau de parfum 30 mL · Hand cream 25 g">오 드 퍼퓸 30 mL&nbsp;· 핸드크림 25 g</p>
+        </div>
+      </div>
+    </section>
+
+  <!-- ===== 여기까지 [중간 단계 · 담당 B] 수정 구역 ===== -->
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ==========================================================================
+     컨셉 모달 (가운데 작은 창) — 여닫기 · 사진 바꾸기는 js/pages/04_season.js
+     향마다 cp-page 한 덩어리. 왼쪽 큰 사진 = 패키지, 오른쪽 = 글 + 작은 사진 3장(향수 · 핸드크림 · 꽃).
+     아직 없는 사진의 작은 버튼은 저절로 숨고, 파일을 넣으면 저절로 나타납니다.
+     ========================================================================== -->
+<div class="cp" id="cp" role="dialog" aria-modal="true" aria-label="시즌 컨셉" aria-hidden="true">
+  <div class="cp-dim" data-cp-close></div>
+  <div class="cp-sheet">
+    <button class="cp-close" type="button" data-cp-close aria-label="닫기">✕</button>
+
+    <article class="cp-page" data-cp-page="bloom" data-name="PALE BLOOM" hidden>
+      <figure class="cp-photo"><img src="../assets/img/usul/season_model_bloom.jpg" alt="PALE BLOOM"><span class="temp-tag" data-en="PACKAGE IMAGE COMING">패키지 사진 준비 중</span></figure>
+      <div class="cp-txt">
+        <p class="cp-when" data-en="2027 SPRING">2027 봄</p>
+        <h2 class="cp-name">PALE BLOOM</h2>
+        <p class="cp-lead" data-en="A magnolia scent, opened by spring">봄의 화사함이 피워내는, 목련의 향</p>
+        <p class="cp-desc" data-en="A quiet bloom, lingering softly.">조용히 피어, 은은하게 오래 머뭅니다.</p>
+        <div class="cp-thumbs">
+          <button type="button" data-cp-photo="model" aria-label="PALE BLOOM 모델 사진 보기"><img src="../assets/img/usul/season_model_bloom.jpg" alt=""></button>
+          <button type="button" data-cp-photo="perfume" aria-label="PALE BLOOM 향수 패키지 사진 보기"><img src="../assets/img/usul/season_bloom_perfume.jpg" alt=""></button>
+          <button type="button" data-cp-photo="hand" aria-label="PALE BLOOM 핸드크림 패키지 사진 보기"><img src="../assets/img/usul/season_bloom_hand.jpg" alt=""></button>
+          <button type="button" data-cp-photo="mood" aria-label="PALE BLOOM 분위기 사진 보기"><img src="../assets/img/usul/season_mood_bloom.jpg" alt=""></button>
+        </div>
+        <a class="btn red" href="12_join.html" data-en="GET NOTIFIED">출시 알림 받기</a>
+      </div>
+    </article>
+
+    <article class="cp-page" data-cp-page="bird" data-name="BIRD IN GREEN" hidden>
+      <figure class="cp-photo"><img src="../assets/img/usul/season_model_bird.jpg" alt="BIRD IN GREEN"><span class="temp-tag" data-en="PACKAGE IMAGE COMING">패키지 사진 준비 중</span></figure>
+      <div class="cp-txt">
+        <p class="cp-when" data-en="2027 SUMMER">2027 여름</p>
+        <h2 class="cp-name">BIRD IN GREEN</h2>
+        <p class="cp-lead" data-en="A green bird resting among willow leaves">버드나무 잎 사이에 머무는 초록빛 새</p>
+        <p class="cp-desc" data-en="Willow, green tea and soft musk.">버드나무와 녹차, 부드러운 머스크의 향.</p>
+        <div class="cp-thumbs">
+          <button type="button" data-cp-photo="model" aria-label="BIRD IN GREEN 모델 사진 보기"><img src="../assets/img/usul/season_model_bird.jpg" alt=""></button>
+          <button type="button" data-cp-photo="perfume" aria-label="BIRD IN GREEN 향수 패키지 사진 보기"><img src="../assets/img/usul/season_bird_perfume.jpg" alt=""></button>
+          <button type="button" data-cp-photo="hand" aria-label="BIRD IN GREEN 핸드크림 패키지 사진 보기"><img src="../assets/img/usul/season_bird_hand.jpg" alt=""></button>
+          <button type="button" data-cp-photo="mood" aria-label="BIRD IN GREEN 분위기 사진 보기"><img src="../assets/img/usul/season_mood_bird.jpg" alt=""></button>
+        </div>
+        <a class="btn red" href="12_join.html" data-en="GET NOTIFIED">출시 알림 받기</a>
+      </div>
+    </article>
+
+    <article class="cp-page" data-cp-page="amber" data-name="AMBER TEA" hidden>
+      <figure class="cp-photo"><img src="../assets/img/usul/season_model_amber.jpg" alt="AMBER TEA"><span class="temp-tag" data-en="PACKAGE IMAGE COMING">패키지 사진 준비 중</span></figure>
+      <div class="cp-txt">
+        <p class="cp-when" data-en="2027 AUTUMN">2027 가을</p>
+        <h2 class="cp-name">AMBER TEA</h2>
+        <p class="cp-lead" data-en="A teacup on an autumn afternoon">가을 오후의 찻잔</p>
+        <p class="cp-desc" data-en="Earl grey, bergamot peel and cedarwood.">얼그레이와 베르가못 껍질, 시더우드의 향.</p>
+        <div class="cp-thumbs">
+          <button type="button" data-cp-photo="model" aria-label="AMBER TEA 모델 사진 보기"><img src="../assets/img/usul/season_model_amber.jpg" alt=""></button>
+          <button type="button" data-cp-photo="perfume" aria-label="AMBER TEA 향수 패키지 사진 보기"><img src="../assets/img/usul/season_amber_perfume.png" alt=""></button>
+          <button type="button" data-cp-photo="hand" aria-label="AMBER TEA 핸드크림 패키지 사진 보기"><img src="../assets/img/usul/season_amber_hand.jpg" alt=""></button>
+          <button type="button" data-cp-photo="mood" aria-label="AMBER TEA 분위기 사진 보기"><img src="../assets/img/usul/season_mood_amber.jpg" alt=""></button>
+        </div>
+        <a class="btn red" href="12_join.html" data-en="GET NOTIFIED">출시 알림 받기</a>
+      </div>
+    </article>
+
+    <article class="cp-page" data-cp-page="twilight" data-name="ROOT AT TWILIGHT" hidden>
+      <figure class="cp-photo"><img src="../assets/img/usul/season_model_twilight.jpg" alt="ROOT AT TWILIGHT"><span class="temp-tag" data-en="PACKAGE IMAGE COMING">패키지 사진 준비 중</span></figure>
+      <div class="cp-txt">
+        <p class="cp-when" data-en="2027 WINTER">2027 겨울</p>
+        <h2 class="cp-name">ROOT AT TWILIGHT</h2>
+        <p class="cp-lead" data-en="A winter tinted in violet">보랏빛으로 물든 겨울</p>
+        <p class="cp-desc" data-en="Ube, iris and sandalwood.">우베와 아이리스, 샌들우드의 향.</p>
+        <div class="cp-thumbs">
+          <button type="button" data-cp-photo="model" aria-label="ROOT AT TWILIGHT 모델 사진 보기"><img src="../assets/img/usul/season_model_twilight.jpg" alt=""></button>
+          <button type="button" data-cp-photo="perfume" aria-label="ROOT AT TWILIGHT 향수 패키지 사진 보기"><img src="../assets/img/usul/season_twilight_perfume.png" alt=""></button>
+          <button type="button" data-cp-photo="hand" aria-label="ROOT AT TWILIGHT 핸드크림 패키지 사진 보기"><img src="../assets/img/usul/season_twilight_hand.jpg" alt=""></button>
+          <button type="button" data-cp-photo="mood" aria-label="ROOT AT TWILIGHT 분위기 사진 보기"><img src="../assets/img/usul/season_mood_twilight.jpg" alt=""></button>
+        </div>
+        <a class="btn red" href="12_join.html" data-en="GET NOTIFIED">출시 알림 받기</a>
+      </div>
+    </article>
+  </div>
+</div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages/04_season.js"></script>
+</body>
+</html>

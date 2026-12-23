@@ -1,0 +1,292 @@
+/* ==========================================================================
+   01_brand.css — 01 브랜드 스토리 전용 스타일  (담당: 담당 B)
+   --------------------------------------------------------------------------
+   * 공통 스타일(css/style.css) 다음에 불러오므로, 이 페이지에만 적용할
+     색상 · 여백 · 레이아웃 수정을 여기에 작성하면 다른 페이지와 충돌하지 않습니다.
+   * 주요 선택자 참고: .phead, .two, .cards, .logodraw, .linewrap
+   ========================================================================== */
+
+/* 예: 이 페이지 전용 여백이나 색상을 덮어쓸 때 아래에 작성하세요. */
+
+
+/* ----- 추가 A: 브랜드 철학 큰 글씨 ----- */
+.phil{font-size:clamp(34px,6.4vw,84px);line-height:1.08;font-weight:700;letter-spacing:-.01em;margin:18px 0 26px;color:#111111}
+
+/* ----- 추가 B: WOO & RO 연구자 카드 ----- */
+.lab-card{border-top:1px solid #111111;padding-top:18px}
+.lab-name{font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:13px;letter-spacing:.22em;color:#8C9499;margin:0 0 10px}
+
+/* ----- 추가 C: 브랜드 아이덴티티 5칸 ----- */
+.idn{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2.2vw,28px)}
+.idn > div{border-top:1px solid #111111;padding-top:16px}
+.idn-k{font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.2em;color:#8C9499;margin:0 0 10px}
+@media (max-width:1100px){.idn{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.idn{grid-template-columns:1fr}}
+
+.phil-ln{display:block} /* 두 줄로 나눠 보이게 */
+
+/* ----- 기존 사이트 원문 반영용: 본문 문단 · 이미지 배치 ----- */
+.ptxt p{margin:0 0 1.15em;line-height:1.85}      /* 문단 사이 간격 */
+.ptxt p:last-child{margin-bottom:0}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start;margin-top:clamp(20px,3vw,40px)}
+.story img{width:100%;height:auto;display:block}
+.story-cap{margin-top:18px;font-size:clamp(14px,1.5vw,18px);letter-spacing:.06em;line-height:1.7;color:#111111}
+.lab-img{aspect-ratio:10/9;overflow:hidden;background:#F9FAF9;margin-bottom:22px}
+.lab-img img{width:100%;height:100%;object-fit:cover;display:block}
+.lab-card .h3{margin:0 0 18px}
+@media (max-width:900px){.story{grid-template-columns:1fr}}
+.ptxt .h3{margin:0 0 1em}
+.sec-head.top{align-items:flex-start} /* 본문이 길 때 제목을 위쪽에 맞춤 */
+
+/* ----- 추가 D: ORIGIN · DESIGN 제목 위 사진 ----- */
+.brand-ph{margin:0 0 clamp(28px,4vw,56px);overflow:hidden;background:#EEF2F3}
+.brand-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-ph-wide{aspect-ratio:21/9}                          /* 물결: 가로로 넓게 */
+.brand-ph-sq{aspect-ratio:1/1;width:min(460px,100%)}       /* 물방울: 정사각형, 제목 칸 너비에 맞춤 */
+@media (max-width:640px){.brand-ph-wide{aspect-ratio:4/3}}
+
+
+/* ========== [멘토 12/15] 홈에서 옮겨 온 구역 스타일 (에디터 후기 · 브랜드 영상 · 슬로건 띠) ========== */
+/* ----- 에디터 후기: 오른쪽 → 왼쪽으로 흘러가는 글자 띠 ----- */
+.press-marquee{
+  overflow:hidden;                 /* 띠 밖으로 나간 글자는 안 보이게 */
+  /* 양 끝을 부드럽게 흐려지게 */
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
+}
+.press-track{
+  display:flex;
+  width:max-content;               /* 글자 길이만큼 가로로 길게 */
+  animation:pressFlow 40s linear infinite;   /* 40s = 한 바퀴 시간. 숫자가 클수록 느려짐 */
+}
+.press-marquee:hover .press-track{animation-play-state:paused}  /* 마우스를 올리면 멈춤 */
+.press-copy{display:flex}
+.press-track .press-item{
+  flex:0 0 auto;
+  padding:0 56px;                  /* 후기 사이 간격 */
+  border-left:1px solid #E3E6E8;   /* 후기 사이 구분선 */
+}
+.press-track .press-item blockquote{white-space:nowrap;margin-bottom:12px}  /* 한 줄로 */
+/* 묶음 2개 중 1개 길이(-50%)만큼 움직이면 처음 모습과 같아져서 끊김 없이 반복 */
+@keyframes pressFlow{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+/* 움직임 줄이기 설정을 켠 사용자는 멈춘 상태로 (가로 스크롤로 볼 수 있게) */
+@media (prefers-reduced-motion:reduce){
+  .press-track{animation:none}
+  .press-marquee{overflow-x:auto}
+}
+@media (max-width:760px){
+  .press-track .press-item{padding:0 32px}
+  .press-track{animation-duration:30s}
+}
+
+/* ----- 브랜드 스토리: 토마토 사진 대신 영상이 섹션 폭 전체를 채움 ----- */
+.brand-vid{margin:clamp(32px,4vw,56px) 0 0;overflow:hidden;background:#FCFCFB} /* 섹션 바탕색과 같게 */
+.brand-vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;mix-blend-mode:multiply} /* 영상의 흰 배경이 바탕색에 녹아들게 */
+
+/* ----- 흐르는 글자 띠: 검정 바탕 + 흰 글자 (오른쪽 → 왼쪽) ----- */
+.flow-band{
+  background:#F4F4F4;            /* 연한 회색 바탕 (참고 이미지 색) */
+  color:#FFFFFF;                 /* 흰 글자 */
+  overflow:hidden;               /* 띠 밖으로 나간 글자는 안 보이게 */
+  padding:22px 0;                /* 띠 위아래 두께 */
+}
+.flow-track{
+  display:flex;
+  width:max-content;             /* 글자 길이만큼 가로로 길게 */
+  animation:flowText 45s linear infinite;   /* 45s = 한 바퀴 시간. 숫자가 클수록 느려짐 */
+}
+.flow-band:hover .flow-track{animation-play-state:paused}   /* 마우스를 올리면 멈춤 */
+.flow-set{display:flex;align-items:center;flex-shrink:0}
+.flow-item{
+  font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  font-size:clamp(18px,2vw,30px);   /* 글자 크기 (화면 폭에 따라 18~30px) */
+  font-weight:600;
+  letter-spacing:.02em;              /* 참고 이미지처럼 글자 간격 좁게 */
+  -webkit-text-stroke:2px #111111;  /* 흰 글자에 검정 테두리 (보이는 두께는 약 1px) */
+  paint-order:stroke fill;          /* 테두리를 글자 뒤에 그려서 흰 속이 가늘어지지 않게 */
+  white-space:nowrap;               /* 한 줄로 */
+  padding:0 clamp(24px,3vw,48px);   /* 문구 사이 간격 */
+}
+.flow-dash{font-style:normal;margin:0 .6em}   /* 가운데 — */
+.flow-dot{width:6px;height:6px;border-radius:50%;background:#C8352A;flex-shrink:0}  /* 문구 사이 빨간 점 */
+/* 묶음 2개 중 1개 길이(-50%)만큼 움직이면 처음 모습과 같아져서 끊김 없이 반복 */
+@keyframes flowText{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media (max-width:760px){
+  .flow-band{padding:14px 0}
+  .flow-track{animation-duration:30s}
+}
+/* 움직임 줄이기 설정 사용자는 멈춘 상태로 */
+@media (prefers-reduced-motion:reduce){
+  .flow-track{animation:none}
+}
+
+.brand-sec{padding-bottom:0}
+
+/* ===== v13: DESIGN 구역 = 사진(왼쪽) + 글·편집장 리뷰(오른쪽), 흘러가는 리뷰 띠 삭제 ===== */
+.dsg-end{margin:clamp(48px,6vw,88px) auto 0;max-width:40em;text-align:center;font-size:clamp(15px,1.2vw,17px);line-height:1.9;color:#333;word-break:keep-all}
+.dsg-end b{font-weight:600;color:#111}
+@media (max-width:600px){.dsg-end br{display:none}.dsg-end{text-align:left}}
+
+/* ----- v48: SCIENCE 머리글 — ORIGIN과 같은 2열 위치 (본문이 가운데 가까이에서 시작) -----
+   .two(공통 2열 그리드)를 그대로 쓰고, 아래 아코디언(.notes)과의 간격만 맞춤 */
+.sci-head{margin-bottom:clamp(24px,3vw,40px)}
+
+/* ===== 2026-12-23 : 한 화면 맞춤 (PC) — 100vh = 화면 높이, 76px = 헤더 ===== */
+@media (min-width:1025px) and (min-height:600px){
+  /* 철학 : 왼쪽 큰 글씨 + 그림, 오른쪽 글 */
+  .sec.fit:has(.phil) .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;align-content:center}
+  .fit .story{display:contents}
+  .fit .phil{grid-column:1;font-size:min(5.6vw,84px)}
+  .fit .story figure{grid-column:1}
+  .fit .story img{width:auto;max-width:100%;height:calc(100vh - 480px);object-fit:contain;object-position:0 50%}
+  .fit .story-cap{margin-top:10px;font-size:15px;line-height:1.5}
+  .fit .story .ptxt{grid-column:2;grid-row:1 / 5;align-self:center}
+  .fit .ptxt p{margin-bottom:.8em;line-height:1.7}
+
+  /* 연구소 : 카드마다 사진 왼쪽 · 글 오른쪽 */
+  .fit .lab-card{display:grid;grid-template-columns:5fr 6fr;grid-template-rows:auto auto 1fr;column-gap:32px}
+  .fit .lab-img{grid-row:1 / 4;aspect-ratio:auto;height:calc(100vh - 200px);margin:0}
+  .fit .lab-card .h3{word-break:keep-all}
+  .fit .lab-card .ptxt p{word-break:keep-all}
+
+  /* 근원 : 물결 = 한 화면, 글 = 다음 한 화면 */
+  .fit .brand-ph-wide{aspect-ratio:auto;height:calc(100vh - 136px);margin:0}
+
+  /* 디자인 : 두 화면으로 나눔 */
+  .dsg-sec{padding-top:0;padding-bottom:0}
+  .dsg-more .rv-fig{aspect-ratio:auto!important;height:calc(100vh - 370px)}
+  .dsg-more .dsg-end{margin-top:32px}
+
+}
+
+/* ----- 2026-12-23 (2) : 첫 화면에 다음 구간이 걸쳐 보이지 않게 ----- */
+@media (min-width:1025px) and (min-height:600px){
+  .phead,body.scrolled .phead{padding-top:96px;padding-bottom:0}
+  .phead .lead{max-width:none;margin-bottom:0}
+  .phead + .sec.fit{min-height:0;padding-top:20px;padding-bottom:24px;scroll-snap-align:none}    /* 제목 + 철학 = 첫 화면 */
+  .phead + .sec.fit .wrap{grid-template-columns:5fr 8fr;column-gap:64px}
+  .phead + .sec.fit .phil{font-size:min(4vw,68px);margin:10px 0 14px}
+  .phead + .sec.fit .story img{height:calc(100vh - 585px)}
+  .phead + .sec.fit .ptxt{columns:2;column-gap:48px}
+  .phead + .sec.fit .ptxt .h3{column-span:all}
+  .phead + .sec.fit .ptxt p{break-inside:avoid;word-break:keep-all}
+}
+
+/* ===== 2026-12-23 : 물결 화면 위에 써지는 글씨 ===== */
+.flow-ph{position:relative;overflow:hidden}
+/* 물결 밝기 +6% · 채도 +35% 는 영상 · 사진 파일 자체에 입혀 둠 (스크롤 부담을 줄이려고) */
+.flow-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.flow-ph.has-video .flow-video{opacity:1}
+.flow-title{position:absolute;z-index:1;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:0 5%}
+.flow-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* 화면 읽기 프로그램용 */
+.flow-write{display:block;width:min(1180px,100%);height:auto;fill:#00707F;overflow:visible}   /* 글씨 색 = 물빛 청록 */
+.flow-write mask path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2;stroke-dashoffset:1;opacity:0}
+.flow-ph.go .flow-write mask path{animation:flowWrite .5s cubic-bezier(.45,.05,.55,.95) both}
+.flow-ph.done .flow-write > path{-webkit-mask:none;mask:none}
+@keyframes flowWrite{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+/* 영어로 바꿨을 때 : 왼쪽에서 오른쪽으로 나타남 */
+html[lang="en"] .flow-write{display:none}
+html[lang="en"] .flow-text{position:static;width:auto;height:auto;clip:auto;white-space:normal;text-align:center;font-size:clamp(28px,5vw,84px);line-height:1.2;font-weight:600;color:#00707F;clip-path:inset(0 100% 0 0)}
+html[lang="en"] .flow-ph.go .flow-text{clip-path:inset(0 0 0 0);transition:clip-path 2.6s cubic-bezier(.4,0,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  .flow-write > path{-webkit-mask:none;mask:none}
+  html[lang="en"] .flow-text{clip-path:none}
+}
+
+/* ===== 2026-12-23 : ORIGIN 구간 — 큰 문장 + 로고 / 세 칸 / 마무리 한 줄 ===== */
+.origin-top{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:48px;align-items:end;padding-bottom:48px}
+.origin-top > div{grid-column:1 / 3}        /* 큰 문장은 두 칸, 로고는 셋째 칸 */
+.origin-lead{margin:18px 0 0;font-size:clamp(28px,3.3vw,60px);font-weight:700;line-height:1.3;letter-spacing:-.03em;color:#111;word-break:keep-all}
+.origin-logo{margin:0 0 12px}
+.origin-logo img{display:block;width:100%;max-width:400px;height:auto}
+.origin-cols{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:48px}       /* 세 칸 너비 같게 */
+.origin-col{border-top:1px solid #111;padding-top:20px}
+.origin-col h3{margin:0 0 18px;font-size:20px;font-weight:700;color:#111}
+.origin-col p{margin:0 0 12px;max-width:27em;font-size:17px;line-height:1.75;color:#3a3a3a;word-break:keep-all}
+.origin-end{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:48px;align-items:baseline;margin:40px 0 0;padding-top:22px;border-top:1px solid #E3E6E8;font-size:17px;line-height:1.7;color:#3a3a3a;word-break:keep-all}
+.origin-end b{font-weight:700;color:#111}
+.origin-end span{grid-column:2 / 4}
+@media (min-width:1025px) and (max-height:850px){          /* 높이가 낮은 노트북 */
+  .origin-top{padding-bottom:30px}
+  .origin-col p,.origin-end{font-size:15px}
+  .origin-end{margin-top:22px;padding-top:16px}
+}
+@media (max-width:900px){                                  /* 태블릿 · 휴대폰 : 한 줄로 */
+  .origin-top,.origin-cols,.origin-end{grid-template-columns:1fr}
+  .origin-top > div,.origin-end span{grid-column:auto}
+  .origin-top{row-gap:28px;padding-bottom:36px}
+  .origin-logo img{max-width:220px}
+  .origin-cols{row-gap:28px}
+  .origin-col p,.origin-end{font-size:16px}
+  .origin-end{row-gap:8px;margin-top:28px}
+}
+@media (max-width:420px){.origin-lead{font-size:26px}}
+
+/* 2026-12-23 : '흐르는 곡선' 토마토 사진만 밝게 (숫자를 키우면 더 밝아짐, 1 = 원본) */
+.dsg-more img[src*="vine.jpg"]{filter:brightness(1.6) contrast(.92)}
+/* 손글씨 획 굵기 : 2 를 키우면 더 굵어짐 */
+.flow-write > path{stroke:#00707F;stroke-width:2;stroke-linejoin:round}
+@media (max-width:760px){ .flow-write > path{stroke-width:5} }
+
+/* ===== 2026-12-23 : 브랜드 영상 — 로고가 잘리지 않게 원본 비율(1284:716) 그대로 ===== */
+.brand-sec{padding-bottom:0}
+.brand-vid{margin:0 auto;overflow:visible}
+.brand-vid video{width:100%;height:auto;aspect-ratio:1284/716;object-fit:contain}
+@media (min-width:1025px) and (min-height:600px){
+  .brand-sec.fit{padding-top:20px;padding-bottom:20px}
+  .brand-vid{width:calc((100vh - 130px) * 1.793);max-width:100%}      /* 화면 높이에 맞춘 너비 = 영상 전체가 한눈에 */
+}
+
+/* ===== 마지막 구간 : 왼쪽 이름의 뜻 + 오른쪽 시향 안내 (푸터 바로 위) ===== */
+.brand-last{padding-top:72px;padding-bottom:88px}
+.brand-last .wrap{display:grid;grid-template-columns:1fr auto;column-gap:64px;align-items:end}
+.bl-name .h1{margin:14px 0 14px}
+.bl-name p:not(.eyebrow){margin:0 0 10px;font-size:16px;line-height:1.8;color:#2f2f2f;word-break:keep-all}
+.bl-name p.bl-sub:not(.eyebrow){margin-bottom:22px;font-size:13px;color:#6b7378}
+.bl-name p:last-child{margin-bottom:0}
+.bl-go{display:flex;flex-direction:column;align-items:flex-end;gap:20px;text-align:right}
+.bl-go .h2{margin:0}
+@media (min-width:761px){ .brand-last .wrap{padding-right:120px} }        /* 오른쪽 상담 버튼과 겹치지 않게 */
+@media (min-width:1025px){ .brand-last{scroll-snap-align:start} }         /* 글 + 푸터가 한 화면에 보이는 위치에서 멈춤 */
+@media (max-width:1024px){
+  .brand-last{padding-top:44px;padding-bottom:56px}
+  .brand-last .wrap{grid-template-columns:1fr;row-gap:40px}
+}
+@media (max-width:560px){ .bl-name br{display:none} }
+
+/* ===== 2026-12-23 : 첫 화면 오른쪽 편집장 리뷰 (이름을 누르면 리뷰가 위로 올라오며 바뀜) ===== */
+.phead .wrap{position:relative}
+.press-pick{margin-top:32px}
+.press-pick-k{margin:0 0 12px;font:600 11px/1 "Montserrat",sans-serif;letter-spacing:.2em;color:#6B6B6B}
+.press-view{position:relative;height:90px;overflow:hidden}                      /* 리뷰가 보이는 창. 넘친 부분은 숨김 */
+.press-say{position:absolute;left:0;right:0;top:0;margin:0;font-size:20px;font-weight:600;line-height:30px;letter-spacing:-.02em;color:#111111;word-break:keep-all;
+  opacity:0;visibility:hidden;transform:translateY(90px);transition:transform .6s cubic-bezier(.22,.61,.24,1),opacity .45s,visibility .6s}   /* 기다리는 리뷰 : 창 아래 */
+.press-say.is-on{opacity:1;visibility:visible;transform:translateY(0)}          /* 지금 보이는 리뷰 */
+.press-say.is-up{opacity:0;transform:translateY(-90px)}                         /* 나가는 리뷰 : 위로 */
+.press-names{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid #DDDDDD}
+.press-name{position:relative;min-height:56px;padding:12px 0 0;border:0;background:none;text-align:left;color:#767676;transition:color .3s}
+.press-name b{display:block;font:600 13px/1.4 "Montserrat",sans-serif;letter-spacing:.1em}
+.press-name span{display:block;margin-top:2px;font-size:13px;line-height:1.4}
+.press-name:before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:#111111;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s}   /* 고른 이름 위 굵은 선 */
+.press-name.on:before{transform:scaleX(1)}
+.press-name.on,.press-name:hover{color:#111111}
+.press-name:focus-visible{outline:2px solid #1F3B2B;outline-offset:2px}
+@media (min-width:1280px){
+  .press-pick{position:absolute;z-index:2;left:50%;top:0;width:calc((100% - 80px) * .285);min-width:330px;margin:0}   /* left 숫자를 줄이면 왼쪽, 키우면 오른쪽 */
+  .phead{position:relative;z-index:2}
+}
+@media (min-width:1280px) and (max-width:1700px){
+  .press-pick{left:58%}                                                         /* 노트북 : 왼쪽 설명 글과 겹치지 않는 자리 */
+  .press-say{font-size:17px;line-height:26px}
+  .press-view{height:78px}
+  .press-names{margin-top:8px}
+}
+@media (min-width:1280px) and (max-width:1400px),(min-width:1280px) and (max-width:1700px) and (max-height:779px){ .press-pick{left:65%} }   /* 작은 · 낮은 노트북 */
+@media (max-width:760px){.press-say{font-size:18px;line-height:28px}.press-view{height:84px}}
+@media (prefers-reduced-motion:reduce){.press-say,.press-name:before{transition:none}}

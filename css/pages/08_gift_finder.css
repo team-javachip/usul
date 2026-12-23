@@ -1,0 +1,271 @@
+/* ==========================================================================
+   08_gift_finder.css — 08 향으로 선물 고르기 (피그마 시안 버전)
+   --------------------------------------------------------------------------
+   * 공통 스타일(css/style.css) 다음에 불러옵니다.
+   * 공통의 .quiz · .opt · .btn 은 그대로 쓰고, 이 페이지에만 필요한 것만
+     gf- 로 시작하는 이름으로 더했습니다. (다른 페이지에 영향 없음)
+   ========================================================================== */
+
+/* ---- 퀴즈 폭 : 사진 카드가 들어가서 공통(820px)보다 넓게 ---- */
+.gf-quiz{max-width:984px}
+.gf-quiz .quiz-q{margin-bottom:8px}
+.gf-hint{margin:0 0 30px;font-size:13px;color:#8C9499}
+.gf-quiz .quiz-q + .gf-opts{margin-top:30px}
+
+/* ---- 보기 목록 ---- */
+.gf-opts{display:grid;gap:24px}
+.gf-opts.n3{grid-template-columns:repeat(3,1fr)}
+.gf-opts.n4{grid-template-columns:repeat(4,1fr)}
+
+/* ---- 사진 카드 (공통 .opt 위에 덧씀) ---- */
+.opt.gf-card{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#fff}
+.gf-card .gf-img{display:block;width:100%;overflow:hidden;background:#EDEDEA}
+.gf-sq .gf-img{aspect-ratio:1/1}
+.gf-tall .gf-img{aspect-ratio:4/5}
+.gf-card .gf-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.24,1)}
+.gf-card:hover .gf-img img{transform:scale(1.04)}
+.gf-card .gf-cap{display:block;padding:16px 18px 18px}
+.gf-card .t{font-size:16px;font-weight:700;margin-bottom:4px}
+.gf-card .s{display:block;font-size:12px;color:#8C9499}
+
+/* 고른 카드 : 초록 테두리 + 체크 */
+.opt.gf-card.on{border-color:#4E7D32;box-shadow:inset 0 0 0 1px #4E7D32;background:#fff}
+.gf-check{position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:#4E7D32;
+  display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:.3s cubic-bezier(.22,.61,.24,1)}
+.gf-card.on .gf-check{opacity:1;transform:scale(1)}
+
+/* ---- 결과 ---- */
+.gf-res{display:grid;grid-template-columns:440px 1fr;gap:56px;align-items:start;margin-top:30px}
+.gf-res-img{aspect-ratio:4/5;overflow:hidden;background:#EDEDEA}
+.gf-res-img img{display:block;width:100%;height:100%;object-fit:cover}
+.gf-res-info{display:flex;flex-direction:column;gap:22px;min-width:0}
+.gf-opts > *,.gf-res > *{min-width:0}
+.gf-lb{margin:0;font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.22em;color:#8C9499}
+.gf-type{margin:0;font-size:36px;font-weight:700;line-height:1.25}
+.gf-sname{margin:-16px 0 0;font-size:13px;font-weight:500}
+.gf-sname.red{color:#C8352A}
+.gf-sname.green{color:#4E7D32}
+.gf-desc{margin:0;font-size:15px;line-height:1.75;color:#4A4A4A}
+
+/* 향 노트 */
+.gf-notes{list-style:none;margin:0;padding:0;border-top:1px solid #E3E6E8}
+.gf-notes li{display:flex;gap:24px;align-items:baseline;padding:12px 0;border-bottom:1px solid #E3E6E8}
+.gf-notes b{flex:0 0 64px;font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:.16em;color:#8C9499}
+.gf-notes span{font-size:14px;color:#111111}
+
+/* 추천 제품 */
+.gf-prod{display:flex;gap:20px;align-items:center;padding:16px 20px 16px 16px;background:#F7F5F0}
+.gf-prod img{flex:0 0 96px;width:96px;height:96px;object-fit:cover;background:#fff}
+.gf-prod small{display:block;font-size:11px;color:#8C9499;margin-bottom:4px}
+.gf-prod h4{margin:0 0 4px;font-size:16px;font-weight:700}
+.gf-prod p{margin:0;font-size:13px;color:#4A4A4A}
+
+/* 진단 완료 쿠폰 */
+.gf-coupon{display:flex;gap:18px;align-items:center;padding:16px 16px 16px 20px;border:1px dashed #C8352A;border-radius:4px;background:#fff}
+.gf-pct{flex:0 0 auto;padding-right:18px;border-right:1px solid #E3E6E8;font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:30px;font-weight:600;color:#C8352A;line-height:1.3}
+.gf-ctext{flex:1 1 auto;min-width:0}
+.gf-ctext small{display:block;font-size:11px;color:#8C9499}
+.gf-ctext p{margin:3px 0;font-size:14px;font-weight:700;color:#111111}
+.gf-coupon .btn{flex:0 0 auto;background:#111111;border-color:#111111;color:#fff}
+.gf-coupon.done{border-style:solid;border-color:#E3E6E8}
+.gf-coupon.done .gf-pct{color:#8C9499}
+
+/* 다시 고르기 */
+.gf-again{align-self:flex-start;padding:0;border:0;background:none;font-size:13px;font-weight:500;color:#8C9499;cursor:pointer}
+.gf-again:hover{color:#111111}
+
+/* ---- 태블릿 ---- */
+@media (max-width:1024px){
+  .gf-opts.n4{grid-template-columns:repeat(2,1fr)}
+  .gf-res{grid-template-columns:1fr 1fr;gap:36px}
+}
+/* ---- 휴대폰 ---- */
+@media (max-width:760px){
+  .gf-opts{gap:14px}
+  .gf-opts.n3,.gf-opts.n4{grid-template-columns:repeat(2,1fr)}
+  .gf-tall.n3 .gf-card:last-child{grid-column:1 / -1}
+  .gf-tall.n3 .gf-card:last-child .gf-img{aspect-ratio:16/9}
+  .gf-card .gf-cap{padding:12px 14px 14px}
+  .gf-card .t{font-size:14px}
+  .gf-res{grid-template-columns:minmax(0,1fr);gap:28px}
+  .gf-res .btns .btn{flex:1 1 0;padding:0 10px}
+  .gf-type{font-size:28px}
+  .gf-coupon{flex-wrap:wrap}
+  .gf-coupon .btn{width:100%}
+}
+
+/* ==========================================================================
+   추가 (12/17) — ① 내가 고른 답 요약  ② 향을 찾는 중 연출  ③ 화면 전환 애니메이션
+   ========================================================================== */
+
+/* ① 내가 고른 답 */
+.gf-path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}
+.gf-path-lb{margin-right:6px;font-size:12px;color:#8C9499}
+.gf-chip{display:inline-block;padding:6px 12px;border:1px solid #E3E6E8;border-radius:999px;font-size:12px;font-weight:500;color:#111111;background:#fff}
+.gf-path i{font-style:normal;font-size:11px;color:#B5BBBF}
+
+/* ② 향을 찾는 중 */
+.gf-loading{text-align:center}
+.gf-loading .quiz-bar .gf-fill{width:75%;animation:gfFill 1.4s cubic-bezier(.22,.61,.24,1) forwards}
+.gf-spin{position:relative;width:220px;height:275px;margin:56px auto 28px}
+.gf-spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  animation:gfSwap 1.5s ease-in-out both;animation-delay:calc(var(--i) * .38s)}
+.gf-spin img:last-child{animation-name:gfLast}
+.gf-loading-t{margin:0 0 70px;font-size:16px;font-weight:600;color:#111111}
+.gf-dots i{font-style:normal;animation:gfDot 1s infinite both}
+.gf-dots i:nth-child(2){animation-delay:.2s}
+.gf-dots i:nth-child(3){animation-delay:.4s}
+
+@keyframes gfFill{to{width:100%}}
+@keyframes gfSwap{0%{opacity:0;transform:scale(.94) rotate(-3deg)}25%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:1}75%,100%{opacity:0;transform:scale(1.04) rotate(2deg)}}
+@keyframes gfLast{0%{opacity:0;transform:scale(.94) rotate(-3deg)}30%,100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes gfDot{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* ③ 화면 전환 — 질문이 바뀔 때만 (카드를 고를 때는 다시 돌지 않음) */
+@keyframes gfUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes gfFade{from{opacity:0}to{opacity:1}}
+.gf-anim .quiz-q,.gf-anim .gf-hint{animation:gfUp .55s cubic-bezier(.22,.61,.24,1) both}
+.gf-anim .gf-hint{animation-delay:.05s}
+.gf-anim .gf-card{animation:gfUp .6s cubic-bezier(.22,.61,.24,1) both;animation-delay:calc(.12s + var(--i) * .08s)}
+.gf-anim .gf-path{animation:gfFade .5s .1s both}
+.gf-anim .gf-res-img{animation:gfUp .7s .15s cubic-bezier(.22,.61,.24,1) both}
+.gf-anim .gf-res-info > *{animation:gfUp .6s cubic-bezier(.22,.61,.24,1) both}
+.gf-anim .gf-res-info > :nth-child(1){animation-delay:.25s}
+.gf-anim .gf-res-info > :nth-child(2){animation-delay:.3s}
+.gf-anim .gf-res-info > :nth-child(3){animation-delay:.35s}
+.gf-anim .gf-res-info > :nth-child(4){animation-delay:.42s}
+.gf-anim .gf-res-info > :nth-child(5){animation-delay:.5s}
+.gf-anim .gf-res-info > :nth-child(6){animation-delay:.58s}
+.gf-anim .gf-res-info > :nth-child(7){animation-delay:.66s}
+.gf-anim .gf-res-info > :nth-child(n+8){animation-delay:.74s}
+
+/* 고른 카드는 살짝 떠오르게 */
+.opt.gf-card{transition:border-color .35s,box-shadow .35s,transform .35s cubic-bezier(.22,.61,.24,1)}
+.opt.gf-card.on{transform:translateY(-4px);box-shadow:inset 0 0 0 1px #4E7D32,0 10px 24px rgba(17,17,17,.08)}
+
+/* 움직임 줄이기 설정을 켠 사용자 */
+@media (prefers-reduced-motion:reduce){
+  .gf-anim *,.gf-spin img,.gf-dots i,.gf-loading .quiz-bar .gf-fill{animation:none !important}
+  .gf-spin img:last-child{opacity:1}
+  .opt.gf-card.on{transform:none}
+}
+@media (max-width:760px){
+  .gf-spin{width:160px;height:200px;margin-top:40px}
+}
+
+/* ==========================================================================
+   추가 (12/17 오후) — 노트 단계 이름 · ⑤ 메시지 카드 문구 · ⑥ 결과 공유하기
+   ========================================================================== */
+
+/* 노트 : CRUSH · VEIN · GROUND + 작은 한글 단계 (06 상세와 같은 표기) */
+.gf-notes b{flex:0 0 78px;display:flex;flex-direction:column;gap:3px}
+.gf-notes b small{font-family:inherit;font-size:11px;font-weight:500;letter-spacing:0;color:#B5BBBF}
+.gf-notes span{line-height:1.6}
+.gf-meta{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:-8px}
+.gf-meta p{display:flex;align-items:baseline;gap:12px;margin:0}
+.gf-meta b{font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:.16em;color:#8C9499}
+.gf-meta span{font-size:14px;color:#111111}
+
+/* 결과 아래 상자 공통 머리 (메시지 카드 · 공유) */
+.gf-msg,.gf-share{padding-top:26px;border-top:1px solid #E3E6E8}
+.gf-box-head .gf-lb{margin-bottom:8px}
+.gf-box-head h4{margin:0 0 6px;font-size:17px;font-weight:700}
+.gf-box-head small{display:block;font-size:12px;line-height:1.6;color:#8C9499}
+
+/* ⑤ 메시지 카드 미리보기 — 실제 카드처럼 */
+.gf-card-pv{position:relative;margin:18px 0 14px;padding:26px 28px 22px;background:#F7F5F0;
+  border:1px solid #ECE8DF;box-shadow:0 1px 0 #fff inset,0 12px 24px -18px rgba(17,17,17,.35)}
+.gf-card-pv::before{content:"";position:absolute;left:12px;right:12px;top:12px;bottom:12px;border:1px solid rgba(17,17,17,.06);pointer-events:none}
+.gf-pv-to,.gf-pv-from{display:block;font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;color:#8C9499}
+.gf-pv-from{text-align:right;margin-top:14px}
+.gf-card-pv p{margin:10px 0 0;font-size:19px;font-weight:500;line-height:1.5;color:#111111;word-break:keep-all}
+.gf-card-pv.pop p{animation:gfFade .45s both}
+
+.gf-msg-list{list-style:none;margin:0;padding:0;border-top:1px solid #E3E6E8}
+.gf-msg-list li{display:flex;align-items:center;gap:12px;border-bottom:1px solid #E3E6E8}
+.gf-msg-pick{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:12px;padding:13px 0;border:0;background:none;text-align:left;cursor:pointer;color:#4A4A4A}
+.gf-msg-pick::before{content:"";flex:0 0 14px;width:14px;height:14px;border:1px solid #B5BBBF;border-radius:50%;box-sizing:border-box;transition:.2s}
+.gf-msg-list li.on .gf-msg-pick::before{border:4px solid #4E7D32}
+.gf-msg-list li.on .gf-msg-pick{color:#111111;font-weight:600}
+.gf-msg-t{flex:1 1 auto;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gf-msg-pick small{flex:0 0 auto;font-size:11px;font-weight:400;color:#B5BBBF}
+.gf-share .btn.ok{border-color:#4E7D32;background:#4E7D32;color:#fff}
+
+/* ⑥ 결과 공유하기 */
+.gf-share-row{display:flex;gap:8px;margin-top:14px}
+.gf-url{flex:1 1 auto;min-width:0;height:44px;padding:0 14px;border:1px solid #E3E6E8;border-radius:0;background:#F7F5F0;font-size:13px;color:#4A4A4A;font-family:inherit}
+.gf-url:focus{outline:none;border-color:#111111;background:#fff}
+.gf-share .btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px}
+.gf-share .btn svg{display:block}
+
+/* 공유받은 링크로 들어왔을 때 띠 */
+.gf-shared{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 0;padding:14px 16px 14px 20px;background:#EEF3EA;border-left:3px solid #4E7D32}
+.gf-shared p{margin:0;font-size:14px;color:#111111}
+
+@media (max-width:760px){
+  .gf-card-pv{padding:22px 22px 18px}
+  .gf-card-pv p{font-size:17px}
+  .gf-share-row{flex-wrap:wrap}
+  .gf-url{flex-basis:100%}
+  .gf-share .btn{flex:1 1 0;justify-content:center}
+  .gf-shared{flex-direction:column;align-items:flex-start}
+}
+
+/* 결과 사진 : 데스크톱에서는 오른쪽 내용을 내리는 동안 따라오게 (실제 쇼핑몰 상세처럼) */
+@media (min-width:761px){
+  .gf-res-img{position:sticky;top:110px}
+}
+
+/* ⑤ 메시지 직접 쓰기 칸 */
+.gf-card-pv p.empty{color:#B5BBBF;font-weight:400}
+.gf-own .gf-msg-pick{flex:0 0 auto;padding:13px 0}
+.gf-own-in{flex:1 1 auto;min-width:0;height:36px;margin:6px 0;padding:0 12px;border:1px solid #E3E6E8;border-radius:0;background:#fff;font-size:14px;font-family:inherit;color:#111111}
+.gf-own-in::placeholder{color:#B5BBBF}
+.gf-own-in:focus{outline:none;border-color:#111111}
+.gf-own.on .gf-own-in{border-color:#4E7D32}
+.gf-own-n{flex:0 0 auto;font-size:11px;color:#B5BBBF;font-variant-numeric:tabular-nums}
+.gf-own-n.full{color:#C8352A}
+
+@media (max-width:1024px){
+  .gf-clear .upbtn,.gf-clear .drop,.gf-clear .talkbtn{opacity:0;visibility:hidden;pointer-events:none}
+}
+@media (max-width:480px){
+  .gf-quiz .quiz-meta{margin-bottom:14px}
+  .gf-quiz .quiz-bar{margin-bottom:22px}
+  .gf-quiz .quiz-q{margin-bottom:4px}
+  .gf-hint{margin-bottom:0;word-break:keep-all}
+  .gf-quiz .quiz-q + .gf-opts,.gf-hint + .gf-opts{margin-top:16px}
+  .gf-opts,.gf-opts.n3,.gf-opts.n4{grid-template-columns:minmax(0,1fr);gap:10px}
+  .opt.gf-card{flex-direction:row;align-items:center;min-height:80px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .gf-card .gf-img,.gf-tall.n3 .gf-card:last-child .gf-img{flex:0 0 80px;width:80px;height:80px;aspect-ratio:auto}
+  .gf-tall.n3 .gf-card:last-child{grid-column:auto}
+  .gf-card .gf-cap{flex:1 1 auto;min-width:0;padding:10px 54px 10px 16px}
+  .gf-card .t{font-size:15px}
+  .gf-check{top:50%;right:14px;margin-top:-14px}
+  .opt.gf-card.on{transform:none}
+  .gf-quiz .quiz-nav{gap:10px;margin-top:18px}
+  .gf-quiz .quiz-nav .btn{height:48px;font-size:14px}
+  .gf-quiz .quiz-nav [data-gf-prev]{flex:0 0 96px;padding:0 10px}
+  .gf-quiz .quiz-nav [data-gf-next]{flex:1 1 auto}
+  .gf-coupon .btn,.gf-share .btn,.gf-shared .btn,.gf-url{height:48px}
+  .gf-msg-pick{min-height:52px}
+  .gf-msg-t{white-space:normal;line-height:1.45}
+  .gf-own .gf-msg-pick{min-width:32px;margin-right:-18px}
+  .gf-own-in{height:44px;font-size:16px}
+  .gf-again{min-height:44px}
+}
+
+/* ===== 2026-12-23 : 한 화면 맞춤 (PC) — 100vh = 화면 높이 ===== */
+@media (min-width:1025px) and (min-height:600px){
+  .phead,body.scrolled .phead{padding-top:96px;padding-bottom:0}
+  .phead .lead{margin-bottom:0}
+  .main[data-page="gift-finder"] .sec.tight{padding-top:20px;padding-bottom:24px}
+  .gf-quiz .quiz-q{margin-top:0}
+  .gf-quiz .quiz-q + .gf-opts{margin-top:18px}
+  .gf-hint{margin-bottom:16px}
+  .gf-card .gf-img{aspect-ratio:auto!important;height:calc(100vh - 610px);min-height:140px}     /* 질문 + 사진 카드 + 버튼 = 한 화면 */
+  .gf-card .gf-cap{padding:12px 16px 14px}
+  .gf-res{margin-top:16px;gap:44px}
+  .gf-res-img{aspect-ratio:auto;height:calc(100vh - 200px)}
+  .gf-res-info{gap:16px}
+}

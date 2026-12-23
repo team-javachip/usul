@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/08_gift_finder.html — 08 향으로 선물 고르기   ·   담당 개발 에이스 (4문항 퀴즈 로직)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 심화·총괄
+     이 파일은 [향으로 선물 고르기] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · 4문항(누구에게 · 언제 · 끌리는 장면 · 선물 종류, 사진 카드)과 결과 15가지 (12/17 김준민 · 피그마 시안 기준).
+       · 질문 · 보기 · 결과 문구 · 결과 규칙은 모두 js/pages/08_gift_finder.js 에서 바꿉니다. (data.js · common.js 는 건드리지 않음)
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>향으로 선물 고르기 — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/08_gift_finder.css">
+</head>
+<body data-theme="usul" data-page="gift-finder" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 08 향으로 선물 고르기  ·  담당 개발 에이스
+     ========================================================================== -->
+<main id="main" class="main" data-page="gift-finder">
+
+  <!-- ===== [심화] 이 파일은 조장·개발 에이스 담당입니다 ===== -->
+  <!-- ===== 여기부터 [개발 에이스] 수정 구역 ===== -->
+
+    <!-- [1/2] 향으로 선물 고르기  —  글자 4곳 -->
+    <header class="phead">
+      <div class="wrap">
+        <p class="eyebrow line"><span class="no">08</span><span>GIFT FINDER</span></p>
+        <h1 class="h1" data-en="Find a gift by scent">향으로 선물 고르기</h1>
+        <p class="lead" data-en="Tell us four things and we will choose a set and a scent. You do not need to know any names.">네 가지만 알려주시면 세트와 향을 골라드립니다. 향 이름을 몰라도 됩니다.</p>
+      </div>
+    </header>
+
+    <!-- [2/2] 질문 4개 + 결과 15가지  —  js/pages/08_gift_finder.js 가 #gfBox 안에 그립니다 -->
+    <section class="sec tight">
+      <div class="wrap">
+        <div id="gfBox" aria-live="polite"></div>
+      </div>
+    </section>
+
+  <!-- ===== 여기까지 [개발 에이스] 수정 구역 ===== -->
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages/08_gift_finder.js"></script>
+</body>
+</html>

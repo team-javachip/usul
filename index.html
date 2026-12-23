@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     index.html — 00 HOME   ·   담당 예지님 (조장) (영상 2편 · 공통 틀 · GitHub 합치기)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 심화·총괄
+     이 파일은 [HOME] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ v8 (2026-12-16) 메인 = 브랜드 이야기 + 대표 향 '인지' + 서브로 들어가게 하는 한 줄
+       영상 → [1] 브랜드 이야기 → [2] 세 채소(사진 위 이름 크게) → [3] 한 문장 → [4] 대표 향 3종(한 줄 어그로)
+       → [5] 무료 시향 → [6] 선물 이벤트 배너.  노트 · 가격 · 추천 상황은 메인에 두지 않고 03 · 06 서브에서만.
+     ■ 이 페이지에서 손대는 것
+       · 첫 화면 영상(assets/video/main_visual.mp4)과 히어로 문구 · 가로 시향 레일 · 브랜드 2단 · 두 갈래 출입구 · 혼합 사진 배열.
+       · 인트로(2초 로고 선) · 메가 메뉴 · 장바구니 · 무료 시향 버튼처럼 모든 페이지가 같이 쓰는 동작은 js/common.js 입니다.
+       · 백그라운드 영상 2편 · 딥그린 띠 · 헤더 · 커튼 푸터 · 스크롤 등장 효과는 조장(예지님) 담당입니다.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>USUL 우슬 — 감각은 연결되고 흐릅니다</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/00_home.css">
+</head>
+<body data-theme="usul" data-page="home" data-base="">
+
+<!-- 인트로: 로고가 쓰이는 3초 영상 (홈에서만, 세션당 1번). 끝나거나 SKIP 누르면 닫힘 -->
+<div class="intro" id="intro" aria-label="USUL 인트로">
+  <!-- 인트로 영상 2.5초 (1920×1080 업스케일본, 흰 바탕 + 검정 로고).
+       초록 바탕으로 바꾸려면 src 를 assets/video/usul_intro_green.mp4 로, css 의 .intro 배경을 초록으로 바꾸세요. -->
+  <video id="introVideo" src="assets/video/usul_intro_white.mp4" muted playsinline autoplay preload="auto"></video>
+  <button class="intro-skip" data-intro-skip type="button">SKIP</button>
+</div>
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 00 HOME  ·  담당 예지님 (조장)
+     ========================================================================== -->
+<main id="main" class="main" data-page="home">
+<!-- [0] 첫 화면 : 이미지 3장 가로 슬라이드 (12/17 영상 → 다시 슬라이드. 사진: 토마토 · 피망 · 당근꽃 순, 메인 브랜드 이야기의 모델 사진과 겹치지 않게) — 무한 루프 4.5초(마우스를 올려도 멈추지 않음, 양옆 화살표 없음 — 12/17 예지님). 넘김 = 필름 띠처럼 세로로 이어져 위로 밀림 + z축 깊이감 / 정육면체 회전 — data-fx="roll"(기본, v17s, Serotoninn 느낌) | "depth"(v17q) — 정육면체(cube)는 v17u에서 삭제 (속도는 00_home.js [0] MOVE·STAY, 깊이는 00_home.css 끝 --hs-z/--hs-tilt)
+     사진 바꾸는 법 : assets/img/usul/hero_slide_1.jpg ~ hero_slide_3.jpg 를 같은 이름으로 덮어쓰기 (가로 16:9 권장, 1920×1080)
+     지금 사진은 기존 사진(hero_slide_2.png · 3.png · 3.jpg)을 1920px jpg로 옮긴 것. 문구를 넣고 싶으면 각 li 안의 hs-cap 주석을 푸세요. -->
+<!-- (12/17 v17t 버전 B) 첫 화면 = 온실 영상(.gh). 사진 슬라이드는 바로 아래 흰 바탕 위 액자로 이어짐(.hs.under).
+     영상 = 우슬의 세계(온실 → 세 채소 → 연구실), 슬라이드 = 그 세 채소를 한 장씩 가까이. 영상 위 글자 없음 -->
+<section class="gh" aria-label="우슬 온실 영상">
+ <video class="gh-video" autoplay muted loop playsinline preload="auto" poster="assets/video/usul_greenhouse_poster.jpg" aria-hidden="true" data-src-sm="assets/video/hero.mp4" data-src-lg="assets/video/hero.mp4"><source src="assets/video/hero.mp4" type="video/mp4"></video>
+</section>
+
+
+
+<!-- [1] 브랜드 이야기 (흰 바탕) : 사진 1장 + 짧은 이야기 3줄 + 브랜드 페이지로 -->
+<section class="story" aria-label="우슬 브랜드 이야기">
+ <figure class="story-ph rv-fig"><img src="assets/img/usul/model_tomato_tile.jpg" alt="눈을 감고 커다란 토마토에 얼굴을 기댄 모델"></figure>
+ <div class="story-txt">
+  <p class="story-k rv">OUR STORY</p>
+  <h1 class="story-h rv"><span data-en="Beyond thought,">생각보다,</span><span data-en="into the senses.">감각으로.</span></h1>
+  <p class="story-p rv" data-en="USUL means 'origin' — and the rain and dew that wake dry earth. We found unfamiliar scents in the most familiar vegetables.">USUL은 '근원', 그리고 메마른 땅을 깨우는 비와 이슬을 뜻합니다. 우리는 가장 익숙한 채소에서 가장 낯선 향을 찾았습니다.</p>
+  <ol class="story-flow">
+   <li class="rv"><b>01</b><strong data-en="From familiar vegetables">익숙한 채소에서</strong></li>
+   <li class="rv"><b>02</b><strong data-en="To unfamiliar scents">낯선 향으로</strong></li>
+   <li class="rv"><b>03</b><strong data-en="Back to your body">다시 몸으로</strong></li>
+  </ol>
+  <!-- [1-b] 향 연구자 서사 (01_brand 'WOO & RO' 요약, 회의록: 메인에도 모델 서사 2~3줄) -->
+  <a class="story-lab rv" href="pages/01_brand.html">
+   <span class="story-lab-ph"><img src="assets/img/usul/lab_woo.jpg" alt="우슬 센서리 랩의 두 감각 연구자" loading="lazy"></span>
+   <span class="story-lab-txt">
+    <span class="story-lab-k">USUL SENSORY LAB&nbsp;· WOO &amp; RO</span>
+    <span class="story-lab-p" data-en="Every USUL scent begins with two sensory researchers. WOO connects thought and body; RO explores new senses first-hand.">우슬의 향은 두 명의 감각 연구자에게서 시작됩니다. WOO는 생각과 몸 사이를 잇고, RO는 새로운 감각을 직접 경험하며 발견합니다.</span>
+   </span>
+  </a>
+  <a class="story-a rv" href="pages/01_brand.html" data-en="Read the full story →">브랜드 이야기 전체 보기 →</a>
+ </div>
+</section>
+
+
+<!-- [1.5] 우슬의 하루 — 왼쪽 1:1 영상 + 오른쪽 글 3장 (2026-12-17, Archi Malin 레퍼런스)
+     · 스크롤 고정 없음. 영상이 1.25배속으로 흐르며(장면당 약 4초) 아침 → 오후 → 저녁 글이 자동으로 바뀌고 반복됩니다.
+     · 제목을 누르면 영상이 그 장면으로 넘어갑니다. 속도는 js/pages/00_home.js [1.5]의 SPEED 한 줄.
+     · 모바일(900px 이하): 영상 위, 글 아래.
+     · 장면마다 정사각형 자르는 위치(data-pos)가 다릅니다 — 주인공(토마토·피망·당근꽃)이 가운데 오도록.
+     · 글 바꾸는 곳: 아래 li 안 한국어 글자만. 영상: assets/video/main_visual.mp4 -->
+<section class="film fa" aria-label="우슬의 하루 영상">
+ <div class="fa-pin">
+  <div class="fa-media">
+   <video src="assets/video/main_visual.mp4" poster="assets/video/main_visual_poster_sq.jpg" muted loop playsinline preload="metadata" aria-label="아침의 토마토, 오후의 피망, 저녁의 당근꽃 밭"></video>
+  </div>
+  <div class="fa-txt">
+   <p class="fa-k">A DAY IN THE GARDEN</p>
+   <ol class="fa-list">
+    <li class="on" data-start="0" data-end="5" data-pos="30%">
+     <button type="button" class="fa-h"><span class="fa-time" data-en="MORNING">MORNING&nbsp;· 아침</span><b>WILD TOMATO</b></button>
+     <div class="fa-body"><p data-en="Dew on the stem, the green of a tomato just picked. This is where Wild Tomato begins.">이슬이 맺힌 줄기, 막 딴 토마토의 푸른 꼭지. 야생토마토는 이 아침에서 시작합니다.</p><a href="pages/05_diffuser.html#scent-tomato" data-en="See Wild Tomato →">야생토마토 자세히 보기 →</a></div>
+    </li>
+    <li data-start="5" data-end="10" data-pos="60%">
+     <button type="button" class="fa-h"><span class="fa-time" data-en="AFTERNOON">AFTERNOON&nbsp;· 오후</span><b>GREEN PEPPER</b></button>
+     <div class="fa-body"><p data-en="The crisp air of a pepper split open under the afternoon sun. Green Pepper keeps that clarity.">한낮 햇살 아래 반으로 가른 피망의 청량한 공기. 그린페퍼는 그 맑음을 담았습니다.</p><a href="pages/05_diffuser.html#scent-pepper" data-en="See Green Pepper →">그린페퍼 자세히 보기 →</a></div>
+    </li>
+    <li data-start="10" data-end="15" data-pos="66%">
+     <button type="button" class="fa-h"><span class="fa-time" data-en="EVENING">EVENING&nbsp;· 저녁</span><b>CARROT BLOSSOM</b></button>
+     <div class="fa-body"><p data-en="White blossoms over the root in the evening light. Carrot Blossom ends the day softly.">저녁 빛 속 뿌리 위에 핀 하얀 꽃. 캐롯블로썸은 하루를 부드럽게 마무리합니다.</p><a href="pages/05_diffuser.html#scent-carrot" data-en="See Carrot Blossom →">캐롯블로썸 자세히 보기 →</a></div>
+    </li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- [3] 한 문장 : 스크롤하면 글자가 차례로 켜짐 (흰 바탕) -->
+<section class="say">
+ <p data-en="Smell something unfamiliar and thought pauses for a moment.<br>USUL calls that moment a SENSORY RESET.">SENSORY RESET. <br>낯선 향을 맡고, <br>생각이 잠깐 멈추는 순간입니다. <br>우슬이 지켜온 가장 작은 쉼입니다.</p>
+</section>
+
+<!-- [2] 세 가지 채소 : 사진 위 대표 텍스트는 크게, 설명은 작게. 호버하면 펼쳐지고 색이 진해짐 -->
+<section class="soils-wrap" aria-label="USUL 세 가지 원료">
+ <div class="soils-head">
+  <p class="story-k" data-en="THREE VEGETABLES">THREE VEGETABLES</p>
+  <h2 data-en="From familiar vegetables, to unfamiliar scents.">익숙한 채소에서, 처음 만나는 향으로.</h2>
+ </div>
+ <!-- (12/17 v17r) '이 향 만나 보기' → 05 센서리 세트 '향별' 탭, 누른 채소 묶음 위치로 (05_diffuser.html#scent-tomato|pepper|carrot) -->
+ <div class="soils">
+ <article class="soil on" data-tone="tomato">
+  <img src="assets/img/usul/tomato_soil.jpg" alt="노랑 · 초록 · 빨강 토마토를 쌓은 모습">
+  <button type="button" class="soil-name" aria-expanded="true"><span class="soil-big">WILD <br>TOMATO</span><span class="soil-ko" data-en="Wild tomato">야생토마토</span></button>
+  <div class="soil-txt"><p class="soil-big">WILD TOMATO</p><p class="soil-q" data-en="The green that bursts when you snap the stem.">줄기를 꺾는 순간 터지는 초록</p><a href="pages/06_detail.html" data-en="Discover this scent →">이 향 만나 보기 →</a></div>
+ </article><article class="soil" data-tone="pepper">
+  <img src="assets/img/usul/pepper_soil.jpg" alt="줄무늬 피망과 초록 피망을 쌓은 모습">
+  <button type="button" class="soil-name" aria-expanded="false"><span class="soil-big">GREEN <br>PEPPER</span><span class="soil-ko" data-en="Green pepper">그린페퍼</span></button>
+  <div class="soil-txt"><p class="soil-big">GREEN PEPPER</p><p class="soil-q" data-en="The crisp air of slicing a pepper in half.">반으로 가르는 순간의 아삭한 공기</p><a href="pages/06_detail_pepper.html" data-en="Discover this scent →">이 향 만나 보기 →</a></div>
+ </article><article class="soil" data-tone="carrot">
+  <img src="assets/img/usul/carrot_soil.jpg" alt="당근 위에 핀 하얀 당근꽃">
+  <button type="button" class="soil-name" aria-expanded="false"><span class="soil-big">CARROT <br>BLOSSOM</span><span class="soil-ko" data-en="Carrot blossom">캐롯블로썸</span></button>
+  <div class="soil-txt"><p class="soil-big">CARROT BLOSSOM</p><p class="soil-q" data-en="Carrots bloom too. White flowers above the root.">당근에도 꽃이 핍니다. 뿌리 위의 하얀 꽃</p><a href="pages/06_detail_carrot.html" data-en="Discover this scent →">이 향 만나 보기 →</a></div>
+ </article>
+ </div>
+</section>
+
+
+<!-- [4] LAUNCH BENEFITS 프로모션 (12/18 v35 예지님) — 대표 향 3종(.notes) 자리를 교체. 내용은 우슬 공식몰(usul.kr) 혜택 정리.
+     카드 4칸 = 08 향으로 선물 고르기 카드처럼 정사각 사진 + 아래 글. 사진 바꾸기: 아래 img src 만 교체(정사각으로 잘려 보임) -->
+<section class="promo" aria-label="론칭 기념 혜택">
+ <div class="promo-in">
+  <div class="promo-head">
+   <p class="promo-k">LAUNCH BENEFITS</p>
+   <h2 class="promo-h" data-en="Launch benefits, from the official store">우슬 공식몰 론칭 기념 혜택</h2>
+   <p class="promo-s" data-en="Limited-quantity gifts may end early once they run out.">한정 수량 사은품은 소진 시 일찍 끝날 수 있어요.</p>
+  </div>
+  <ul class="promo-grid">
+   <li><a class="promo-card" href="pages/07_gift.html#gift-bag">
+    <span class="promo-img"><img src="assets/img/usul/tote_white_lifestyle.jpg" alt="우슬 시그니처 토트백" loading="lazy"></span>
+    <span class="promo-cap"><span class="promo-tag">LAUNCH GIFT</span><strong data-en="A signature tote bag">시그니처 토트백 증정</strong><span class="promo-t" data-en="Tote (S) over ₩&nbsp;100,000, tote (L) over ₩&nbsp;150,000.">10만&nbsp;원 이상 구매&nbsp;시 토트백 S, <br>15만&nbsp;원 이상 구매&nbsp;시 토트백 L을 드려요.</span></span>
+   </a></li>
+   <li data-cursor="hand"><a class="promo-card" href="pages/05_diffuser.html">
+    <span class="promo-img"><img src="assets/img/usul/trio.jpg" alt="퍼퓸 핸드 세럼 크림 트리오" loading="lazy"></span>
+    <span class="promo-cap"><span class="promo-tag">HAND TRIO</span><strong data-en="Discovery minis with the hand trio">핸드 트리오 구매 혜택</strong><span class="promo-t" data-en="Three discovery perfumes and a shopping bag (L).">퍼퓸 디스커버리 3종과 <br>쇼핑백(L)&#8288;을 함께 드려요.</span></span>
+   </a></li>
+   <li><a class="promo-card" href="pages/05_diffuser.html">
+    <span class="promo-img"><img src="assets/img/usul/discovery_b.jpg" alt="디스커버리 세트" loading="lazy"></span>
+    <span class="promo-cap"><span class="promo-tag">DISCOVERY SET</span><strong data-en="₩&nbsp;10,000 off a full-size perfume">본품 향수 1만&nbsp;원 쿠폰</strong><span class="promo-t" data-en="With the discovery set. Valid 30 days, not combinable.">디스커버리 세트 구매&nbsp;시 드려요. <br>30일 동안 쓰실 수 있어요(중복 불가).</span></span>
+   </a></li>
+   <li><a class="promo-card" href="pages/12_join.html">
+    <span class="promo-img"><img src="assets/img/usul/st_kit.jpg" alt="우슬 웰컴 선물" loading="lazy"></span>
+    <span class="promo-cap"><span class="promo-tag">WELCOME</span><strong data-en="Welcome coupons">신규 회원 웰컴 쿠폰</strong><span class="promo-t" data-en="A 10% first-order coupon and a free-shipping coupon.">가입하시면 첫 구매 10% 웰컴 쿠폰과 <br>무료배송 쿠폰을 드려요.</span></span>
+   </a></li>
+  </ul>
+  <p class="promo-foot"><span data-en="Free shipping over ₩&nbsp;50,000">5만&nbsp;원 이상 무료배송</span><i aria-hidden="true">·</i><span data-en="5% coupon when you add our KakaoTalk channel">카카오톡 채널 추가 시 5% 할인 쿠폰</span><i aria-hidden="true">·</i><a href="pages/11_benefits.html" data-en="All benefits →">혜택 전체 보기 →</a></p>
+ </div>
+</section>
+
+<!-- [4.5] 언론 후기 & 센서리 기술 요약(trust) — 12/16 예지님 요청으로 메인에서 삭제. 리뷰는 01 브랜드 DESIGN 구역, 기술은 01 SCIENCE·06 상세 SPEC에 있음 -->
+
+<!-- [5] 같은 향을, 손끝과 공간에도(.forms-sec) — 12/18 v32 예지님 요청으로 삭제. 대표 향 3종 위로 선물 배너가 커튼처럼 덮으며 올라옴 -->
+
+<!-- [5] 무료 시향 유도(.try) — 12/18 예지님 요청으로 메인에서 삭제. 무료 시향은 오른쪽 아래 버튼 · 02 시향 스토어에서 -->
+
+<!-- [6] 선물 이벤트 배너 (A안) — 흰 바탕 · 왼쪽 문구 · 오른쪽 검은 토트백 패턴 사진. 누르면 향으로 선물 고르기
+     (B안으로 되돌리기: section 클래스를 "home-event ev-wide ev-black" 로 바꾸고, 오른쪽 사진 span 대신
+      <img class="ev-wide-bg" src="assets/img/usul/tote_wide.jpg" alt=""> 를 a 바로 안쪽 맨 앞에) -->
+<section class="home-event ev-split">
+      <!-- (12/18 v37 예지님) 조용한 글 띠(FOR MEMBERS) 삭제 -->
+      <a class="home-event-in" href="pages/08_gift_finder.html">
+        
+        <span class="home-event-txt">
+          <span class="home-event-k">GIFT EVENT</span>
+          <strong data-en="Looking for a gift for someone special?">소중한 인연에게 선물이 필요하신가요?</strong>
+          <span class="home-event-s" data-en="Four questions, one minute — find the scent that suits them.">네 가지 질문, 1분이면 그&nbsp;사람에게 맞는 향을 찾아 드려요.</span>
+          <span class="home-event-btn" data-en="FIND A GIFT →">선물 향 찾기 →</span>
+          <span class="home-event-tote" data-en="Signature tote S with orders over 100,000 KRW · L over 150,000 KRW">시그니처 토트백 증정&nbsp;· S&nbsp;10만&nbsp;원&nbsp;· L&nbsp;15만&nbsp;원 이상 구매&nbsp;시</span>
+        </span>
+        <span class="ev-split-ph" aria-hidden="true"><img src="assets/img/usul/tote_white_lifestyle.jpg" alt="크림색 천 위에 놓인 우슬 시그니처 토트백" loading="lazy"></span>
+      </a>
+    </section>
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/pages/00_home.js"></script>
+
+</body>
+</html>

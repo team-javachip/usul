@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/05_diffuser.html — 05 센서리 세트   ·   담당 중간 단계 · 담당 A (카드 · 탭 · 호버)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 중간 단계 (HTML·CSS 가능)
+     이 파일은 [센서리 세트] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · 전체 / 디퓨저 / 핸드 / 향별 탭 · 제품 카드 7장.
+       · 주의 — 탭을 누르면 js/data.js 의 products 기준으로 카드가 다시 그려집니다. 제품을 고칠 때는 이 파일과 data.js 를 함께 고쳐 주세요.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>센서리 세트 — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/05_diffuser.css">
+</head>
+<body data-theme="usul" data-page="hand" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 05 센서리 세트  ·  담당 중간 단계 · 담당 A
+     ========================================================================== -->
+<main id="main" class="main" data-page="hand">
+
+  <!-- ===== [중간 단계] 카드·표 구조는 그대로 두고 글자·사진·class 만 바꾸세요 ===== -->
+  <!-- ===== 여기부터 [중간 단계 · 담당 A] 수정 구역 ===== -->
+
+    <!-- [1/2] 같은 향으로, 손끝과 공간까지  —  글자 4곳
+      ▶ 중간 단계: 카드·표 한 덩어리를 복사해 늘릴 수 있습니다. class 와 닫는 태그를 함께 복사하세요.
+      -->
+    <header class="phead">
+      <div class="wrap">
+        <p class="eyebrow line"><span class="no">05</span><span>SENSORY SET</span></p>
+        <h1 class="h1" data-en="One scent — on skin, hands and rooms">한 가지 향을 피부와 손끝, 공간까지</h1>
+        <p class="lead" data-en="Perfume, hand cream and diffuser in one place. Browse by type or by scent.">향수&nbsp;· 핸드&nbsp;· 디퓨저를 한곳에서. 제형으로 보고, 향으로도 볼 수 있습니다.</p>
+      </div>
+    </header>
+
+    <!-- [2/2] sec tight  —  글자 58곳 · 사진 6장
+      ▶ 중간 단계: 카드·표 한 덩어리를 복사해 늘릴 수 있습니다. class 와 닫는 태그를 함께 복사하세요.
+      사진을 바꾸려면 ../assets/img/usul/ 폴더에서 tomato_hand.jpg, tomato_hand_b.jpg, pepper_hand.jpg, pepper_hand_b.jpg, carrot_hand.jpg, carrot_hand_b.jpg 을(를) 같은 이름으로 덮어쓰기.
+      -->
+    <section class="sec tight">
+      <div class="wrap">
+        <div class="tabs" role="tablist"><button class="tab on" type="button" data-tab="all">전체<small>ALL</small></button><button class="tab " type="button" data-tab="edp">향수<small>PERFUME</small></button><button class="tab " type="button" data-tab="hand">핸드<small>HAND</small></button><button class="tab " type="button" data-tab="diffuser">디퓨저<small>DIFFUSER</small></button><button class="tab " type="button" data-tab="scent">향별<small>SCENT</small></button></div>
+        <div id="handGrid">
+          <div class="sets">
+            <!-- 향수 3종 → 핸드 3종 → 디퓨저 3종 순서 -->
+            <article class="pcard">
+              <a class="pcard-media" href="06_detail.html"><img class="base" src="../assets/img/usul/tomato_soil.jpg" alt="야생토마토 오 드 퍼퓸" loading="lazy" data-en-alt="WILD TOMATO EAU DE PARFUM"><img class="hover" src="../assets/img/usul/tomato_edp.jpg" alt="야생토마토 오 드 퍼퓸" loading="lazy"></a>
+              <div class="pcard-body">
+                <p class="pcard-en" data-en="야생토마토">WILD TOMATO</p>
+                <h3 class="pcard-ko"><a href="06_detail.html" data-en="WILD TOMATO EAU DE PARFUM">야생토마토 오 드 퍼퓸</a></h3>
+                <ul class="pcard-notes">
+                  <li><b>CRUSH</b><span data-en="Fresh Tomato Stem, Green Leaves">갓 딴 토마토 줄기, 푸른 잎</span></li>
+                  <li><b>VEIN</b><span data-en="Fresh Tomato Flesh, Wild Herbs">싱그러운 토마토 과육, 야생 허브</span></li>
+                  <li><b>GROUND</b><span data-en="Fresh Earth, Woody Musk">신선한 흙내음, 우디 머스크</span></li>
+                </ul>
+                <div class="pcard-foot"><span class="price">₩&nbsp;89,000</span><span class="tiny">30 mL</span></div>
+              </div>
+            </article>
+            <article class="pcard pcard-pepper">
+              <a class="pcard-media" href="06_detail_pepper.html"><img class="base" src="../assets/img/usul/pepper_soil.jpg" alt="그린페퍼 오 드 퍼퓸" loading="lazy" data-en-alt="GREEN PEPPER EAU DE PARFUM"><img class="hover" src="../assets/img/usul/pepper_edp.jpg" alt="그린페퍼 오 드 퍼퓸" loading="lazy"></a>
+              <div class="pcard-body">
+                <p class="pcard-en" data-en="그린페퍼">GREEN PEPPER</p>
+                <h3 class="pcard-ko"><a href="06_detail_pepper.html" data-en="GREEN PEPPER EAU DE PARFUM">그린페퍼 오 드 퍼퓸</a></h3>
+                <ul class="pcard-notes">
+                  <li><b>CRUSH</b><span data-en="Crisp Green Pepper, Fresh Herbs">아삭한 그린페퍼, 청량한 허브</span></li>
+                  <li><b>VEIN</b><span data-en="Herbal Spice, White Floral">허벌 스파이스, 화이트 플로럴</span></li>
+                  <li><b>GROUND</b><span data-en="Soft Musk, Gentle Amber">은은한 머스크, 부드러운 앰버</span></li>
+                </ul>
+                <div class="pcard-foot"><span class="price">₩&nbsp;89,000</span><span class="tiny">30 mL</span></div>
+              </div>
+            </article>
+            <article class="pcard">
+              <a class="pcard-media" href="06_detail_carrot.html"><img class="base" src="../assets/img/usul/carrot_soil.jpg" alt="캐롯블로썸 오 드 퍼퓸" loading="lazy" data-en-alt="CARROT BLOSSOM EAU DE PARFUM"><img class="hover" src="../assets/img/usul/carrot_edp.jpg" alt="캐롯블로썸 오 드 퍼퓸" loading="lazy"></a>
+              <div class="pcard-body">
+                <p class="pcard-en" data-en="캐롯블로썸">CARROT BLOSSOM</p>
+                <h3 class="pcard-ko"><a href="06_detail_carrot.html" data-en="CARROT BLOSSOM EAU DE PARFUM">캐롯블로썸 오 드 퍼퓸</a></h3>
+                <ul class="pcard-notes">
+                  <li><b>CRUSH</b><span data-en="Zesty Citrus, Fresh Grapefruit">팡 터지는 시트러스, 상큼한 자몽</span></li>
+                  <li><b>VEIN</b><span data-en="Rose Geranium, Powdery Floral">로즈 제라늄, 파우더리 플로럴</span></li>
+                  <li><b>GROUND</b><span data-en="Ambrette Musk, Soft Woods">암브레트 머스크, 부드러운 우디</span></li>
+                </ul>
+                <div class="pcard-foot"><span class="price">₩&nbsp;89,000</span><span class="tiny">30 mL</span></div>
+              </div>
+            </article>
+            <article class="pcard" data-type="hand" data-scent="tomato">
+              <a class="pcard-media" href="06_detail.html"><img class="base" src="../assets/img/usul/tomato_F.png" alt="야생토마토 퍼퓸 핸드 세럼 크림" loading="lazy" data-en-alt="WILD TOMATO PERFUMED HAND SERUM CREAM"><img class="hover" src="../assets/img/usul/hand_tomato_nowatermark.png" alt="야생토마토 퍼퓸 핸드 세럼 크림" loading="lazy"></a>
+              <div class="pcard-body">
+                <p class="pcard-en" data-en="야생토마토">WILD TOMATO</p>
+                <h3 class="pcard-ko"><a href="06_detail.html" data-en="WILD TOMATO PERFUMED HAND SERUM CREAM">야생토마토 퍼퓸 핸드 세럼 크림</a></h3>
+                <ul class="pcard-notes">
+                  <li><b>CRUSH</b><span data-en="Crushed Tomato Leaf, Green Stem">으깬 토마토 잎, 푸른 줄기</span></li>
+                  <li><b>VEIN</b><span data-en="Fresh Tomato Flesh, Wild Herbs">싱그러운 토마토 과육, 야생 허브</span></li>
+                  <li><b>GROUND</b><span data-en="Fresh Wet Earth, Deep Roots">신선한 젖은 흙, 깊은 뿌리</span></li>
+                </ul>
+                <div class="pcard-foot"><span class="price">₩&nbsp;28,000</span><span class="tiny">25 g</span></div>
+              </div>
+            </article>
+            <article class="pcard pcard-pepper" data-type="hand" data-scent="pepper">
+              <a class="pcard-media" href="06_detail_pepper.html"><img class="base" src="../assets/img/usul/pepper_F.png" alt="그린페퍼 퍼퓸 핸드 세럼 크림" loading="lazy" data-en-alt="GREEN PEPPER PERFUMED HAND SERUM CREAM"><img class="hover" src="../assets/img/usul/hand_pepper_nowatermark.png" alt="그린페퍼 퍼퓸 핸드 세럼 크림" loading="lazy"></a>
+              <div class="pcard-body">
+                <p class="pcard-en" data-en="그린페퍼">GREEN PEPPER</p>
+                <h3 class="pcard-ko"><a href="06_detail_pepper.html" data-en="GREEN PEPPER PERFUMED HAND SERUM CREAM">그린페퍼 퍼퓸 핸드 세럼 크림</a></h3>
+                <ul class="pcard-notes">
+                  <li><b>CRUSH</b><span data-en="Crisp Green Pepper, Fresh Herbs">아삭한 그린페퍼, 청량한 허브</span></li>
+                  <li><b>VEIN</b><span data-en="Herbal Spice, White Floral">허벌 스파이스, 화이트 플로럴</span></li>
+                  <li><b>GROUND</b><span data-en="Soft Musk, Gentle Amber">은은한 머스크, 부드러운 앰버</span></li>
+                </ul>
+                <div class="pcard-foot"><span class="price">₩&nbsp;28,000</span><span class="tiny">25 g</span></div>
+              </div>
+            </article>
+           <article class="pcard" data-type="hand" data-scent="carrot">
+              <a class="pcard-media" href="06_detail_carrot.html"><img class="base" src="../assets/img/usul/blossom.png" alt="캐롯블로썸 퍼퓸 핸드 세럼 크림" loading="lazy" data-en-alt="CARROT BLOSSOM PERFUMED HAND SERUM CREAM"><img class="hover" src="../assets/img/usul/hand_carrot_nowatermark.png" alt="캐롯블로썸 퍼퓸 핸드 세럼 크림" loading="lazy"></a>
+              <div class="pcard-body">
+                <p class="pcard-en" data-en="캐롯블로썸">CARROT BLOSSOM</p>
+                <h3 class="pcard-ko"><a href="06_detail_carrot.html" data-en="CARROT BLOSSOM PERFUMED HAND SERUM CREAM">캐롯블로썸 퍼퓸 핸드 세럼 크림</a></h3>
+                <ul class="pcard-notes">
+                  <li><b>CRUSH</b><span data-en="Zesty Citrus, Fresh Grapefruit">팡 터지는 시트러스, 상큼한 자몽</span></li>
+                  <li><b>VEIN</b><span data-en="Rose Geranium, Powdery Floral">로즈 제라늄, 파우더리 플로럴</span></li>
+                  <li><b>GROUND</b><span data-en="Ambrette Musk, Patchouli & Sandalwood">암브레트 머스크, 패츌리 샌달우드</span></li>
+                </ul>
+                <div class="pcard-foot"><span class="price">₩&nbsp;28,000</span><span class="tiny">25 g</span></div>
+              </div>
+            </article>
+            <article class="pcard">
+              <a class="pcard-media" href="06_detail.html"><img class="base" src="../assets/img/usul/tomato_diffuser.jpg" alt="야생토마토 디퓨저" loading="lazy" data-en-alt="WILD TOMATO DIFFUSER"><img class="hover" src="../assets/img/usul/tomato_diffuser_b.jpg" alt="" loading="lazy"></a>
+              <div class="pcard-body">
+                <p class="pcard-en" data-en="야생토마토">WILD TOMATO</p>
+                <h3 class="pcard-ko"><a href="06_detail.html" data-en="WILD TOMATO DIFFUSER">야생토마토 디퓨저</a></h3>
+                <ul class="pcard-notes">
+                  <li><b>CRUSH</b><span data-en="Fresh Tomato Leaf, Green Stem">싱그러운 토마토 잎과 푸른 줄기</span></li>
+                  <li><b>VEIN</b><span data-en="Sun-Warmed Tomato Flesh, Tart Cassis">햇살 머금은 토마토 과육, 새콤한 과실</span></li>
+                  <li><b>GROUND</b><span data-en="Mineral Earth, Deep Woods">촉촉한 미네랄 흙, 깊은 우디</span></li>
+                </ul>
+                <div class="pcard-foot"><span class="price">₩&nbsp;68,000 <em class="soon" data-en="COMING SOON">출시 예정</em></span><span class="tiny">200 mL</span></div>
+                <div class="pcard-acts"><a class="scentlink" href="12_join.html" data-en="GET NOTIFIED →">출시 알림 받기<span class="ar">→</span></a></div>
+              </div>
+            </article>
+            <article class="pcard pcard-pepper">
+              <a class="pcard-media" href="06_detail_pepper.html"><img class="base" src="../assets/img/usul/pepper_diffuser.jpg" alt="그린페퍼 디퓨저" loading="lazy" data-en-alt="GREEN PEPPER DIFFUSER"><img class="hover" src="../assets/img/usul/pepper_diffuser_b.jpg" alt="" loading="lazy"></a>
+              <div class="pcard-body">
+                <p class="pcard-en" data-en="그린페퍼">GREEN PEPPER</p>
+                <h3 class="pcard-ko"><a href="06_detail_pepper.html" data-en="GREEN PEPPER DIFFUSER">그린페퍼 디퓨저</a></h3>
+                <ul class="pcard-notes">
+                  <li><b>CRUSH</b><span data-en="Crisp Green Pepper, Cool Eucalyptus">아삭한 그린페퍼, 청량한 유칼립투스</span></li>
+                  <li><b>VEIN</b><span data-en="Fresh Mint, Delicate White Floral">프레시 민트, 은은한 화이트 플로럴</span></li>
+                  <li><b>GROUND</b><span data-en="Soft Musk, Warm Amber & Cedarwood">부드러운 머스크, 따뜻한 앰버와 시더우드</span></li>
+                </ul>
+                <div class="pcard-foot"><span class="price">₩&nbsp;68,000 <em class="soon" data-en="COMING SOON">출시 예정</em></span><span class="tiny">200 mL</span></div>
+                <div class="pcard-acts"><a class="scentlink" href="12_join.html" data-en="GET NOTIFIED →">출시 알림 받기<span class="ar">→</span></a></div>
+              </div>
+            </article>
+            <article class="pcard">
+              <a class="pcard-media" href="06_detail_carrot.html"><img class="base" src="../assets/img/usul/carrot_diffuser.jpg" alt="캐롯블로썸 디퓨저" loading="lazy" data-en-alt="CARROT BLOSSOM DIFFUSER"><img class="hover" src="../assets/img/usul/carrot_diffuser_b.jpg" alt="" loading="lazy"></a>
+              <div class="pcard-body">
+                <p class="pcard-en" data-en="캐롯블로썸">CARROT BLOSSOM</p>
+                <h3 class="pcard-ko"><a href="06_detail_carrot.html" data-en="CARROT BLOSSOM DIFFUSER">캐롯블로썸 디퓨저</a></h3>
+                <ul class="pcard-notes">
+                  <li><b>CRUSH</b><span data-en="Zesty Grapefruit, Orange Citrus">상큼한 자몽, 오렌지 시트러스</span></li>
+                  <li><b>VEIN</b><span data-en="Dewy Rose, Powdery Carrot Blossom">촉촉한 로즈, 파우더리 당근꽃</span></li>
+                  <li><b>GROUND</b><span data-en="Soft Ambrette Musk, Warm Sandalwood">포근한 암브레트 머스크, 따뜻한 샌달우드</span></li>
+                </ul>
+                <div class="pcard-foot"><span class="price">₩&nbsp;68,000 <em class="soon" data-en="COMING SOON">출시 예정</em></span><span class="tiny">200 mL</span></div>
+                <div class="pcard-acts"><a class="scentlink" href="12_join.html" data-en="GET NOTIFIED →">출시 알림 받기<span class="ar">→</span></a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- ===== 여기까지 [중간 단계 · 담당 A] 수정 구역 ===== -->
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages/05_diffuser.js"></script>
+</body>
+</html>

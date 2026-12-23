@@ -1,0 +1,219 @@
+/* ==========================================================================
+   11_benefits.css — 11 런칭 혜택 전용 스타일  (담당: 담당 F)
+   --------------------------------------------------------------------------
+   * 공통 스타일(css/style.css) 다음에 불러오므로, 이 페이지에만 적용할
+     색상 · 여백 · 레이아웃 수정을 여기에 작성하면 다른 페이지와 충돌하지 않습니다.
+   * 주요 선택자 참고: .phead, .benefits, .bcard
+   ========================================================================== */
+
+/* 예: 이 페이지 전용 여백이나 색상을 덮어쓸 때 아래에 작성하세요. */
+
+/* ----- [추가] 구매 사은품 · 리뷰 · 멤버십 목록 (.bl) ----- */
+.bl{display:grid;grid-template-columns:minmax(220px,1fr) 2.4fr;gap:clamp(20px,4vw,64px);padding:clamp(26px,3vw,38px) 0;border-top:1px solid #111111}
+.bl:last-child{border-bottom:1px solid #E3E6E8}
+.bl-title{font-size:17px;font-weight:600;margin:10px 0 6px}
+.bl-list{list-style:none;margin:0;padding:0}
+.bl-list li{display:grid;grid-template-columns:minmax(150px,1fr) 2fr minmax(120px,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #E3E6E8;font-size:14px;line-height:1.6;align-items:baseline}
+.bl-list li:first-child{padding-top:0}
+.bl-list li:last-child{border-bottom:0}
+.bl-k{color:#8C9499;font-size:13px}          /* 조건 (회색) */
+.bl-v{color:#111111;font-weight:500}          /* 혜택 (진하게) */
+.bl-n{color:#8C9499;font-size:12.5px;text-align:right}   /* 참고 (회색, 오른쪽) */
+
+@media (max-width:760px){
+  .bl{grid-template-columns:1fr;gap:14px}
+  .bl-list li{grid-template-columns:1fr;gap:2px}
+  .bl-n{text-align:left}
+}
+
+/* ----- [추가] 유의사항 ----- */
+.ben-notice{list-style:none;margin:16px 0 0;padding:0}
+.ben-notice li{position:relative;padding-left:14px;font-size:13px;line-height:1.9;color:#6b7378}
+.ben-notice li:before{content:"·";position:absolute;left:0}
+
+/* ----- [추가] 사은품 사진 카드 (.gift) ----- */
+.gift-sub{margin:clamp(10px,2vw,24px) 0 18px}
+.gifts{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,28px);margin-bottom:clamp(40px,5vw,64px)}
+.gifts.four{grid-template-columns:repeat(4,1fr)}
+.gift-ph{aspect-ratio:1/1;overflow:hidden;background:#F9FAF9;margin-bottom:16px}
+.gifts:not(.four) .gift-ph{aspect-ratio:4/3}              /* 토트백 2장은 가로로 넓게 */
+.gift-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,.61,.24,1)}
+.gift:hover .gift-ph img{transform:scale(1.03)}
+.gifts:not(.four) .gift:first-child .gift-ph img{object-position:50% 20%}   /* 토트백 S 모델: 얼굴까지 보이게 */
+.gift-k{font-size:12.5px;color:#8C9499;margin:0 0 6px}   /* 조건 */
+.gift-v{font-size:15px;font-weight:600;line-height:1.5;margin:0}   /* 혜택 */
+.gift-n{font-size:12px;color:#8C9499;margin:6px 0 0}     /* 참고 */
+/* 리뷰 · 멤버십 목록 왼쪽 작은 사진 */
+.bl-ph{aspect-ratio:4/3;overflow:hidden;background:#F9FAF9;margin-bottom:16px;max-width:320px}
+.bl-ph img{width:100%;height:100%;object-fit:contain}
+@media (max-width:1024px){ .gifts.four{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:760px){
+  .gifts{grid-template-columns:1fr}
+  .gifts.four{grid-template-columns:repeat(2,1fr)}
+  .bl-ph{max-width:none}
+}
+
+/* ==========================================================================
+   12/18 v40 — 첫 .sec.tight(타이틀 · 네 가지) 다음 구역부터 이너 컨테이너
+   · 양쪽 여백을 두고 가운데로 모아, 왼쪽 글 ↔ 오른쪽 혜택이 멀리 떨어지지 않게
+   · 1920×1080 에서 사진 한 구간이 화면 높이를 넘지 않게 사진 높이 제한
+   ========================================================================== */
+.ben-in{max-width:1320px;margin-left:auto;margin-right:auto}
+.ben-in .sec-head{margin-bottom:clamp(24px,3vw,40px)}
+
+/* 01 구매 금액별(토트백 2장): 사진 높이 최대 56vh */
+.ben-in .gifts:not(.four) .gift-ph{aspect-ratio:auto;height:min(46vw,56vh,520px)}
+/* 02 제품별 4칸: 정사각 유지(1320 기준 약 290px) */
+
+/* 03 리뷰 · 04 멤버십: 왼쪽 제목 칸 300px + 오른쪽 내용, 표 칸 간격 좁힘 */
+.ben-in .bl{grid-template-columns:300px 1fr;gap:clamp(24px,3vw,48px);align-items:start}
+.ben-in .bl-ph{max-width:300px}
+.ben-in .bl-list li{grid-template-columns:200px 1fr auto;gap:20px}
+.ben-in .bl-list{padding-top:4px}
+
+/* 쿠폰 구역 두 칸도 같은 폭 안에서 */
+.ben-in.two{gap:clamp(24px,4vw,64px)}
+
+/* ----- 04 멤버십 등급 카드 5장 ----- */
+.bl-ph{position:relative}
+.ben-regen{position:absolute;top:10px;left:10px;padding:5px 10px;border-radius:999px;background:#C8352A;color:#fff;font-size:11.5px;font-weight:600;line-height:1}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tier{display:flex;flex-direction:column;min-height:236px;padding:22px 18px 18px;border:1px solid #E3E6E8;background:#FFFFFF}
+.tier-en{margin:0;font-family:"Montserrat","Poppins","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:21px;font-weight:600;letter-spacing:.02em;line-height:1.1}
+.tier-c{margin:8px 0 0;font-size:12.5px;color:#8C9499}
+.tier ul{list-style:none;margin:auto 0 0;padding:16px 0 0}
+.tier li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-top:1px solid rgba(0,0,0,.08);font-size:12.5px}
+.tier li span{color:#6b7378}
+.tier li b{font-weight:600;font-size:14px;white-space:nowrap}
+.t-explorer{border-style:dashed}
+.t-usuler{background:#F6F2EB;border-color:#F6F2EB}
+.t-silver{background:linear-gradient(150deg,#F4F5F6 0%,#DADEE1 100%);border-color:#DADEE1}
+.t-black{background:#111111;border-color:#111111;color:#FFFFFF}
+.t-crew{background:#1F3B2B;border-color:#1F3B2B;color:#FFFFFF}
+.t-black .tier-c,.t-crew .tier-c,.t-black li span,.t-crew li span{color:rgba(255,255,255,.62)}
+.t-black li,.t-crew li{border-top-color:rgba(255,255,255,.16)}
+.tier-note{grid-column:1/-1;margin:6px 0 0;font-size:12.5px;color:#8C9499}
+
+@media (max-width:1100px){
+  .ben-in .bl{grid-template-columns:1fr}
+  .tiers{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .ben-in .bl-list li{grid-template-columns:1fr}
+  .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tier{min-height:0}
+}
+
+/* 12/18 v42: 멤버십 안내 문구 — 연회색 한 줄 → 3칸, 딥그린 제목 + 진한 글자 (예지님: 잘 보이고 촌스럽지 않게) */
+.tier-note{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:6px 0 0;padding:0;font-size:inherit;color:inherit}
+.tier-note li{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-left:2px solid #1F3B2B;background:#F4F6F4}
+.tier-note b{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#1F3B2B}
+.tier-note span{font-size:14px;font-weight:500;color:#111111;line-height:1.5}
+@media (max-width:760px){ .tier-note{grid-template-columns:1fr} }
+
+/* ==========================================================================
+   12/18 v43 (예지님)
+   · 혜택표 오른쪽 끝에 떨어져 있던 보조 문구(총 2,000P 등)를 혜택 바로 옆으로
+   · 사진은 틀에 딱 맞게: 틀 비율 = 사진 비율(4:5), 잘림 없이 전체가 보이게(contain)
+   ========================================================================== */
+.ben-in .bl-list li{grid-template-columns:200px max-content 1fr;gap:14px}
+.ben-in .bl-n{justify-self:start;text-align:left;padding:3px 10px;border-radius:999px;background:#F1F3F2;color:#3b4247;font-size:12.5px;font-weight:500;line-height:1.4}
+.ben-in .bl-n:empty{display:none}
+
+/* 사은품 사진: 토트백 2장도 제품 4장과 같은 4열 · 4:5 틀 (1920×1080 에서 사진 약 290×362) */
+.ben-in .gifts,.ben-in .gifts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ben-in .gift-ph,.ben-in .gifts:not(.four) .gift-ph{aspect-ratio:4/5;height:auto;background:#F9F9F9}
+.ben-in .gift-ph img{object-fit:contain}
+.ben-in .gift:hover .gift-ph img{transform:none}
+
+/* ==========================================================================
+   12/21 (예지님) 03 리뷰 · 04 멤버십: 오른쪽 내용(표 · 등급 카드)을 왼쪽 사진 높이의 가운데로
+   ========================================================================== */
+.ben-in .bl{align-items:center}
+.ben-in .bl-head{align-self:start}
+/* 03 · 04 왼쪽 사진: 3:4 틀 고정, 사진 전체가 보이게(잘림 없음) */
+.ben-in .bl-ph{aspect-ratio:3/4;width:100%;max-width:300px;overflow:visible}
+.ben-in .bl-ph img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1024px){ .ben-in .gifts,.ben-in .gifts.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){ .ben-in .bl-list li{grid-template-columns:1fr} }
+
+/* 04 멤버십 등급 카드: 위 여백 */
+.ben-in .tiers{margin-top:clamp(50px,4vw,64px)}
+@media (max-width:1100px){ .ben-in .tiers{margin-top:0} }
+
+/* ==========================================================================
+   12/18 v44 (예지님)
+   · 이너 폭: 양옆 여백의 절반만큼 넓힘 (1920 기준 글 시작 340px → 170px, 최대 1660px)
+   · 연한 회색 글자 → 진한 회색 (이 페이지 본문만)
+   ========================================================================== */
+.ben-in{max-width:1660px}
+.gifts:not(.four) .gift:nth-child(2) .gift-ph{background:#FFFFFF}   /* 토트백 L 사진 바탕이 흰색 → 틀도 흰색 */
+
+.main[data-page="benefit"] .eyebrow,
+.main[data-page="benefit"] .tiny,
+.main[data-page="benefit"] .small,
+.main[data-page="benefit"] .ben .k,
+.main[data-page="benefit"] .bl-k,
+.main[data-page="benefit"] .gift-k,
+.main[data-page="benefit"] .gift-n,
+.main[data-page="benefit"] .tier-c,
+.main[data-page="benefit"] .tier li span{color:#4A5258}
+.main[data-page="benefit"] .ben p,
+.main[data-page="benefit"] .ben-notice li{color:#2F3539}
+.main[data-page="benefit"] .t-black .tier-c,.main[data-page="benefit"] .t-crew .tier-c,
+.main[data-page="benefit"] .t-black li span,.main[data-page="benefit"] .t-crew li span{color:rgba(255,255,255,.82)}
+.main[data-page="benefit"] .tiny{font-size:12px}
+
+/* ==========================================================================
+   12/18 v47 (예지님)
+   · 01 LAUNCH GIFT 토트백 2장: 오른쪽 빈자리 대신 가운데 정렬 (카드 크기는 02 제품 카드와 같음)
+   · 03 리뷰 · 04 멤버십: 번호 · 영문 · 한글 제목을 사진 위로 (제목 → 설명 → 사진)
+   ========================================================================== */
+.ben-in .gifts:not(.four){display:flex;justify-content:center;gap:clamp(16px,2vw,28px)}
+.ben-in .gifts:not(.four) .gift{flex:0 0 calc((100% - 3 * clamp(16px,2vw,28px)) / 4)}
+
+.ben-in .bl-head{display:flex;flex-direction:column}
+.ben-in .bl-head .eyebrow{order:1;margin-top:0}
+.ben-in .bl-head .bl-title{order:2;margin:2px 0 6px}
+.ben-in .bl-head .tiny{order:3;margin:0 0 14px}
+.ben-in .bl-head .bl-ph{order:4;margin:14px 0 0}
+
+/* 2026-12-23 : 정품 향수 10,000원 쿠폰 사진만 바탕이 흰색이던 것 → 옆 사진들과 같은 연회색 */
+.ben-in .gift-ph.is-white{background:#F9F9F9}
+.ben-in .gift-ph.is-white img{mix-blend-mode:multiply}   /* 사진의 흰 바탕이 연회색에 녹아듦 */
+.ben p{word-break:keep-all}
+
+/* ===== 2026-12-23 : 한 화면 맞춤 (PC) — 100vh = 화면 높이, 76px = 헤더 ===== */
+@media (min-width:1025px) and (min-height:600px){
+  .phead,body.scrolled .phead{padding-top:96px;padding-bottom:16px}
+  .phead .lead{margin-bottom:0}
+  .phead + .sec{padding-top:0}
+  .ben-hero{margin-bottom:24px}
+  .ben-hero img{height:calc(100vh - 610px);min-height:150px}                  /* 제목 + 배너 + 네 가지 혜택 = 첫 화면 */
+  .ben-more{padding-top:0;padding-bottom:0}
+  .ben-more .sec-head{margin-bottom:10px}
+  .ben-more .gifts,.ben-more .gifts.four{margin-bottom:0}
+  .ben-more .gift-ph,.ben-more .gifts:not(.four) .gift-ph{aspect-ratio:auto;height:calc(100vh - 330px)}
+  .ben-more .gifts:not(.four) .gift-ph{height:calc(100vh - 430px)}
+  .ben-in .bl.fit{display:grid;padding-top:28px;padding-bottom:28px;align-content:center}
+  .ben-in .bl.fit .bl-ph{aspect-ratio:auto;height:min(400px,calc(100vh - 330px))}
+}
+
+/* ===== 2026-12-23 회의록 : 글자 살짝 굵게 · 여백 ===== */
+.main[data-page="benefit"] .ben p{font-weight:500;line-height:1.75}
+.main[data-page="benefit"] .bl-list li{line-height:1.7}
+.main[data-page="benefit"] .bl-v{font-weight:600}
+
+/* 2026-12-23 : 5만+ 의 만 글자 — 숫자보다 조금 작고 굵게 */
+.ben .num .num-man{font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:.72em;font-weight:800;margin:0 .04em}
+
+/* 2026-12-23 : 시그니처 토트백 (S) 사진을 칸에 꽉 채움 */
+.ben-in .gift-ph img[src*="tote.jpg"]{object-fit:cover}
+/* 2026-12-23 : 시그니처 토트백 (L) 도 (S) 사진과 같은 연회색 바탕으로 채움 */
+.ben-in .gifts:not(.four) .gift:nth-child(2) .gift-ph{background:#F1F1F1}
+.ben-in .gifts:not(.four) .gift:nth-child(2) .gift-ph img{mix-blend-mode:multiply;filter:brightness(1.04)}   /* 사진의 흰 바탕이 연회색에 녹아듦 */
+
+/* 2026-12-23 : 태블릿 · 휴대폰 — 토트백 2개를 아래 사은품과 같은 크기로 */
+@media (max-width:1024px){
+  .ben-in .gifts:not(.four){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}

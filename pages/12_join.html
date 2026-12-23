@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     pages/12_join.html — 12 회원가입   ·   (12/17 추가, 예지님 요청)
+     --------------------------------------------------------------------------
+     우슬 USUL 리뉴얼 시안 v0.4.1 (팀프로젝트 2 · 4팀) · 12페이지 분업용 파일
+     난이도 : 쉬운 단계 (개발 콘텐츠 담당)
+     이 파일은 [회원가입] 한 페이지입니다. 다른 페이지는 pages/ 폴더에 있어요.
+
+     ■ 이 페이지에서 손대는 것
+       · 왼쪽 안내(회원 혜택 3가지) 글자, 오른쪽 입력 칸 이름표·안내 글자.
+       · 입력 검사·완료 화면은 ../js/pages/12_join.js, 모양은 ../css/pages/12_join.css
+       · 서버가 없어서 실제 가입·저장은 되지 않습니다(완료 안내만 뜸). Supabase 연결 시 12_join.js 의 '저장 자리'에 넣으세요.
+
+     ■ 이 페이지에서 손대지 않는 것
+       헤더(상단 딥그린 띠) · 메가 메뉴 · 모바일 메뉴 · 푸터 · 장바구니 · KO/EN 전환
+       → 모두 js/common.js 가 모든 페이지에 똑같이 그립니다. 한 번 고치면 12페이지가 같이 바뀝니다.
+
+     ■ 함께 쓰는 파일
+       ../css/style.css   색 · 글꼴 · 여백 (디자인 시스템)
+       ../js/data.js      문구 · 사진 이름 · 제품 · 향 노트 · FAQ  ← 내용은 여기
+       ../js/common.js    헤더 · 푸터 · 커튼 푸터 · 장바구니 · 폼 · 탭 · 퀴즈 동작
+       ../assets/img/usul/  사진 · 로고
+
+     ■ 여는 방법
+       index.html 을 더블클릭하면 홈이 열리고, 위 메뉴로 이 페이지에 옵니다.
+       (인터넷 없이 열립니다. GitHub Pages 에 올리면 그대로 웹 주소가 됩니다)
+     ========================================================================== -->
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <!-- 휴대폰에서 글자가 작게 보이지 않도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>회원가입 — USUL 우슬</title>
+  <meta name="description" content="니치 향수 브랜드 USUL 리뉴얼 시안 — 새로운 채소 향을 이야기로 이해하고, 두 번의 클릭으로 무료 시향까지. 팀프로젝트 2 · 4팀">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/12_join.css">
+</head>
+<body data-theme="usul" data-page="join" data-base="../">
+
+<!-- ==========================================================================
+     상단 혜택 띠 · 헤더 · 메가 메뉴 · 모바일 메뉴  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<header id="hd" class="hd"></header>
+<div id="mega" class="mega" aria-hidden="true"><div class="mega-in"></div></div>
+<div id="mmenu" class="mmenu" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     본문 — 10 FAQ  ·  담당 쉬운 단계 · 콘텐츠 담당 담당 A
+     ========================================================================== -->
+<main id="main" class="main" data-page="join">
+
+    <!-- (12/21 v49) 제목 · 안내 문장 · 혜택 · 폼을 한 그리드로 — 폼(.join-box)이 '1분이면 충분합니다' 줄부터 오른쪽 위에 보이고,
+         스크롤하는 동안 그 자리에 고정(예지님). 칸 이름: join-head(제목) / join-lead(안내) / join-aside(혜택) / join-box(폼) -->
+    <section class="phead join-page">
+      <div class="wrap join">
+
+        <div class="join-head">
+          <p class="eyebrow line"><span>SIGN UP</span></p>
+          <h1 class="h1" data-en="Join USUL">우슬 회원가입</h1>
+        </div>
+        <p class="lead join-lead" data-en="One minute to join. Your 10% welcome coupon is issued right away.">1분이면 충분합니다. 가입하시면 첫 구매 10% 쿠폰을 바로 드립니다.</p>
+
+        <!-- 왼쪽 : 회원 혜택 (12/18 v30 회원가입 2안 — Phlur 멤버십 순서: 약속 한 줄 → 혜택 6칸 → 합계 → 이용 방법 3단계.
+             움직이는 띠 없이 멈춰 있는 글만. 12/18 v31: 합계 금액 줄은 삭제(예지님)) -->
+        <aside class="join-aside" aria-label="회원 혜택">
+          <p class="join-k">MEMBERSHIP</p>
+          <h2 class="join-h" data-en="Members get to meet more of USUL.">회원이 되면, <br>더 많이 만나실 수 있어요.</h2>
+          <p class="join-sub" data-en="No fee. Benefits from the day you join.">가입비 없이, 가입하신 날부터 받으시는 혜택이에요.</p>
+          <ul class="join-grid">
+            <li><b>10%</b><strong data-en="Welcome coupon">첫 구매 쿠폰</strong><em data-en="Issued as soon as you join.">가입 즉시 드려요.</em></li>
+            <li><b>3</b><strong data-en="Free scent cards">시향지 3종</strong><em data-en="Shipping included.">배송비 없이 보내 드려요.</em></li>
+            <li><b>B-DAY</b><strong data-en="Birthday coupon">생일 쿠폰</strong><em data-en="A small gift on your birthday.">생일 달에 드려요.</em></li>
+            <li><b>MONTHLY</b><strong data-en="Tier coupons">등급 쿠폰</strong><em data-en="Every month, by tier.">매달 등급별로 드려요.</em></li>
+            <li><b>4</b><strong data-en="Membership tiers">4단계 멤버십</strong><em>USULer&nbsp;· SILVER&nbsp;· BLACK&nbsp;· CREW</em></li>
+            <li><b>NEW</b><strong data-en="New scent alerts">새 향 출시 알림</strong><em data-en="Be the first to hear.">가장 먼저 알려 드려요.</em></li>
+          </ul>
+          <ol class="join-steps" aria-label="이용 방법">
+            <li><i>01</i><span data-en="Join">가입하기</span></li>
+            <li><i>02</i><span data-en="Get scent cards">시향지 받기</span></li>
+            <li><i>03</i><span data-en="Move up a tier">등급 올리기</span></li>
+          </ol>
+          <a class="join-more" href="11_benefits.html" data-en="See all benefits →">혜택 자세히 보기 →</a>
+        </aside>
+
+        <!-- 오른쪽 : 가입 입력 칸
+             (12/21 v48) 타사 회원가입 검수 반영:
+             ① 간편 가입(카카오 · 네이버 · Apple) 맨 위 — 국내 브랜드몰 공통(탬버린즈 · 논픽션 · 그랑핸드 등)
+             ② 칸 묶음 소제목(계정 정보 / 추가 정보) — Aesop · Jo Malone 처럼 짧은 덩어리로
+             ③ 비밀번호 보기 버튼 + 조건 3개 실시간 체크 — Glossier · web.dev 가입 폼 권장
+             ④ 생일(선택) 칸 — 왼쪽 'B-DAY 생일 쿠폰' 약속과 연결 (Jo Malone · Byredo 생일 혜택 칸)
+             ⑤ 약관: 만 14세 이상(필수) 추가, 마케팅 수신을 이메일 · 문자로 나눔 — 국내 쇼핑몰 표준 -->
+        <div class="join-box">
+          <form class="form join-form" id="joinForm" novalidate>
+
+            <div class="join-sns" aria-label="간편 가입">
+              <p class="join-sns-t" data-en="Sign up in one tap">간편하게 가입하기</p>
+              <button type="button" class="sns kakao" data-sns="카카오"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5Z"/></svg><span data-en="Continue with Kakao">카카오로 시작하기</span></button>
+              <div class="sns-row">
+                <button type="button" class="sns naver" data-sns="네이버"><i class="nv" aria-hidden="true">N</i><span data-en="Naver">네이버</span></button>
+                <button type="button" class="sns apple" data-sns="Apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.8ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg><span>Apple</span></button>
+              </div>
+            </div>
+            <p class="join-or"><span data-en="or sign up with email">또는 이메일로 가입</span></p>
+
+            <!-- (12/21 v54) 가로 나열: 계정 정보 | 회원 정보 두 칸 (폼 상자가 넓을 때만 2열, 좁으면 1열) -->
+            <div class="join-cols">
+            <div class="join-col">
+            <div class="join-group-h"><h3 data-en="Account">계정 정보</h3><p class="req-note"><b aria-hidden="true">*</b> <span data-en="Required field">필수 입력</span></p></div>
+            <div class="field is-req"><label for="j-email"><span data-en="EMAIL">이메일</span></label><input id="j-email" aria-required="true" name="email" type="email" autocomplete="email" placeholder="name@example.com"><span class="err">이메일 주소를 정확히 입력해 주세요.</span><span class="hint" data-en="This will be your login ID.">로그인할 때 쓰시는 아이디가 됩니다.</span></div>
+            <div class="field is-req pw-field"><label for="j-pw"><span data-en="PASSWORD">비밀번호</span></label>
+              <div class="pw-wrap"><input id="j-pw" aria-required="true" name="pw" type="password" autocomplete="new-password" placeholder="영문과 숫자를 섞어 8자 이상" aria-describedby="j-pw-rules"><button type="button" class="pw-eye" aria-controls="j-pw" aria-pressed="false" data-en="SHOW">보기</button></div>
+              <ul class="pw-rules" id="j-pw-rules" aria-live="polite">
+                <li data-rule="en"><span data-en="Letters">영문</span></li>
+                <li data-rule="num"><span data-en="Numbers">숫자</span></li>
+                <li data-rule="len"><span data-en="8+ characters">8자 이상</span></li>
+              </ul>
+              <span class="err">영문과 숫자를 섞어 8자 이상 입력해 주세요.</span></div>
+            <div class="field is-req"><label for="j-pw2"><span data-en="CONFIRM PASSWORD">비밀번호 확인</span></label>
+              <div class="pw-wrap"><input id="j-pw2" aria-required="true" name="pw2" type="password" autocomplete="new-password" placeholder="한 번 더 입력해 주세요"><button type="button" class="pw-eye" aria-controls="j-pw2" aria-pressed="false" data-en="SHOW">보기</button></div>
+              <span class="err">비밀번호가 서로 다릅니다. 다시 확인해 주세요.</span></div>
+
+            </div>
+            <div class="join-col">
+            <div class="join-group-h"><h3 data-en="About you">회원 정보</h3></div>
+            <div class="field is-req"><label for="j-name"><span data-en="NAME">이름</span></label><input id="j-name" aria-required="true" name="name" type="text" autocomplete="name" placeholder="성함을 입력해 주세요"><span class="err">이름을 입력해 주세요.</span></div>
+            <div class="field"><label for="j-tel"><span data-en="PHONE">휴대폰 번호</span></label><input id="j-tel" name="tel" type="tel" autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"><span class="err">휴대폰 번호를 확인해 주세요.</span><span class="hint" data-en="For delivery and scent-card shipping updates.">시향지&nbsp;· 주문 배송 안내에 쓰여요.</span></div>
+            <div class="field"><label for="j-bday"><span data-en="BIRTHDAY">생일</span></label><input id="j-bday" name="bday" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="YYYY-MM-DD"><span class="err">생일을 YYYY-MM-DD 형식으로 입력해 주세요.</span><span class="hint" data-en="Enter it to receive a birthday coupon in your birthday month.">적어 주시면 생일 달에 생일 쿠폰을 보내 드려요.</span></div>
+
+            </div>
+            </div>
+
+            <fieldset class="join-agree">
+              <legend class="sr-only">약관 동의</legend>
+              <label class="check all"><input type="checkbox" id="j-all"><span>전체 동의합니다.</span></label>
+              <p class="agree-all-s">선택 항목에 동의하지 않으셔도 가입하실 수 있어요.</p>
+              <div class="agree-row"><label class="check"><input type="checkbox" name="age" data-req><span>만 14세 이상입니다. <b>(필수)</b></span></label></div>
+              <div class="agree-row"><label class="check"><input type="checkbox" name="terms" data-req><span>이용약관에 동의합니다. <b>(필수)</b></span></label><a class="consent-link" href="policy.html#terms" target="_blank" rel="noopener">보기</a></div>
+              <div class="agree-row"><label class="check"><input type="checkbox" name="privacy" data-req><span>개인정보 수집&nbsp;· 이용에 동의합니다. <b>(필수)</b></span></label><a class="consent-link" href="policy.html#privacy" target="_blank" rel="noopener">보기</a></div>
+              <div class="agree-row"><label class="check"><input type="checkbox" name="marketing" id="j-mkt"><span>신제품&nbsp;· 시향 이벤트 소식 받기 <b class="j-opt">(선택)</b></span></label></div>
+              <div class="agree-sub" aria-label="소식 받는 방법">
+                <label class="check"><input type="checkbox" name="mkt_email" data-mkt><span>이메일</span></label>
+                <label class="check"><input type="checkbox" name="mkt_sms" data-mkt><span>문자</span></label>
+              </div>
+              <p class="agree-err" role="alert" hidden>필수 약관에 동의해 주세요.</p>
+            </fieldset>
+
+            <button class="btn join-go" type="submit" data-en="SIGN UP">가입하기</button>
+            <p class="join-perk"><b>USUL10</b> <span data-en="Your 10% welcome coupon is issued right after signing up.">가입 즉시 첫 구매 10% 쿠폰이 발급됩니다.</span></p>
+            <p class="join-login">이미 회원이신가요? <button type="button" data-auth-open>로그인</button></p>
+          </form>
+
+          <!-- 가입 완료 (입력 검사를 통과하면 12_join.js 가 보여 줌) -->
+          <div class="join-done" id="joinDone" hidden tabindex="-1">
+            <p class="join-k">WELCOME</p>
+            <h2 class="h2"><span id="joinName"></span> 님, 우슬의 회원이 되신 것을 환영합니다.</h2>
+            <p class="join-done-s">첫 구매 10% 쿠폰이 발급되었습니다. 결제할 때 아래 코드를 입력해 주세요.</p>
+            <p class="join-code">USUL10</p>
+            <div class="join-done-btns"><a class="btn join-go" href="02_store.html">무료 시향지 신청하기</a><a class="btn line" href="11_benefits.html">회원 혜택 보기</a></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+</main>
+
+<!-- ==========================================================================
+     푸터(커튼 리빌) · 이슬 플로팅 버튼 · 장바구니 드로어 · 사이트 맵  (js/common.js 가 채웁니다)
+     ========================================================================== -->
+<footer id="ft" class="ft"></footer>
+
+<button class="drop" id="drop" type="button" data-drop aria-label="무료 시향 신청 — 시향 스토어로 이동">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 6c7.2 8.6 12 14.6 12 21a12 12 0 0 1-24 0c0-6.4 4.8-12.4 12-21Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M19 27.5c0 3 1.7 5.2 4.4 5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <span data-i18n="drop.label">무료 시향</span>
+</button>
+<button class="talkbtn" id="talkbtn" type="button" data-talk aria-label="1:1 TALK — 1:1 문의로 이동">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg>
+  <span>1:1 TALK</span>
+</button>
+
+<aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<div id="smap" class="smap" aria-hidden="true" role="dialog" aria-modal="true"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 스크립트 순서 — 데이터(data.js)가 먼저, 동작(common.js)이 다음 -->
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/pages/12_join.js"></script>
+</body>
+</html>

@@ -1465,8 +1465,15 @@
       /* 1) 먼저 평소 위치(오른쪽 아래 고정)로 되돌리고 위치를 잰다 */
       list.forEach(function (el) { el.style.position = ''; el.style.top = ''; el.style.bottom = ''; });
       upBtn.classList.toggle('show', window.scrollY > 300);
-      /* (12/22) 1024px 이하: 푸터에 붙이지 않고 화면 세로 중앙에 그대로 고정 */
-      if (window.matchMedia('(max-width:1024px)').matches) return;
+      /* (12/24) 1024px 이하: 화면 오른쪽 아래에 고정.
+         맨 아래 검정 로고 띠나 하단 구매 · 신청 줄이 보이면 그 높이만큼 위로 올라감 */
+      if (window.matchMedia('(max-width:1024px)').matches) {
+        var lift = 0, band = ft.querySelector('.ft-marquee');
+        if (band) lift = window.innerHeight - band.getBoundingClientRect().top;
+        document.querySelectorAll('.buybar.on, .st-sticky.on').forEach(function (el) { lift = Math.max(lift, el.offsetHeight); });
+        document.body.style.setProperty('--fb-lift', Math.max(0, Math.round(lift)) + 'px');
+        return;
+      }
       var stackTop = upBtn.getBoundingClientRect().top;
       /* 2) 푸터의 문서 기준 맨 위 위치 (푸터는 문서 맨 끝에 있음) */
       var ftDocTop = document.documentElement.scrollHeight - ft.offsetHeight;
@@ -1485,6 +1492,10 @@
     }
     window.addEventListener('resize', placeFloatButtons);
     window.addEventListener('load', placeFloatButtons);
+    /* 하단 구매 · 신청 줄이 나타나거나 사라질 때도 버튼 자리를 다시 맞춤 */
+    document.querySelectorAll('.buybar, .st-sticky').forEach(function (el) {
+      new MutationObserver(placeFloatButtons).observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
     setTimeout(placeFloatButtons, 400);
 
     /* 12/18 v29 성능: 스크롤 때마다 바로 계산하면 위치 재기(레이아웃)가 한 프레임에 수십 번 일어나 버벅임
@@ -1847,7 +1858,7 @@
   /* 멈출 자리를 위에서부터 차례로 모음 */
   function stops() {
     var list = [0];
-    document.querySelectorAll('main .phead, main .fit, main .pk, main .pcard, main .set, main article, main .brand-last').forEach(function (el) {
+    document.querySelectorAll('main .phead, main .fit, main .pk, main .pcard, main .set, main article, main .brand-last, main .pdp-try').forEach(function (el) {
       if (!el.offsetParent) return;                                  /* 숨겨진 것 제외 */
       var st = getComputedStyle(el);
       if (st.scrollSnapAlign.indexOf('start') !== 0) return;
@@ -1860,12 +1871,18 @@
 
   /* 지금 자리(from)에서 다음에 멈출 자리 찾기 */
   function nextStop(list, from, dir) {
-    var page = Math.round((window.innerHeight - HEADER) * 0.85);     /* 화면보다 긴 구간은 이만큼씩 */
+    var bar = document.querySelector('.buybar.on');
+    var view = window.innerHeight - HEADER - (bar ? bar.offsetHeight : 0);   /* 실제로 내용이 보이는 높이 */
+    var page = Math.round(view * 0.85);                              /* 화면보다 긴 구간은 이만큼씩 */
     var end = document.documentElement.scrollHeight - window.innerHeight;
     var to = dir > 0 ? end : 0, i;
     if (dir > 0) { for (i = 0; i < list.length; i++) if (list[i] > from + 8) { to = list[i]; break; } }
     else { for (i = list.length - 1; i >= 0; i--) if (list[i] < from - 8) { to = list[i]; break; } }
-    if (Math.abs(to - from) > window.innerHeight * 1.05) to = from + page * dir;
+    /* (12/24) 화면보다 긴 구간 : 다음 구간이 반쯤 걸치지 않게, 구간의 끝이 화면 바닥에 닿는 자리에서 한 번 멈춤 */
+    if (Math.abs(to - from) > view * 1.2) {
+      if (dir > 0) to = Math.min(from + page, Math.max(to - view, from + 60));
+      else to = Math.max(to, from - (list.some(function (y) { return Math.abs(y - from) < 9; }) ? view : page));
+    }
     return Math.max(0, Math.min(end, to));
   }
 

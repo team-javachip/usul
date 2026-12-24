@@ -58,7 +58,7 @@ window.USUL = {
       'drop.label': '무료 시향', 'drop.hint': '한 번 누르면 시향 스토어로 이동합니다',
       'ft.shop': 'SHOP', 'ft.brand': 'BRAND', 'ft.help': 'HELP', 'ft.contact': 'CONTACT',
       'ft.note': '포트폴리오용으로 리뉴얼한 웹사이트입니다.',   /* 푸터 안내 문구 */
-      'sitemap': '사이트 맵', 'sitemap.title': '페이지 목록', 'sitemap.sub': '00 – 11 · 11페이지',
+      'sitemap': '사이트 맵', 'sitemap.title': '페이지 목록', 'sitemap.sub': '00 – 11 · 12페이지',
       'lang': '언어', 'toast.cart': '장바구니에 담았습니다',
       'toast.soon': '준비 중입니다',
       'footer.rights': '© 2026 USUL. ALL RIGHTS RESERVED.',

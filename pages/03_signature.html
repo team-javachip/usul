@@ -64,10 +64,17 @@
       </div>
     </header>
 
-    <!-- [2/4] 컬렉션 화면 = 설명 배너(5.5:4.5) + 상품 9종 (2026-12-23 : 선택 버튼 삭제, 출시 예정 향은 04 시즌라인으로 이동) -->
+    <!-- [2/4] 컬렉션 화면 = 선택 버튼 + 설명 배너 + 상품 9종 (2026-12-24 : 선택 버튼 다시 추가, 배너 세로 줄임) -->
     <section class="sec tight col-sec">
       <div class="wrap">
         <div class="col-switch">
+          <!-- 컬렉션 선택 버튼 (2026-12-24 다시 추가). 새 컬렉션이 생기면 input · label · col-panel 을 한 벌씩 늘리세요 -->
+          <input class="col-radio" type="radio" name="collection" id="col-veg" checked>
+          <input class="col-radio" type="radio" name="collection" id="col-soon">
+          <div class="col-tabs">
+            <label class="col-tab" for="col-veg">VEGETABLE</label>
+            <label class="col-tab" for="col-soon">COMING SOON</label>
+          </div>
 
           <div class="col-panels">
 
@@ -210,6 +217,12 @@
               </div>
             </article>
               </div>
+            </div>
+
+            <!-- ===== COMING SOON ===== -->
+            <div class="col-panel col-panel-soon">
+              <p class="col-soon-msg" data-en="A new collection is on its way.">새로운 컬렉션을 준비하고 있습니다.</p>
+              <a class="col-soon-link" href="04_season.html" data-en="SEE THE NEXT SCENTS →">다음 시즌의 향 보기&nbsp;→</a>
             </div>
 
           </div>

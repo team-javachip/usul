@@ -161,3 +161,5 @@
 
 /* 2026-12-24 : 메인 배너에서 세트로 바로 올 때 위 헤더에 가리지 않는 위치 (태블릿 · 휴대폰) */
 @media (max-width:1024px){ #discovery-set,#hand-trio,#ritual-set{scroll-margin-top:130px} }
+/* 2026-12-24 : 메인 토트백 배너 → 가방 구간이 헤더 바로 아래에 맞게 */
+@media (min-width:1025px) and (min-height:600px){ #gift-bag{scroll-margin-top:0} }

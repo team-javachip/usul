@@ -36,7 +36,8 @@
 @media (min-width:1025px) and (min-height:600px){
   html{scroll-padding-top:76px}
   .col-sec{padding-top:0;padding-bottom:0}
-  .col-panel .sets{row-gap:0}
+  .col-panel .sets{row-gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}      /* 12/24 : 세로로 긴 화면에서 셋째 상품이 오른쪽 밖으로 잘리지 않게 */
+  .col-panel .pcard-media,.col-panel .pcard-body{max-width:100%}
   .col-panel .pcard{box-sizing:border-box;height:calc(100vh - 76px);padding:24px 0;scroll-snap-align:start}   /* 사진부터 가격까지 한 화면 */
   .col-panel .pcard-media{flex:1;min-height:0;aspect-ratio:auto}
   .col-panel .pcard-media img{object-fit:contain}

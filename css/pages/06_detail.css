@@ -438,3 +438,12 @@ img[src*="carrot_1.png"]{filter:saturate(.82) brightness(.94) contrast(.98)}
 @media (max-width:760px){
   .pdp-acts .btn,.pdp-acts .btn.line{flex:none;width:100%;height:52px;margin:0}
 }
+
+/* 2026-12-24 : '병을 고르기 전에' 구간에서도 한 번 멈춤 (SPEC 제목과 표가 따로 갈라져 보이던 것) */
+@media (min-width:1025px) and (min-height:600px){
+  .pdp-try{scroll-snap-align:start;padding-top:36px;padding-bottom:36px}
+  .pdp-spec{padding-top:36px;padding-bottom:36px}
+}
+
+/* 2026-12-24 : 휴대폰에서 맨 아래 검정 로고 띠 밑에 남던 흰 빈칸(72px) 없앰 */
+@media (max-width:760px){ body.has-pbar{padding-bottom:0} }

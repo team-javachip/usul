@@ -558,6 +558,11 @@
   .say p{max-width:none;white-space:nowrap;font-size:clamp(34px,3.3vw,62px)}
 }
 
+/* 2026-12-24 : 영어 문장은 길어서 양옆이 잘리거나 버튼에 가림 → 줄바꿈 허용 */
+@media (min-width:761px){
+  html[lang="en"] .say p{white-space:normal}
+}
+
 /* 2026-12-23 : 첫 줄 'SENSORY RESET.' 만 크게 — 1 = 다른 줄과 같은 크기 */
 html:not([lang="en"]) .say p i:nth-child(1),
 html:not([lang="en"]) .say p i:nth-child(2){font-size:1.28em}   /* 앞 두 단어 = SENSORY , RESET. */
@@ -569,3 +574,8 @@ html:not([lang="en"]) .say p i:nth-child(2){font-size:1.28em}   /* 앞 두 단�
 
 /* 2026-12-23 : 휴대폰에서 줄 끝에 점(·)만 남지 않게 숨김 */
 @media (max-width:560px){ .promo-foot i{display:none} }
+
+/* 2026-12-24 : PC 양옆 여백을 다른 페이지와 같게 (오른쪽 플로팅 버튼이 글자를 가리지 않게, --side 는 style.css) */
+@media (min-width:1025px){
+  .say,.soils-wrap,.promo,.try{padding-left:var(--side);padding-right:var(--side)}
+}

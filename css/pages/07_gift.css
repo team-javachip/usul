@@ -138,7 +138,7 @@
   .wrap .gx-sets .set{height:calc(100vh - 156px);margin:0 0 80px;scroll-snap-align:start;scroll-margin-top:40px}   /* 세트 하나 = 한 화면 */
   .gx-bags .gx-head{margin-bottom:16px}
   .gx-bags .sets.four .set{height:auto;margin:0}
-  .gx-bags .sets.four .pcard-media{width:100%;aspect-ratio:auto!important;height:calc(100vh - 460px);background:#F9F9F9}
+  .gx-bags .sets.four .pcard-media{width:100%;aspect-ratio:auto!important;height:calc(100vh - 496px);background:#F9F9F9}
   .gx-bags .sets.four .pcard-media .base{object-fit:contain;transform:none}
   .gx-bags .sets.four .pcard-media:hover .base{transform:scale(1.03)}
 }

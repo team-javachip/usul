@@ -66,9 +66,9 @@
 @media (min-width:1025px){ .main[data-page="hand"] .phead{scroll-snap-align:none} }   /* 탭을 눌렀을 때 화면이 맨 위로 튀지 않게 */
 @media (max-width:1024px){ .main[data-page="hand"] .tabs{margin-bottom:28px} }
 /* 아주 낮은 화면(작은 노트북) : 사진이 너무 작아지지 않게 */
-@media (min-width:1025px) and (min-height:600px) and (max-height:720px){
-  #handGrid .pcard{height:auto}
-  #handGrid .pcard .pcard-media,#handGrid .pcard:has(.hover[src*="hand_"]) .pcard-media,#handGrid .pcard:has(.hover[src*="diffuser"]) .pcard-media{height:250px;width:200px}
+@media (min-width:1025px) and (min-height:600px) and (max-height:780px){
+  #handGrid .pcard{height:auto;scroll-margin-top:64px}
+  #handGrid .pcard .pcard-media,#handGrid .pcard:has(.hover[src*="hand_"]) .pcard-media,#handGrid .pcard:has(.hover[src*="diffuser"]) .pcard-media{height:235px;width:200px}
   #handGrid .pcard .pcard-body,#handGrid .pcard:has(.hover[src*="hand_"]) .pcard-body,#handGrid .pcard:has(.hover[src*="diffuser"]) .pcard-body{width:200px}
 }
 

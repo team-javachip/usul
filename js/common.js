@@ -1927,3 +1927,29 @@
   /* 클릭 · 키보드로 이동하면 하던 이동을 멈춤 (TOP 버튼, 메뉴, 스크롤바) */
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (n) { window.addEventListener(n, stop, { passive: true }); });
 })();
+
+/* ---------- 31. 다른 페이지에서 특정 구간으로 올 때 바로 보이기 (2026-12-24) ----------
+   예) 메인 배너 → 07_gift.html#hand-trio
+   맨 위에서 굴러 내려오는 과정 없이, 열리자마자 그 구간이 보입니다.
+   사진이 늦게 떠서 자리가 밀리면 한 번 더 맞추고(사용자가 직접 움직였으면 그대로 둠),
+   그 뒤부터는 같은 페이지 안의 이동이 전처럼 부드럽게 움직입니다. */
+(function () {
+  var touched = false;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) {
+    window.addEventListener(n, function () { touched = true; }, { passive: true, once: true });
+  });
+  function show() {
+    var id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var box = id && document.getElementById(id);
+    if (!box || touched) return;
+    box.scrollIntoView({ block: 'start', behavior: 'instant' });
+    window.dispatchEvent(new Event('scroll'));      /* 헤더도 내려온 상태(혜택 띠 접힘)로 바로 맞춤 */
+  }
+  function ready() {
+    show();
+    setTimeout(function () { show(); document.documentElement.classList.add('smooth'); }, 400);
+  }
+  show();
+  if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
+})();

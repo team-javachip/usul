@@ -269,7 +269,9 @@
   function upd(){
     ticking=false;
     var r=h.getBoundingClientRect(), vh=window.innerHeight;
-    var p=(vh*0.73 - r.top)/(vh*0.52);   /* (12/23) 글자 윗부분이 화면 높이 73% 지점까지 올라왔을 때부터 채우기 시작, 21% 지점에서 끝 (회의록: 더 천천히). 더 늦게 시작하려면 0.73 을 줄이기 */ p=Math.max(0,Math.min(1,p));
+    /* (12/24) 모바일 · 태블릿(900px 이하) : 글자가 화면 아래쪽 92% 에 보일 때 시작해서 66% 에 오면 두 줄 다 채워짐 */
+    var mo=window.innerWidth<=900, from=mo?0.92:0.73, range=mo?0.26:0.52;
+    var p=(vh*from - r.top)/(vh*range);   /* (12/23) 글자 윗부분이 화면 높이 73% 지점까지 올라왔을 때부터 채우기 시작, 21% 지점에서 끝 (회의록: 더 천천히). 더 늦게 시작하려면 0.73 을 줄이기 */ p=Math.max(0,Math.min(1,p));
     h.style.setProperty('--f1',Math.min(1,p*2).toFixed(3));
     h.style.setProperty('--f2',Math.max(0,p*2-1).toFixed(3));
   }

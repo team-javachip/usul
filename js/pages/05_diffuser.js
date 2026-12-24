@@ -19,6 +19,14 @@
 (function () {
   'use strict';
   function run() {
+    /* (2026-12-24) 주소 끝이 #perfume · #hand · #diffuser · #scent 이면 그 탭을 고른 채로 맨 위부터 보여 줌
+       (메인 배너 · 기프트 세트의 '핸드 크림 구경하기' · '향 구경하기' 에서 옴) */
+    var kind = { '#perfume': 'edp', '#hand': 'hand', '#diffuser': 'diffuser', '#scent': 'scent' }[location.hash];
+    if (kind) {
+      var kindTab = document.querySelector('.tab[data-tab="' + kind + '"]');
+      if (kindTab) { kindTab.click(); window.scrollTo(0, 0); }
+      return;
+    }
     var m = /^#scent(?:-(tomato|pepper|carrot))?$/.exec(location.hash || '');
     if (!m) return;
     var tab = document.querySelector('.tab[data-tab="scent"]');

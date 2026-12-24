@@ -290,3 +290,57 @@ html[lang="en"] .flow-ph.go .flow-text{clip-path:inset(0 0 0 0);transition:clip-
 @media (min-width:1280px) and (max-width:1400px),(min-width:1280px) and (max-width:1700px) and (max-height:779px){ .press-pick{left:65%} }   /* 작은 · 낮은 노트북 */
 @media (max-width:760px){.press-say{font-size:18px;line-height:28px}.press-view{height:84px}}
 @media (prefers-reduced-motion:reduce){.press-say,.press-name:before{transition:none}}
+
+/* ===== 2026-12-24 : 휴대폰 · 태블릿(900px 이하)에서 짧게 보기 — PC 화면은 그대로 =====
+   · 01_brand.html 에서 class="mo-off" 가 붙은 문장은 이 폭에서만 숨김. 다시 보이게 하려면 그 문장의 mo-off 만 지우세요. */
+@media (max-width:900px){
+  .mo-off{display:none!important}
+  .main .sec{padding:40px 0}
+  .main .sec.tight{padding:28px 0}
+  /* 본문 줄간격 */
+  .phead .lead{line-height:1.6}
+  .main .ptxt p{line-height:1.6;margin:0 0 .7em}
+  .ptxt p br{display:none}
+  .origin-col p,.origin-end{line-height:1.6}
+  .origin-col p br{display:none}
+  .bl-name p:not(.eyebrow){line-height:1.6}
+  .dsg-end{margin-top:28px;line-height:1.65}
+  /* 철학 */
+  .phil{margin:12px 0 16px}
+  .story{gap:20px;margin-top:12px}
+  .story img{width:min(230px,70%)}
+  .story-cap{margin-top:10px;line-height:1.5}
+  .ptxt .h3{margin-bottom:.6em}
+  /* 연구소 : 사진을 가로로 */
+  .lab-img{aspect-ratio:16/10;margin-bottom:16px}
+  .lab-img img[src*="lab_woo"]{object-position:50% 12%}
+  .lab-card .h3{margin-bottom:10px}
+  .main .sets.two{row-gap:32px}
+  /* 근원 */
+  .origin-top{row-gap:18px;padding-bottom:24px}
+  .origin-logo{margin:0}
+  .origin-logo img{max-width:150px}
+  .origin-cols{row-gap:18px}
+  .origin-col{padding-top:14px}
+  .origin-col h3{margin-bottom:8px;font-size:18px}
+  .origin-col p{max-width:none;margin-bottom:6px}
+  .origin-end{margin-top:18px;padding-top:16px}
+  /* 한눈에 : 두 칸 */
+  .idn{grid-template-columns:1fr 1fr;gap:20px 16px}
+  .idn > div{padding-top:12px}
+  .idn > div:last-child{grid-column:1 / -1}
+  .idn-k{margin-bottom:6px}
+  .brand-last{padding-top:32px;padding-bottom:44px}
+  .brand-last .wrap{row-gap:28px}
+}
+@media (max-width:640px){
+  /* 디자인 세 가지 : 사진 왼쪽 + 글 오른쪽 */
+  .dsg-more .sets.three{row-gap:16px}
+  .dsg-more .sets.three > .rv{display:grid;grid-template-columns:42% 1fr;column-gap:16px;align-content:center}
+  .dsg-more .sets.three .rv-fig{grid-row:1 / 3}
+  .dsg-more .sets.three .h3{align-self:end;margin:0 0 4px!important}
+  .dsg-more .sets.three .dsg-note{align-self:start;margin:0;line-height:1.55}
+}
+@media (min-width:641px) and (max-width:900px){
+  .dsg-more .sets.three{grid-template-columns:repeat(3,1fr);column-gap:16px}   /* 태블릿 : 세 칸 나란히 */
+}

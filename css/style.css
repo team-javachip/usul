@@ -1440,3 +1440,16 @@ form .req-note b,.sec .wrap .two .rgt form p.req-note b{color:var(--red,#C8352A)
    한두 글자만 다음 줄에 남지 않도록 브라우저가 줄 길이를 고르게 나눕니다. 되돌리려면 이 묶음을 지우세요. */
 h1,h2,h3,h4,p,li,dd,dt,td,th,figcaption,blockquote,strong,em,small,label,button,a,main span{text-wrap:balance}
 .main[data-page="policy"] p,.main[data-page="policy"] li,.lv{text-wrap:pretty}   /* 약관처럼 긴 글 : 마지막 줄만 정리 */
+
+/* ===== 2026-12-24 : 모바일 메뉴(햄버거) 한눈에 보기 — 900px 이하에서만 =====
+   주 메뉴 · 서브 메뉴 글자와 간격이 화면 높이(svh)에 맞춰 조금씩 줄고 늘어, 스크롤 없이 한 화면에 들어옵니다.
+   clamp(가장 작을 때, 화면 높이 비율, 가장 클 때) — 글자를 키우려면 가운데 숫자를 올리세요. */
+@media (max-width:900px){
+  .mmenu{padding:20px 24px;overflow-y:auto}
+  .mmenu-top{margin-bottom:clamp(6px,1.8svh,24px)}
+  .mmenu nav{flex:0 0 auto}
+  .mmenu nav > a{align-items:center;padding:clamp(8px,1.7svh,18px) 0 0;border-bottom:0;font-size:clamp(20px,3.4svh,26px);line-height:1.3}
+  .mmenu nav .sub{padding:clamp(2px,.6svh,6px) 0 clamp(6px,1.4svh,16px);gap:0 18px}
+  .mmenu nav .sub a{padding:5px 0;font-size:clamp(15px,2.5svh,18px);line-height:1.4;color:#333}
+  .mmenu-bot{margin-top:auto;padding-top:14px;gap:12px}
+}

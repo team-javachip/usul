@@ -217,3 +217,13 @@
 @media (max-width:1024px){
   .ben-in .gifts:not(.four){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ===== 2026-12-24 소현님 피드백 =====
+   ① 5만+ : '만' 을 숫자와 같은 키 · 같은 굵기로
+   ② MORE 제목과 01 LAUNCH GIFT 사이를 띄움 (늘어난 만큼 토트백 사진을 줄여 한 화면은 그대로) */
+.ben .num .num-man{position:relative;top:-.045em;font-size:.84em;font-weight:600;margin:0 .03em}
+@media (min-width:1025px) and (min-height:600px){
+  .ben-more .fit:first-child > .sec-head{margin-bottom:44px}
+  .ben-more .gifts:not(.four) .gift-ph{height:calc(100vh - 474px)}
+}
+@media (max-width:1024px){ .ben-more .fit:first-child > .sec-head{margin-bottom:36px} }

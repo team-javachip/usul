@@ -88,3 +88,14 @@
 
 /* 2026-12-23 : 탭 줄과 첫 상품 사진 사이 간격 24px */
 @media (min-width:1025px){ #handGrid > .sets{padding-top:24px!important} }
+
+/* ===== 2026-12-24 소현님 피드백 =====
+   ① 설명 줄을 지운 자리만큼 제목과 탭 사이를 띄움
+   ② 핸드 · 디퓨저도 향수와 같은 세로선에서 시작 (사진 너비 차이 5% 를 오른쪽 빈칸으로 채움) */
+@media (min-width:1025px) and (min-height:600px){
+  .phead .h1{margin-bottom:14px}
+}
+@media (min-width:1025px) and (min-height:781px){
+  #handGrid .pcard:has(.hover[src*="hand_"]) :is(.pcard-media,.pcard-body),
+  #handGrid .pcard:has(.hover[src*="diffuser"]) :is(.pcard-media,.pcard-body){margin-right:calc((100vh - 480px) * .05)}
+}

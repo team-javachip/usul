@@ -158,3 +158,6 @@
   .gx-bags .sets.four .set{height:auto;margin:0}
 }
 @media (max-width:400px){ .gx-look{font-size:13px;letter-spacing:-.03em} }   /* 좁은 휴대폰에서 링크가 칸 밖으로 나가지 않게 */
+
+/* 2026-12-24 : 메인 배너에서 세트로 바로 올 때 위 헤더에 가리지 않는 위치 (태블릿 · 휴대폰) */
+@media (max-width:1024px){ #discovery-set,#hand-trio,#ritual-set{scroll-margin-top:130px} }

@@ -246,10 +246,6 @@ html[lang="en"] .flow-ph.go .flow-text{clip-path:inset(0 0 0 0);transition:clip-
 /* ===== 마지막 구간 : 왼쪽 이름의 뜻 + 오른쪽 시향 안내 (푸터 바로 위) ===== */
 .brand-last{padding-top:72px;padding-bottom:88px}
 .brand-last .wrap{display:grid;grid-template-columns:1fr auto;column-gap:64px;align-items:end}
-.bl-name .h1{margin:14px 0 14px}
-.bl-name p:not(.eyebrow){margin:0 0 10px;font-size:16px;line-height:1.8;color:#2f2f2f;word-break:keep-all}
-.bl-name p.bl-sub:not(.eyebrow){margin-bottom:22px;font-size:13px;color:#6b7378}
-.bl-name p:last-child{margin-bottom:0}
 .bl-go{display:flex;flex-direction:column;align-items:flex-end;gap:20px;text-align:right}
 .bl-go .h2{margin:0}
 @media (min-width:761px){ .brand-last .wrap{padding-right:120px} }        /* 오른쪽 상담 버튼과 겹치지 않게 */
@@ -258,38 +254,6 @@ html[lang="en"] .flow-ph.go .flow-text{clip-path:inset(0 0 0 0);transition:clip-
   .brand-last{padding-top:44px;padding-bottom:56px}
   .brand-last .wrap{grid-template-columns:1fr;row-gap:40px}
 }
-@media (max-width:560px){ .bl-name br{display:none} }
-
-/* ===== 2026-12-23 : 첫 화면 오른쪽 편집장 리뷰 (이름을 누르면 리뷰가 위로 올라오며 바뀜) ===== */
-.phead .wrap{position:relative}
-.press-pick{margin-top:32px}
-.press-pick-k{margin:0 0 12px;font:600 11px/1 "Montserrat",sans-serif;letter-spacing:.2em;color:#6B6B6B}
-.press-view{position:relative;height:90px;overflow:hidden}                      /* 리뷰가 보이는 창. 넘친 부분은 숨김 */
-.press-say{position:absolute;left:0;right:0;top:0;margin:0;font-size:20px;font-weight:600;line-height:30px;letter-spacing:-.02em;color:#111111;word-break:keep-all;
-  opacity:0;visibility:hidden;transform:translateY(90px);transition:transform .6s cubic-bezier(.22,.61,.24,1),opacity .45s,visibility .6s}   /* 기다리는 리뷰 : 창 아래 */
-.press-say.is-on{opacity:1;visibility:visible;transform:translateY(0)}          /* 지금 보이는 리뷰 */
-.press-say.is-up{opacity:0;transform:translateY(-90px)}                         /* 나가는 리뷰 : 위로 */
-.press-names{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid #DDDDDD}
-.press-name{position:relative;min-height:56px;padding:12px 0 0;border:0;background:none;text-align:left;color:#767676;transition:color .3s}
-.press-name b{display:block;font:600 13px/1.4 "Montserrat",sans-serif;letter-spacing:.1em}
-.press-name span{display:block;margin-top:2px;font-size:13px;line-height:1.4}
-.press-name:before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:#111111;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s}   /* 고른 이름 위 굵은 선 */
-.press-name.on:before{transform:scaleX(1)}
-.press-name.on,.press-name:hover{color:#111111}
-.press-name:focus-visible{outline:2px solid #1F3B2B;outline-offset:2px}
-@media (min-width:1280px){
-  .press-pick{position:absolute;z-index:2;left:50%;top:0;width:calc((100% - 80px) * .285);min-width:330px;margin:0}   /* left 숫자를 줄이면 왼쪽, 키우면 오른쪽 */
-  .phead{position:relative;z-index:2}
-}
-@media (min-width:1280px) and (max-width:1700px){
-  .press-pick{left:58%}                                                         /* 노트북 : 왼쪽 설명 글과 겹치지 않는 자리 */
-  .press-say{font-size:17px;line-height:26px}
-  .press-view{height:78px}
-  .press-names{margin-top:8px}
-}
-@media (min-width:1280px) and (max-width:1400px),(min-width:1280px) and (max-width:1700px) and (max-height:779px){ .press-pick{left:65%} }   /* 작은 · 낮은 노트북 */
-@media (max-width:760px){.press-say{font-size:18px;line-height:28px}.press-view{height:84px}}
-@media (prefers-reduced-motion:reduce){.press-say,.press-name:before{transition:none}}
 
 /* ===== 2026-12-24 : 휴대폰 · 태블릿(900px 이하)에서 짧게 보기 — PC 화면은 그대로 =====
    · 01_brand.html 에서 class="mo-off" 가 붙은 문장은 이 폭에서만 숨김. 다시 보이게 하려면 그 문장의 mo-off 만 지우세요. */
@@ -303,7 +267,6 @@ html[lang="en"] .flow-ph.go .flow-text{clip-path:inset(0 0 0 0);transition:clip-
   .ptxt p br{display:none}
   .origin-col p,.origin-end{line-height:1.6}
   .origin-col p br{display:none}
-  .bl-name p:not(.eyebrow){line-height:1.6}
   .dsg-end{margin-top:28px;line-height:1.65}
   /* 철학 */
   .phil{margin:12px 0 16px}
@@ -354,9 +317,68 @@ html[lang="en"] .flow-ph.go .flow-text{clip-path:inset(0 0 0 0);transition:clip-
   .fit .lab-card .ptxt p{margin-bottom:.45em;font-size:14.5px;line-height:1.5}
 }
 
-/* 2026-12-24 : 작은 · 낮은 노트북에서 편집장 이름이 왼쪽 소제목에 붙지 않게 오른쪽 끝에 맞춤 */
+/* 2026-12-24 : 낮은 노트북에서 철학 소제목 크기 */
 @media (min-width:1280px) and (max-width:1400px),(min-width:1280px) and (max-width:1700px) and (max-height:779px){
-  .press-pick{left:auto;right:var(--side);width:330px}
   .phead + .sec.fit .ptxt .h3{font-size:17px}
-  html[lang="en"] .phead .lead{max-width:calc(100% - 370px)}
 }
+
+/* ==========================================================================
+   2026-12-24 소현님 피드백 반영
+   ========================================================================== */
+/* ① 첫 화면 : 제목 설명을 지우고, 제목과 PHILOSOPHY 사이를 띄움 (56px 을 키우면 더 벌어짐) */
+@media (min-width:1025px) and (min-height:600px){
+  .phead + .sec.fit{padding-top:56px}
+  .phead + .sec.fit .story img{height:calc(100vh - 590px)}
+}
+@media (min-width:1025px) and (min-height:600px) and (max-height:780px){
+  .phead + .sec.fit{padding-top:36px}
+  .phead + .sec.fit .story img{height:calc(100vh - 540px)}
+}
+
+/* ② PRESS : 물결 영상 세로를 줄이고 그 아래 편집장 리뷰 3개를 가로로 */
+.press-line{margin-top:32px}
+.press-line-k{margin:0 0 14px;font:600 11px/1 "Montserrat",sans-serif;letter-spacing:.2em;color:#6B6B6B}
+.press-list{display:grid;grid-template-columns:repeat(3,1fr);column-gap:48px;margin:0;padding:0;list-style:none}
+.press-list li{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid #111}
+.press-list blockquote{margin:0;font-size:18px;font-weight:600;line-height:1.6;letter-spacing:-.02em;color:#111;word-break:keep-all}
+.press-by{display:flex;align-items:baseline;gap:10px;margin:0;font-size:13px;color:#5f676c}
+.press-by b{font:600 13px/1.4 "Montserrat",sans-serif;letter-spacing:.1em;color:#111}
+@media (min-width:1025px) and (min-height:600px){
+  .fit .flow-ph.brand-ph-wide{height:calc(100vh - 370px)}      /* 물결 + 리뷰 = 한 화면 */
+}
+@media (min-width:1025px) and (max-height:780px){
+  .press-line{margin-top:22px}
+  .press-list blockquote{font-size:16px}
+}
+@media (max-width:1024px){ .press-list{column-gap:24px} .press-list blockquote{font-size:16px} }
+@media (max-width:760px){
+  .press-line{margin-top:24px}
+  .press-list{grid-template-columns:1fr;row-gap:22px}
+  .press-list li{gap:8px;padding-top:14px}
+}
+
+/* ③ ORIGIN 로고 : 아래 '로고' 칸의 가운데로 */
+@media (min-width:901px){
+  .origin-logo{justify-self:center;width:100%;max-width:320px}
+}
+
+/* ④ 디자인 사진 3장 : 작게, 원형으로 */
+.dsg-more .sets.three .rv-fig{aspect-ratio:1/1!important;border-radius:50%;box-shadow:0 0 0 1px #E3E6E8}      /* 1px 선 : 흰 배경 사진도 동그라미가 보이게 */
+.dsg-more .sets.three .rv-fig img{display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:641px){
+  .dsg-more .sets.three > .rv{text-align:center}
+  .dsg-more .sets.three .rv-fig{width:min(300px,100%);margin:0 auto}
+  .dsg-more .sets.three .h3{margin-top:24px!important}
+  .dsg-more .sets.three .dsg-note{max-width:22em;margin-left:auto;margin-right:auto}
+}
+@media (min-width:1025px) and (min-height:600px){
+  .dsg-more .sets.three .rv-fig{height:auto;width:min(300px,calc(100vh - 440px))}
+}
+@media (max-width:640px){
+  .dsg-more .sets.three > .rv{grid-template-columns:112px 1fr;column-gap:20px}
+}
+
+/* ⑤ 마지막 구간 : NAME 을 지우고 시향 안내만 가운데 */
+.brand-last .wrap{display:block;padding-right:var(--gutter)}
+.bl-go{align-items:center;text-align:center}
+@media (min-width:1025px){ .brand-last .wrap{padding-right:var(--side)} }

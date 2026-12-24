@@ -70,3 +70,32 @@
   .col-banner-text{padding-right:8px}   /* 노트북에서 마지막 단어만 줄바꿈되는 것 방지 */
   html:not([lang="en"]) .col-banner-line{font-size:15px;letter-spacing:-.02em}
 }
+
+/* ==========================================================================
+   2026-12-24 소현님 피드백 : 컬렉션 선택 버튼 다시 추가 + 배너 세로 줄임
+   ========================================================================== */
+.col-switch{position:relative}
+.col-radio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}      /* 눈에만 안 보임, 키보드로는 선택 가능 */
+.col-tabs{display:flex;gap:10px;margin:0 0 24px}
+.col-tab{display:inline-flex;align-items:center;justify-content:center;min-width:150px;min-height:44px;box-sizing:border-box;padding:0 24px;border:1px solid #C9CFCB;background:#fff;color:#4A5258;
+  font:600 13px/1 "Montserrat",sans-serif;letter-spacing:.06em;cursor:pointer;user-select:none;transition:background-color .25s,border-color .25s,color .25s}
+.col-tab:hover{border-color:#1F3B2B;color:#1F3B2B}
+#col-veg:checked ~ .col-tabs label[for="col-veg"],
+#col-soon:checked ~ .col-tabs label[for="col-soon"]{background:#1F3B2B;border-color:#1F3B2B;color:#fff}
+#col-veg:focus-visible ~ .col-tabs label[for="col-veg"],
+#col-soon:focus-visible ~ .col-tabs label[for="col-soon"]{outline:2px solid #1F3B2B;outline-offset:3px}
+.col-panel{display:none}
+#col-veg:checked ~ .col-panels .col-panel-veg,
+#col-soon:checked ~ .col-panels .col-panel-soon{display:block}
+.col-panel-soon{box-sizing:border-box;padding:clamp(72px,12vw,150px) 20px;background:#EAF3EF;text-align:center}
+.col-soon-msg{margin:0 0 20px;font-size:clamp(18px,1.6vw,24px);font-weight:600;color:#111;word-break:keep-all}
+.col-soon-link{display:inline-block;padding:10px 0 6px;border-bottom:1px solid #111;font-size:16px;font-weight:500;color:#111}
+.col-soon-link:hover{color:#1F3B2B;border-color:#1F3B2B}
+@media (max-width:640px){ .col-tab{flex:1;min-width:0;padding:0 10px} }
+/* 배너 : 520 → 최대 400px. 상품은 전처럼 스크롤해야 보임 */
+@media (min-width:1025px) and (min-height:600px){
+  .col-banner{--ban:clamp(250px,calc(100vh - 480px),400px);height:var(--ban);min-height:0;margin-bottom:calc(100vh - 318px - var(--ban))}
+  .col-panel-soon{min-height:clamp(250px,calc(100vh - 480px),400px);margin-bottom:64px;padding:40px 20px;display:none;flex-direction:column;align-items:center;justify-content:center}
+  #col-soon:checked ~ .col-panels .col-panel-soon{display:flex}
+}
+@media (max-width:900px){ .col-banner-img{aspect-ratio:2/1} }

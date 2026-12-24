@@ -269,3 +269,11 @@
   .gf-res-img{aspect-ratio:auto;height:calc(100vh - 200px)}
   .gf-res-info{gap:16px}
 }
+
+/* ===== 2026-12-24 소현님 피드백 : 고른 카드 테두리 굵기 통일 =====
+   안쪽 초록 선이 사진 뒤에 가려져 사진 쪽 1px · 글자 쪽 2px 로 달라 보이던 것
+   → 테두리를 사진 위에 한 겹으로 얹어 네 면 모두 2px */
+.opt.gf-card.on{box-shadow:0 10px 24px rgba(17,17,17,.08)}
+.opt.gf-card.on::after{content:"";position:absolute;inset:-1px;z-index:1;border:2px solid #4E7D32;pointer-events:none}
+.opt.gf-card.on{overflow:visible}
+.gf-check{z-index:2}
